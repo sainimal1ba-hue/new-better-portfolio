@@ -1,18 +1,21 @@
-# DESIGN-PLAN — "UPSTREAM", the index of evidence
+# DESIGN-PLAN v2: SAINIMAL, the evidence portfolio
 
-This is the design plan for the a12san portfolio (GitHub: sainimal1ba-hue), written from three research files in this repo: `research/01-ai-slop-vs-human-craft.md` (what reads as generated, what reads as authored), `research/02-awards-motion-study.md` (the award-site motion vocabulary, with numbers), and `research/03-portfolio-content-visibility.md` (what shows, what hides, and how). Every number below was checked in December 2026. Two facts drive the whole plan: this person has 22 merged upstream patches (pandas, jq, Microsoft PyRIT, wgsl-analyzer and more) plus one shipped product, and most portfolios cannot prove a single claim they make. The site is built so that every sentence is one click from its evidence.
+This is the design plan for the portfolio of Sainimal G E (GitHub: sainimal1ba-hue), replacing v1 in full. v1 was written around an abstract "phosphor topography" world and the alias a12san; its first generated assets (glowing green contour lines) were produced, inspected, and rejected as the median of a decade of "dark tech terrain" branding. v2 re-grounds everything: the identity is the real person from the resume (Chennai, B.Tech CS, CecureUs internship, AccessAudit), the visual world is documentary photography of concrete objects from his actual life, and every motion number comes from the December 2026 research set: live headless telemetry of seven award sites (research/04), a mechanical census of 13 award-site code bundles (research/05), a hero art-direction census of 12 winners (research/06), and 13 verified award-winning personal portfolios (research/07), on top of the v1 files (research/01, 02, 03).
 
 ## 1. The one idea
 
-**The portfolio is a ledger, not a brochure.** Art direction, typography, motion, and data all come from one metaphor: a patch moving upstream. The dark ground is the terminal; the paper tone is the index page; the single loud color is the addition line of a diff; the rarely-used red is the deletion line. Nothing on the site is decorated — every color, glyph, and animation has a job that a reviewer can name.
+**Every claim links to its proof, and the proof is the design.** The site is a ledger of verifiable work: an AI product with real users in production, a first-place accessibility platform, an automation system an engineering cohort depends on, and 22 patches merged into software the visitor already runs. The visual world is the Chennai threshold at dawn: rice-flour lines drawn and swept daily, real objects under real light, vermillion reserved for the mark of a decision. Nothing on the site is decorated; every color, object, and animation has a job a reviewer can name.
 
-Positioning: a systems and product engineer whose fixes ship inside software the visitor already runs. Hero statement:
+Two research findings drive the concept:
+
+- Of 9 verified award-winning personal portfolios, 0 run an abstract-only hero; every winner encodes the owner's actual substance as concrete objects or real content (research/06, research/07).
+- Creativity is the highest sub-score in 8 of 11 winners while Usability is the lowest in 7; winners buy memorability with usability debt (research/07). This plan aims to win Creativity without the debt: an engineer's portfolio that is also the most accessible site in its cohort.
+
+Positioning: a student engineer in Chennai who ships AI products people actually use, and sends fixes upstream into the software they run. Hero statement:
 
 > **Fixes go upstream.**
 
-Sub-line: `a12san — 22 patches merged into pandas, jq, PyRIT and friends. One security product shipped. Every claim on this page links to its proof.`
-
-Why this survives the slop audit (section 12): the palette is not a taste, it is a semantic; the type carries an actual voice (a serif with a literal "wonk" axis); the centerpiece is live data no template can fake; and the micro-details (a real review ticker, a versioned footer, an honest "under review" column) are the class of detail that reads as authored, per research file 01.
+Role string under the wordmark (the Loel/Ogunsola pattern, research/07): `engineer · accessibility auditor · automation builder · upstream contributor`
 
 ## 2. Identity system
 
@@ -20,188 +23,204 @@ Why this survives the slop audit (section 12): the palette is not a taste, it is
 
 | Token | Value | Role | Reason |
 |---|---|---|---|
-| `--ink` | `#0D0F0D` | Page ground, hero, ledger | Near-black with a green cast: the terminal at night, not pure `#000` |
-| `--paper` | `#EDEDE6` | Body text on ink, light sections, case pages | Ledger paper; keeps dark sections from reading as "dark mode SaaS" |
-| `--phosphor` | `#4DFF96` | The accent: links, hover fills, counters, the "addition" highlight | The one loud color. Diff-addition green; terminal phosphor. Contrast on ink ≈ 14.7:1, passes AA/AAA |
-| `--deletion` | `#FF5C5C` | Deleted-bug strikethroughs, destructive hovers, the PyRIT cover accent only | The deletion line. An accent of last resort; never decoration. ≈ 6.4:1 on ink |
-| `--mute` | `#8A9088` | Secondary labels, meta rows | ≈ 5.8:1 on ink, AA for small text |
+| `--ink` | `#16191C` | Page ground, hero, ledger | Wet-stone charcoal: the swept threshold at dawn, never pure #000, never a green cast |
+| `--paper` | `#F1EDE3` | Body text on ink, light surfaces, case pages | Rice-flour / kolam paper; carries the light sections so dark never reads as "dark mode SaaS" |
+| `--vermillion` | `#E8502F` | The accent: stamp ink, the "addition" highlight, hover fills, counters | Kumkum / stamp-pad red: the mark of a decision. Contrast on ink ~5.0:1 (AA) |
+| `--steel` | `#8A939B` | Secondary labels, meta rows, ticker | ~5.3:1 on ink, AA for small text |
+| `--brass` | `#B08D57` | Colophon details, the lamp; never body UI | The oil-lamp highlight; decoration with a stated source |
 
-Rules: one dominant color (ink), one paper, one accent. No gradients anywhere — including no glow shadows on text. If a surface needs depth, it gets grain (2.6), not blur. Purple, indigo, cyan-on-dark, and cream-and-amber are banned by research file 01; none appear.
+Rules: one dominant (ink), one paper, one accent. No gradients, no glow shadows, no blur; depth comes from grain. Purple, indigo, cyan-on-dark, cream-and-amber washes, and all neon-on-dark are banned (research/01, research/06). The v1 phosphor-green world is retired entirely.
 
 ### 2.2 Typography
 
-- **Display: Fraunces** (SIL OFL, variable, self-hosted). Used at display sizes only, weight 340-400, with the **`WONK` axis set to 1** and optical size high. Wonk is a deliberate-imperfection axis — the exact "deviation" signal research file 01 says separates authored work from generated work. It also photographs well at 11vw.
-- **Body: Archivo** (OFL, self-hosted). A neutral grotesk that is not on any 2026 slop list. 1rem / 1.65 line height, max 68ch measure.
-- **Mono: JetBrains Mono** (OFL, self-hosted). The ledger voice: all labels, all data, all numbers, the status ticker, the preloader log. 0.72rem, uppercase, tracking +0.12em for labels; regular case for data cells.
+- **Display: Fraunces** (OFL, variable, self-hosted, subset), display sizes only, weight 340-400, `WONK 1`, optical size high. The wonk axis is the deliberate-imperfection signal from research/01. Honest note: Elly Loel also runs Fraunces (research/04 census); if it feels crowded at build time, the swap candidate is Zodiak, decided before the first build, never after.
+- **Body: Archivo** (OFL). 1rem / 1.65 line height, 68ch max measure.
+- **Mono: JetBrains Mono** (OFL). The ledger voice: labels, data, numbers, the ticker, preloader log. 0.72rem uppercase, tracking +0.12em for labels.
 
-Type scale is three steps with extreme contrast (research file 02: award sites run 2-3 steps, not 6-10): display `clamp(3.5rem, 11vw, 10.5rem)`; body 1rem; micro-label 0.72rem. A mid-step `clamp(1.4rem, 3vw, 2.4rem)` exists for case-study titles only. Inter, Space Grotesk, Geist, Instrument Serif are explicitly banned (research file 01).
+Type scale, three steps with extreme contrast (research/02: award sites run 2-3 steps): display `clamp(3.5rem, 11vw, 10.5rem)`; body 1rem; micro-label 0.72rem; one mid-step `clamp(1.4rem, 3vw, 2.4rem)` for case-study titles only. Banned: Inter, Space Grotesk, Geist, Instrument Serif (research/01).
 
-### 2.3 Texture, icons, favicon
-- Film grain overlay sitewide: animated 8-12 steps/sec, alpha ≤ 0.06, static under reduced motion (asset E1, section 8).
-- No icon system. Arrows (→) in mono and the custom cursor are the icon set. Icons appear only where they carry meaning; the Lucide five and emoji never appear.
-- Favicon: a 16px mono glyph of the `+` diff token in phosphor on ink. The footer carries `v1.0 — designed and built by hand — no template` (personal-credit detail from research file 01).
+### 2.3 Texture, favicon, colophon
+
+- Film grain sitewide (asset E1): 8-12 steps/sec, alpha <= 0.06, static under reduced motion.
+- No icon system; arrows in mono and the cursor are the icon set. The Lucide five and emoji never appear.
+- Favicon: a 16px vermillion kolam-loop glyph on ink.
+- Colophon (the Snellenberg pattern, research/07): `v1.0 · designed and built by hand · imagery: generated, directed by Sainimal · this page: 0 axe-core violations, checked [date]`. The last line is live: the site runs its own audit (section 11).
 
 ## 3. Information architecture
 
-Narrative order (research file 01: a sequence, not a conversion funnel):
+Five sections plus 404, matching the 3-5 section pattern of every verified winner (research/07):
 
 | # | Screen | Purpose | Signature asset |
 |---|---|---|---|
-| 0 | Preloader "compiling evidence" | Real preload + opening scene | — |
-| 1 | Hero | Name, claim, live status, one CTA | A1 loop |
-| 2 | Manifesto | Three lines that set the thesis | — |
-| 3 | Selected Work | 4 case studies, sticky-stacking | B1-B4 covers |
-| 4 | The Upstream Ledger | The centerpiece: verifiable record | A2 ambience |
-| 5 | About | 150 words + "currently" live module | — |
-| 6 | Contact | Giant type, one mailto, marquee footer | — |
-| 7 | 404 "merge conflict" | Custom scene | — |
+| 0 | Preloader "syncing the ledger" | Real preload, max 2s, honest counter | - |
+| 1 | Hero | Wordmark, role string, IST clock, claim, one CTA; the kolam draws itself on load | H1 + H1a |
+| 2 | Selected Work | Four deep case studies, sticky-stacking | W1, W2, W3, W4 |
+| 3 | The Upstream Ledger | 22 merged PRs as a scrub-driven tape + live ticker | U1 backdrop |
+| 4 | Who | 150-word narrative, "currently" module | - |
+| 5 | Contact | Final act: giant type, one mailto | - |
+| 6 | 404 | "not found upstream" diff-block scene | - |
 
-### 0. Preloader (max 3s)
-Mono log lines that reflect real preload events (`fetch hero … ok`, `sync ledger … 22 rows`), counter 0-100 with `steps(14)` easing over ~3s while the hero video actually buffers, then a GSAP Flip handoff (0.9s, `expo.inOut`) that grows the counter block into the hero background. Research file 02 numbers: total 2-4s, counter ~3s, handoff 0.8-1s. A fake counter that finishes before assets is a documented award-site failure; the counter tracks real byte progress. Under reduced motion: instant swap, no theater.
+### 0. Preloader (max 2 seconds)
+
+Mono log lines reflecting real load events (`fonts … ok`, `sync ledger … 22 rows`), a counter driven by an event-queue loader (zentry's LoaderProvider pattern, research/05 P9): `LOAD_PROGRESS` with `{count, total}` over fonts plus hero poster, 0-100 in 200-400ms steps, gate the hero timeline on `LOAD_COMPLETE`. No fake counter, no scroll lock past 2.5s, content visible behind any gate (the lusion counter stuck at "1" and zentry's resilient overlay are the documented failure and success modes, research/04). Under reduced motion: instant swap, no theater. Total gate <= 2s (the Snellenberg open-source clone's 2s gate, research/05).
 
 ### 1. Hero
-- Status line (mono, live, personal): `IST 21:47 · reviewing ray#67943 · 22 merged upstream` — local clock (IST, UTC+5:30, from the owner's timezone), the currently-open PR under review pulled live from GitHub, and the merged count. This line is the "only the author would produce this" detail research file 01 asks for.
-- Statement: `Fixes go upstream.` in Fraunces wonk at display size, entering as masked-line reveal.
-- Sub-line (paper, body size) with the claim and proof promise.
-- One primary CTA (research file 03: mailto, copyable in one click): `a12san@[domain]`. Secondary: a `↓ the ledger` scroll cue, not a button.
-- Background: asset A1 (phosphor topography loop, section 8) as a muted, `playsinline` OGL video-texture plane; DPR capped 1 on touch; pauses when scrolled past.
 
-### 2. Manifesto
-Three masked lines revealed on scroll entry (0.9s, `expo.out`, line stagger 0.04s), paper on ink, no imagery:
-1. `Most people route around bugs.`
-2. `I reproduce them, fix them, and send them back where they came from.`
-3. `Upstream is where a fix stops being yours and starts being everyone's.`
+Two layers, demonstration plus artifact (research/06's pairing note):
 
-### 3. Selected Work
-Four case studies as sticky-stacking cards (research file 02 §1.19): each card pins, the next slides over, the covered card scales to 0.92 and dims to 0.5 opacity (scrubbed, 0.3-0.5s). Card face: mono index (`01 / 04`), project name in Fraunces, one-line outcome, cover art revealed by clip-path inset wipe (0.8-1.0s, `expo.inOut`) with inner media settling 1.2 → 1.0. Click opens the case page (page transition, section 5).
+- **The artifact:** asset H1, the kolam being drawn, plays once on load (muted, playsinline, behind the type at reduced opacity, DPR capped, paused offscreen), then holds its final frame; it replays only on viewport re-entry after absence (IntersectionObserver), a ritual, never a screensaver loop. Under reduced motion and for no-JS: H1a poster only. H1a is the LCP image with `fetchpriority="high"`.
+- **The demonstration:** the type layer is a screen-reader walk: the focus ring order and visible caption lines ("heading, level one: Sainimal G E") are the hero's own content in the mono voice, set like screenplay margin notes. It is DOM animation, checkable, and unique to an accessibility auditor (research/06, Concept 4).
+- Status ticker (Ogunsola's format, real values only): `IST 21:47 · intern @ CecureUs · 22 merged upstream`. A true JS clock in Asia/Kolkata; the PR count from the ledger data; never a fake metric.
+- Statement `Fixes go upstream.` in Fraunces wonk at display size; sub-line: `I build AI products people use, and send fixes into the software they run. 22 patches merged upstream. Every claim on this page links to its proof.` One CTA: the mailto.
 
-The four (research file 03 selection, order fixed):
-1. **CECUREUS** — flagship product. Progressive inline OTP verification, brand UI, security-hardened backend, deployment pipeline; the merged CECUREUS / CECUREUS_DEV / CECUREUS_DEPLOY trail reads as full product ownership.
-2. **pandas — CategoricalIndex fix (GH#72247)**. A correctness fix in the most-used Python data library: 50,770 stars, ~712M PyPI downloads/month (pypistats, Dec 2026). Framed as "a bug fix shipped inside software with this reach", never as co-authorship.
-3. **wgsl-analyzer — parser fix** (`@if` attributes in for-loop headers). Language-tooling depth; pairs with the Rust story.
-4. **PyRIT (Microsoft) — static-analysis soundness fixes (UA-5)**. Security-tooling work under the Microsoft org; the only place `--deletion` red leads an accent.
+### 2. Selected Work
 
-Case-page template (research file 03, mandatory fields): header (name, role line, links row: repo / PR / release) → problem (linked issue) → constraints (review standards, CI matrix, compatibility) → decisions (chosen vs rejected, the section hiring managers actually read) → outcome (merged date, release, reach with number + source + date) → evidence links. Code excerpts where they carry the story, styled as real diffs (addition lines tinted phosphor, deletions struck in red).
+Four cases as sticky-stacking cards (research/02 §1.19): each card pins, the next slides over, the covered card scales to 0.92 and dims to 0.5 (scrubbed, 0.3-0.5s). Card face: mono index (`01 / 04`), name in Fraunces, one-line outcome, cover revealed by clip-path wipe (0.8-1.0s `expo.inOut`), inner media settling 1.2 to 1.0. Click opens the case page (section 6).
 
-### 4. The Upstream Ledger (signature section)
-The section juries screenshot. A pinned, full-viewport "index" of the public record, fed by real data:
+The four, in order (research/03 + research/07 selection):
 
-- **"Shipped upstream"**: 10 strongest merged PRs as table rows — `project · PR title · one-line impact · reach (dated, sourced) · → link`. Grouped by ecosystem (Python data stack / language tooling / Go networking / security), not by date. Reach cells: pandas `~712M dl/month` (pypistats, Dec 2026), jq `250+ distro repos` (Repology, Dec 2026), ray `44,466 stars`, PyRIT `5,290 stars`.
-- **"Under review"**: 6 strongest open PRs, outline-styled rows, labeled `in review since Nov 2026` — ray #67943 (Parquet row-group pruning), sherpa-onnx #4256 (VAD API rework), gofr #4638 (JetStream duplicate-delivery fix), plus the best of cpython / aspnetcore / electron. Honest labels only; an open PR is never badged as merged (research file 03).
-- **Live ticker** (mono, top of section): the currently-most-recent open PR with live status — `now under review: k2-fsa/sherpa-onnx#4256 — changes requested, 2026-12-04` — fetched client-side, cached 6h, static fallback. Nobody can template this.
-- **Row interaction**: hover fills the row with `--phosphor` at 8% and strikes the *bug* phrasing through in `--deletion` while the *fix* phrasing brightens; the cursor morphs to a mono `view pr` label. Row entrance: masked line reveal, 0.04s stagger per row, `once: true`.
-- **Excluded by design**: the 10 beginner practice PRs (Mar 2026), fork activity, heatmaps, avatars, commit graphs (research file 03 hide-list; enforced in the data query allowlist, not by display filtering).
-- Semantics: real `<table>` markup with `<th scope>`, so the ledger reads correctly to screen readers; each row's link is a real anchor.
+1. **AccessAudit, 1st place, Blaze a Trail 3.0** (W1, the Ishihara plate). The flagship: WCAG 2.1/2.2 auditing with axe-core, Playwright-driven scans, disability simulation (color blindness, low vision), AI code fixes via Gemini 2.5 Flash. A verifiable external judgment attached. On this case page only: the live self-audit interaction (section 11).
+2. **CecureUs, student internship, June 2026 to present** (W3, the night desk). Production evidence: React Native + TypeScript cross-platform app, 50% dev-time cut; locally hosted LLaMA support assistant, average response under 20 seconds; WhatsApp Business API notifications, +10% engagement. Real users, real latency.
+3. **Decision Engine CRM, finalist, Speedathon '26 at SRM** (W4, the price stamp). Product thinking: autonomous dynamic pricing from purchase history, wishlists, search patterns; real-time personalized discounts.
+4. **Decentralized CP Auto-Tracker** (W2, the split-flap boards). The systems case: Apps Script tracking LeetCode, Codeforces, AtCoder daily; a central library distributed across client accounts to bypass execution timeouts and API rate limits; manual entry eliminated for a cohort. Present as distributed constraint-solving with boring infrastructure, not "automation".
 
-### 5. About
-150 words, first person, four beats (research file 03): what I build (systems-level correctness work across Go, Python, Rust, C/C++, TypeScript), how I work (reproduce → fix → test → push upstream), where (`[region — fill in]`), what I'm open to. One paragraph of personality at most; the sentence `I like fixing bugs other people route around` is the tone ceiling. A "currently" module: last merged PR, last review activity, local IST time. Photo: optional single real headshot, never a generated one (research file 01 flags generated headshots as a slop tell); if privacy is a concern, no photo at all.
+Case-page template (research/03, fields mandatory): header (name, role line, links row: repo / PR / release / demo) - problem (linked issue) - constraints - decisions (chosen vs rejected; the section hiring managers read) - outcome (dated, sourced numbers) - evidence links. Code excerpts where they carry the story, styled as real diffs: additions tinted vermillion, deletions struck in steel.
 
-### 6. Contact and footer
-Giant Fraunces line `Say hello.` at display scale; one mailto CTA `a12san@[domain — fill in]` as a magnetic button; secondary links: GitHub, resume PDF (dated, mirrors the site, no photo/address/birth date). Footer: marquee strip (`open to systems engineering roles · remote-friendly ·` repeat, 30s ambient loop, speed linked to Lenis velocity), local time, `v1.0 · designed and built by hand`, real contact repeated. The last screen is an act, not a link farm (research file 02).
+### 3. The Upstream Ledger (the signature section)
 
-### 7. 404
-`404 — merge conflict. CONFLICT (content): merge failed in your_url` rendered as a fake-but-honest diff block, with one phosphor `return home` link. Same motion grammar, one screen, done.
+The section juries screenshot: a pinned full-viewport index of the public record, fed by real data (section 8):
 
-## 4. Motion system (global numbers)
+- **"The upstream tape":** the 10 strongest merged PRs as a horizontal, scrub-driven manifest (ScrollTrigger scrub 0, the hard scroll-lock Snellenberg uses, research/05): repo names, PR numbers, one-line impact, dates, live github.com links, typeset like a shipping log. Scrubbing the tape moves through time; each row links out. Real data, real links, an interaction with a job.
+- **"Under review":** the 6 strongest open PRs as outline-styled rows, honestly labeled (`in review since Nov 2026`): ray #67943 (Parquet row-group pruning), sherpa-onnx #4256 (VAD API rework), gofr #4638 (JetStream duplicate-delivery fix), plus the best of cpython / aspnetcore / electron. An open PR is never badged as merged.
+- **Live ticker:** the most recent open PR with status, fetched client-side, 6h cache, static fallback, stamped `synced [month year]`.
+- Row interaction: hover fills the row with `--vermillion` at 8% while the fix phrasing brightens; cursor label `view pr` (mono, 0.25s swap).
+- Excluded by design: practice PRs, forks, heatmaps, avatars, commit graphs (research/03 hide-list; enforced in the query allowlist).
+- Semantics: real `<table>` markup with `<th scope>`; every row's link a real anchor. U1 (patches, sewn) sits behind the section at low opacity under a dark overlay.
 
-One system, registered as reusable effects with shared defaults so every section inherits the same timing DNA (research file 02 §3):
+### 4. Who
 
-- **Loop**: Lenis (`lerp: 0.1`, `respectReducedMotion: true`) driven from `gsap.ticker`; ScrollTrigger and OGL share that single loop. Never two rAF loops (the classic stutter).
-- **Entrances**: 0.8-1.0s, `expo.out`, `once: true`, `start: 'top center'`. Line staggers 0.04s each; hero chars only: 0.01-0.02s ordered (no random scatter; this is a ledger, not a circus).
-- **Hovers**: asymmetric — 125ms enter / 450ms exit. Link hover: underline draws left→right in phosphor 0.2s.
-- **Scene transitions** (page nav, preloader handoff): 0.9s `expo.inOut`, GSAP Flip shared elements (card → case-page title).
-- **Custom cursor**: dot (instant) + ring (lerp 0.2); states: default, link (ring grows 1.6x), `view pr` / `view case` (mono label swaps in, 0.25s), drag (compressed). Touch: system cursor, no listeners.
-- **Magnetic**: primary CTA and social links only; follow lerp 0.25, release `elastic.out` 0.8s. Scoped to each button's proximity box.
-- **Marquee**: 30s ambient loop, `timeScale` follows Lenis velocity.
-- **Sound**: optional, off by default, persisted choice — tiny Web Audio synth ticks on hover/click and a low hum on the ledger. Opt-in via a mono toggle in the footer (`sound: off/on`).
-- **Kill list under `prefers-reduced-motion`**: preloader theater (instant swap), all pins, parallax, scrub, marquee crawl, cursor trail, WebGL loops (static poster), grain (static). Reveals degrade to 0.01s opacity fades. This is a real variant, not a CSS reset (research file 02 §5).
-- **Discipline rules**: transform/opacity only for continuous work; `will-change` set during a tween and cleared after; every animation must answer "what job does this do" — if the answer is "it looks nice", it is cut.
+150 words, first person, four beats (research/03): what I build (AI products and systems-level fixes across Python, TypeScript, Java, C), how I work (reproduce, fix, test, push upstream; ship products people use), where (Chennai, Tamil Nadu; B.Tech CS at St. Joseph's Institute of Technology, expected 2029), what I'm open to. One personality sentence max: `I like fixing bugs other people route around.` The "currently" module: intern @ CecureUs, last merged PR, IST time. Photo: omitted (privacy; research/03).
 
-## 5. Page transitions and routing
+### 5. Contact
 
-Astro static output with a Vanilla JS router layer: Flip-captured shared elements (work card cover grows into case-page hero), leave 0.4-0.7s / enter 0.8-1.0s `expo.inOut`, slight overlap, scroll position managed per route, all listeners and tweens destroyed on route change (the leak-prevention pattern from research file 02 §1.15). Native View Transitions are the fallback path for reduced motion.
+Giant Fraunces line `Say hello.` at display scale; one primary CTA, the magnetic mailto `sainimal1ba@gmail.com` (owner-approved; copyable in one click); secondary: GitHub, LinkedIn, resume PDF (dated, mirrors the site, no photo). Footer: marquee strip (`open to internships and collaborations · chennai · remote-friendly ·`, 30s ambient loop, speed linked to scroll velocity), local IST time, the colophon.
 
-## 6. WebGL and media rules
+### 6. 404
 
-- One WebGL surface at a time: hero plane (A1) or ledger ambience (A2), never both live; the offscreen one pauses via IntersectionObserver; all WebGL defers until `requestIdleCallback`.
-- DPR caps: 1 on touch, 1.5 desktop; canvases pause on `visibilitychange`.
-- The hero loop is ambient video (muted, `playsinline`, ≤ 6MB, H.264+VP9, poster AVIF), not scroll-scrubbed: scrubbed story video is out of scope for v1, and if ever added, ships as WebP frame sequences per the OPTIKKA findings (research file 02 §1.16).
-- No WebGL: static poster + grain. The site must survive with JavaScript's animation layer disabled — content first (research file 03: the six-second scan must find name, claim, CTA without any animation).
+`404 · not found upstream` rendered as a fake-but-honest diff block: `CONFLICT (content): merge failed in your_url`, one vermillion `return home` link. Same motion grammar, one screen.
 
-## 7. Data layer
+## 4. Motion system (numbers from the code census and telemetry)
 
-- **Build-time sync**: GitHub REST, allowlisted repos only, PRs by author, merged state + dates + titles; generates a static `ledger.json` that ships with the site (the fallback).
-- **Client ticker**: one call per visit, 6h `localStorage` cache, silent fallback to `ledger.json` on rate limit; the ticker stamps `synced 2026-12` visibly.
-- **Filters (in the query, not the UI)**: exclude the practice repo (keshsrini/PRs), exclude forks, exclude PRs with no upstream repo match.
-- Every displayed number keeps its source and check date (pypistats / Repology / GitHub, Dec 2026); stale numbers are worse than no numbers (research file 03).
+Registered as reusable effects with shared defaults so every section inherits the same timing DNA. Sources: research/05 (values extracted from award-site bundles), research/04 (live telemetry medians), research/02 (technique catalog).
 
-## 8. Asset manifest (input for `AI-ASSET-PROMPTS.md`)
+- **Loop:** Lenis with zentry's props (`duration: 0.6, smoothTouch: false, touchMultiplier: 2`), desktop-only init (cuberto: phones stay native), wired cuberto-style: `lenis.on('scroll', ScrollTrigger.update)` + `gsap.ticker.add(t => lenis.raf(t * 1000))` + `gsap.ticker.lagSmoothing(0)` + `gsap.config({ ignoreMobileResize: true })`. One rAF for everything. Real document height always (no virtual-scroll 900px shell: it costs anchors, find-in-page, and keyboard scrolling, which an accessibility auditor cannot ship; research/04 #11).
+- **Primary curve:** CSS `cubic-bezier(0.16, 1, 0.3, 1)` for 80%+ of animated elements (the cross-site #4, used by obys and unseen; research/05 §3.1). GSAP: `expo.out` / `power4.out` for titles, `power3.out` for lines, `sine.out` / `power2.inOut` for UI. One CustomEase signature: `smoothSlide M0,0 C0.5,0 0.2,1 1,1` (works.studio). Max two curves site-wide (the cohort pattern: obys 81/84 elements on one curve).
+- **Durations:** UI affordances 150-400ms; full reveals 1-1.25s GSAP with stagger 0.01 per line / 0.1 per word; hero moments <= 1.75s; nothing between 800ms and 1.4s except deliberate hero beats; no 16s ambience. Two-phase hero entrances allowed: 0.8s move + 1.6s settle (obys' paired durations).
+- **Staggers:** 0.01s per line (Snellenberg), 0.1s per word (zentry BigTitle), random 0.15-0.6s for loader words and card grids (works.studio; kills the metronome).
+- **Text reveals:** line masks (`.span-lines` inner spans, `y: 100%`, `power3.out`, 1s, `toggleActions: 'play none none reset'`) for paragraphs; word-split 3D for section headings (rotateX 40 to 0, mobile -20, z -100 to 0, 1s `power4.out`, word opacity stagger 0.1).
+- **Hovers:** 0.2-0.4s, transform/opacity only. Zero color swaps on anchors (award hovers are transforms, magnetics, or pseudo-element underlines; research/04 #3). Magnetic on primary CTA and social links: follow lerp 0.2-0.35, release `elastic.out` 0.6-1.0s. Desktop only.
+- **Preloader:** event-queue counter, gate <= 2s (section 3.0).
+- **Page transitions:** curtain 0.5s `power4.in` in / 0.8s `power4.inOut` out, kill all ScrollTriggers before container swap, re-init after (Snellenberg's barba discipline, adapted to the Astro router). Native View Transitions under reduced motion.
+- **Custom cursor:** dot + lerped ring (0.2), states default / link (1.6x) / `view pr` / `view case` label swap 0.25s. Desktop only. Focus outlines never removed.
+- **Sound:** off by default, opt-in in the footer, Howler at 0.25 volume, persisted; tiny synth ticks on hover/click. Optional.
+- **Reduced motion (the signature):** a full policy, not a reset. Elly Loel's JS gate (`useAnimation()` checks `prefers-reduced-motion: reduce` before animating anything user-triggered) + darkroom's CSS policy (every decorative animation wrapped in `@media (prefers-reduced-motion: no-preference)`) + loader theater skipped + video served as poster + marquee static. Only 4-5 of 13 award sites handle this at all (research/05 §6); for a WCAG auditor it is the differentiation nobody else in the cohort can claim.
+- **Discipline:** transform/opacity only in the hot path (100% of the 3400 observed scroll-phase mutations across award sites, research/04 #7); `will-change` set during a tween and cleared after; ~60 animated elements per page max (median 55, research/04); 0-8 CSS keyframes total, only for continuous loops; reveal cluster every 1.5-3 viewports; page 6-10 viewports (elly 6.1 is the honest DOM-portfolio size); image loading bound to section entry.
 
-All generated assets live in one visual world: **ink-dark ground, thin glowing phosphor-green linework, film grain, slow camera, no text** (text is rendered in code with real fonts; only C1 renders text). Consistency rules for every asset: palette locked to section 2.1; subject language is abstract topology/data-terrain, never literal UI screenshots, never 3D blobs, never glassmorphism.
+## 5. Signature moments
 
-| ID | Asset | Type | Specs | Direction | Placement |
+1. **The load ritual:** the kolam draws itself once (H1) while the preloader's real counter finishes; the hero type then walks its screen-reader demonstration. The site's first ten seconds are one authored sentence (research/07: winners gate heroes on the transition).
+2. **The upstream tape:** the scrub-driven merged-PR manifest (section 3). Highest differentiation, zero copyability, real links.
+3. **IST telemetry ticker:** persistent real values (clock, current state, merged count) in the hero and footer.
+4. **The site audits itself:** on the AccessAudit case page, a live client-side axe-core-style audit of the actual page (contrast ratios of the actual palette, heading order, landmark structure, focus visibility, alt coverage), rendered as pass/fail rows with real values. The colophon carries the sitewide result. The flagship project demonstrated on the flagship artifact; it must be genuinely live, never decorative.
+
+## 6. Transitions and routing
+
+Astro static output with a vanilla TS router layer: curtain transitions (section 4), scroll position per route, all listeners and tweens destroyed on route change, ScrollTriggers killed before swap. Native View Transitions API as the reduced-motion fallback.
+
+## 7. WebGL and media rules
+
+- **No WebGL in v1.** The census says the GSAP + Lenis + masks lane is the Snellenberg/Zentry lane, and the rejected-hero decision means motion craft comes from typography, masks, the loader, and the tape (research/05 §9). The kolam video carries the visual weight.
+- Video hygiene: muted, `playsinline`, poster = H1a (the LCP is an image, not a video), paused offscreen, DPR caps, replay on re-entry only; `prefers-reduced-motion` serves the poster. Videos are assets H1, W2, and optionally W1; everything else is stills.
+- Images: `fetchpriority="high"` on the LCP poster, `loading="lazy"` below the fold, `content-visibility: auto` on below-fold sections (works.studio's pattern, research/05 §7).
+
+## 8. Data layer
+
+- Build-time sync: GitHub REST, allowlisted repos only, PRs by author, merged state + dates + titles; generates a static `ledger.json` that ships with the site (the fallback).
+- Client ticker: one call per visit, 6h `localStorage` cache, silent fallback on rate limit; visible `synced [month]` stamp.
+- Filters in the query, not the UI: exclude practice repos, forks, non-upstream matches (research/03).
+- Every displayed number keeps its source and check date. Re-verify "22 merged" and the open-PR list against the live GitHub record at build time and on every content change; stale numbers are worse than no numbers.
+- Contact: mailto `sainimal1ba@gmail.com` (owner-approved December 2026). Domain recommendation (owner delegated): `sainimal.dev`, fallback `sainimal.me`; verify availability before purchase; until then the Netlify domain redirects.
+
+## 9. Asset manifest (input for AI-ASSET-PROMPTS.md)
+
+One world: **the threshold at dawn** - documentary macro photography of concrete objects, fixed tripod, one hard practical light, wet-stone charcoal `#16191C` ground, rice-flour `#F1EDE3` as material, vermillion `#E8502F` as the only loud color, 35mm film grain, off-center compositions, negative space for type. Abstract waves, terrain, contours, particles, and glow are banned (the v1 failure; research/06).
+
+| ID | Asset | Type | Specs | Concept | Placement |
 |---|---|---|---|---|---|
-| A1 | "Phosphor topography" | video loop | 16:9, ≤15s, seamless loop, ≤6MB | Slow aerial drift over a dark terrain of fine glowing green contour lines; depth haze; grain | Hero background |
-| A1a | Topography poster | image | 16:9, 4K | The A1 frame as a still | Hero poster / no-WebGL fallback / og fallback |
-| A2 | "Signal rain" | video loop | 16:9, 8-15s, loop, ≤4MB | Sparse phosphor glyphs and dots falling like slow data-motes through darkness | Ledger section ambience |
-| B1 | CECUREUS cover | image | 4:5, 2K+ | Nested translucent vault/lattice forms, one seam glowing phosphor; security as architecture, not shields | Case card 01 |
-| B2 | pandas cover | image | 4:5, 2K+ | A drifting grid of rectangular cells like a data frame; one cell pulses phosphor (the fixed cell) | Case card 02 |
-| B3 | wgsl-analyzer cover | image | 4:5, 2K+ | A luminous lattice of brackets and token strokes, grammatical structure as sculpture | Case card 03 |
-| B4 | PyRIT cover | image | 4:5, 2K+ | Sparse red mark-making on ink (the only red-led asset), adversarial texture | Case card 04 |
-| C1 | OG image | image | 1200x630 | Renders `a12san — fixes go upstream.` + 3 mono proof lines | Social preview |
-| E1 | Grain tile | image | 512x512, tileable | Monochrome film grain, static frames exported as 8-10 variants | Sitewide overlay |
+| H1 | The kolam being drawn | video | 16:9, 15s, one event (the draw), no loop (code replays), <= 6MB | The daily ritual: one continuous line, drawn once | Hero load moment |
+| H1a | The kolam poster | image | 16:9, 4K | The completed kolam at rest | LCP poster, no-JS fallback, og fallback |
+| W1 | Ishihara at dawn | image (+ optional 12s video) | 4:5, 2K | The plate, the gel, the number that dissolves: AccessAudit's function physically | AccessAudit case card + page |
+| W2 | The split-flap boards | image + 10s video | 4:5, 2K + 16:9 10s | LEETCODE / CODEFORCES / ATCODER boards flipping ratings: the tracker as mechanism | CP Auto-Tracker case |
+| W3 | The night desk, monsoon | image | 4:5, 2K | Filter coffee, notebook columns, the phone lighting up: the internship in production | CecureUs case |
+| W4 | The price stamp | image | 4:5, 2K | Vermillion ink landing on a price tag: the pricing engine's decision | Decision Engine case |
+| U1 | Patches, sewn | image | 16:9, 2K, muted | Needle and thread sewing labels (pandas, ray) into cloth: fixes into others' fabric | Upstream ledger backdrop |
+| C1 | OG image | image | 1200x630 | The only text asset: wordmark + proof lines | Social preview |
+| E1 | Grain tiles | image | 512x512 x 8-10 | Monochrome film grain | Sitewide overlay |
 
-Total: 9 assets (1 video loop + 1 short ambience + 6 stills + grain variants). The prompt file must produce one complete, copy-pasteable prompt per asset, plus the consistency workflow (reference images, seeds) that keeps them in one world.
+Total: 6 stills + 2 videos (1 optional) + grain. Complete copy-paste prompts, chaining order, and the QA gate live in AI-ASSET-PROMPTS.md.
 
-## 9. Tech stack
+## 10. Tech stack
 
-- **Astro 5** (static output, vanilla TS islands) — same class as the Astro+GSAP award builds in research file 02; no React runtime.
-- **GSAP 3.15** — ScrollTrigger, SplitText, Flip; all free since the Webflow acquisition (research file 02 §4); `gsap.matchMedia()` branches desktop/touch/reduced-motion logic.
-- **Lenis 1.3** on `gsap.ticker`; **OGL 1.0.11** for the two shader planes.
-- Fonts self-hosted and subset (Fraunces variable + Archivo + JetBrains Mono, all OFL).
-- Budgets: ≤ 120KB gz total JS; hero video ≤ 6MB; covers ≤ 250KB each (AVIF/WebP); LCP < 2.5s; 60fps on a mid-range Android is the test device, not a MacBook.
+- **Astro 5**, static output, vanilla TS islands (no React runtime; the Astro-islands + GSAP pattern of cuberto and grellier, research/05/07).
+- **GSAP 3.13** (ScrollTrigger, SplitText, Flip, CustomEase; free since the Webflow acquisition) - `gsap.matchMedia()` branches desktop/touch/reduced-motion.
+- **Lenis 1.3** on the GSAP ticker, desktop only.
+- Fonts self-hosted and subset: Fraunces variable + Archivo + JetBrains Mono.
+- Budgets from the telemetry medians (research/04): JS <= 60KB gz (cohort cluster 37-66KB), total transfer <= 818KB, images <= 350KB plus the hero video, fonts 2 families <= 6 faces, `document.fonts.ready` < 800ms, LCP < 2.5s, 60fps on a mid-range Android as the test device.
 
-## 10. Performance and accessibility budget
+## 11. Performance and accessibility budget
 
-- Frame: 16.6ms all-in; animation work ≤ 10ms; compositor-only properties; one shared loop (section 4).
-- Contrast: ink/paper ≈ 16.5:1; phosphor/ink ≈ 14.7:1; deletion/ink ≈ 6.4:1; mute/ink ≈ 5.8:1 — all AA or better.
-- Keyboard: focus outlines never removed (the cursor is decoration, focus is function); pinned sections get a tab path to their end state; skip-to-content link.
-- Screen readers: SplitText 3.13 accessibility mode; ledger as real tables; all covers carry alt text describing the abstraction, not "image".
-- Reduced motion: full variant per section 4 kill list; the site remains fully readable with zero motion.
+- Frame: 16.6ms all-in, animation work <= 10ms, compositor-only properties, one shared loop, canvases N/A (no WebGL), `will-change` only during tweens.
+- Contrast: paper/ink ~13.5:1; vermillion/ink ~5.0:1; steel/ink ~5.3:1 - all AA or better; vermillion never used for body text on paper.
+- Keyboard: focus outlines never removed; the tape and sticky sections get a tab path to their end state; skip-to-content.
+- Screen readers: SplitText 3.13 accessibility mode; ledger as real tables; all covers carry alt text naming the actual objects ("a printed Ishihara test plate with a red filter slid halfway across it").
+- Reduced motion: the full policy (section 4). The site must remain fully readable with zero motion.
+- **The site passes its own audit:** axe-core clean at build time, the live self-audit on the AccessAudit case page, result line in the colophon. A portfolio whose flagship is a WCAG auditor cannot ship a single violation.
 
-## 11. Copy (drafts, first person, linked claims)
+## 12. Copy (drafts, first person, linked claims)
 
-- **Hero status line**: `IST 21:47 · reviewing ray#67943 · 22 merged upstream`
-- **Hero sub**: `Systems and product engineer. 22 patches merged into pandas, jq, Microsoft PyRIT and friends. One security product shipped. Every claim on this page links to its proof.`
-- **Manifesto**: section 3, screen 2.
-- **Ledger headers**: `shipped upstream` / `under review` (mono, uppercase, mute).
-- **About (150 words, beats: what/how/where/open-to)** — `[region — fill in]`.
-- **Contact**: `Say hello.` + mailto `a12san@[domain — fill in]` + GitHub + resume PDF.
-- **Footer**: local time · `v1.0 · designed and built by hand` · sound toggle.
-- **Fill-ins before build**: professional email, region label, resume PDF, domain. Nothing else is placeholder; every number is real.
+- **Role string:** `engineer · accessibility auditor · automation builder · upstream contributor`
+- **Hero status line:** `IST 21:47 · intern @ CecureUs · 22 merged upstream`
+- **Hero sub:** `I build AI products people use, and send fixes into the software they run. 22 patches merged upstream. Every claim on this page links to its proof.`
+- **Case one-liners:** AccessAudit: `Scans any URL for WCAG 2.1/2.2 violations, simulates color blindness and low vision, and writes the fix.` CecureUs: `A React Native app with a local LLaMA answering in under 20 seconds, and WhatsApp notifications that lifted engagement 10%.` Decision Engine: `A CRM that prices on its own, from what each customer actually does.` CP Auto-Tracker: `One Apps Script library, distributed across accounts, tracking three judge platforms daily.`
+- **Ledger headers:** `shipped upstream` / `under review` (mono, uppercase, steel).
+- **Who (150 words, beats: what / how / where / open-to).**
+- **Contact:** `Say hello.` + mailto + GitHub + LinkedIn + resume PDF.
+- **Footer:** local time · marquee · `v1.0 · designed and built by hand · imagery: generated, directed by Sainimal · this page: 0 axe-core violations, checked [date]`.
+- **Fill-ins before build:** domain decision (sainimal.dev), resume PDF export, re-verified PR counts. Nothing else is placeholder.
 
-## 12. Slop audit (applied from research file 01)
+## 13. Slop audit (research/01 checklist applied)
 
-| Fatal tell | Status here |
+| Fatal tell | Status |
 |---|---|
 | Pill badge + centered gradient hero | Absent: asymmetric hero, no badge, no gradient |
 | Inter / Space Grotesk / Instrument Serif | Absent: Fraunces wonk + Archivo + JetBrains Mono, each with a stated reason |
-| Indigo / purple / cream-amber | Absent: semantic diff palette, one accent |
+| Indigo / purple / cream-amber / neon-on-dark | Absent: the threshold palette, one vermillion accent, no glow |
+| Abstract waves / terrain / particles / "AI dust" | Banned outright; the v1 assets were exactly this and were rejected |
 | Three equal icon cards | Absent: sticky-stacking case cards, unequal by design |
-| Identical fade-up everywhere | Absent: choreographed grammar with per-role timing |
+| Identical fade-up everywhere | Absent: line masks, word-splits, tape scrub, each per role |
 | Invented stats / logo walls | Absent: every number dated + sourced + linked |
-| Fake terminal window | Avoided: mono is the typographic voice, not a macOS-window prop |
-| Default favicon / "Built with v0" | Custom `+` favicon; hand-built credit line |
-| Generic copy | Every line contains a name, date, number, or link |
+| Fake terminal window | Avoided: mono is a voice, not a macOS-window prop |
+| Screensaver ambient video | Absent: every video has one named event and a designed loop/replay |
+| Default favicon / "Built with v0" | Custom kolam favicon; hand-built credit in the colophon |
+| Generic copy | Every line carries a name, date, number, or link |
+| Baked-in garbled text | Text lives in HTML; only the five quoted asset strings render in images |
 
-Three authored-deviation signals (research file 01's "details only the author would produce"): the live review ticker, the WONK axis at display sizes, deletion-red used as diff semantics rather than decoration.
+## 14. Awwwards submission checklist and roadmap
 
-## 13. Awwards submission checklist
+Weights: Design 40 / Usability 30 / Creativity 20 / Content 10 (awwwards.com). Winners' pattern: Creativity is the top sub-score, Usability the lowest (research/07); this plan targets Creativity through the tape and the load ritual while keeping Usability high (the engineer's exception).
 
-Reported evaluation weights (research file 01, awwwards.com/about-evaluation): Design 40 / Usability 30 / Creativity 20 / Content 10, 18+ jurors, templates rejected. Before submitting: 60fps verified on mid-range Android; reduced-motion variant screenshotted; custom 404 live; contact email real and copyable; ledger data fresh; og-image attached; site tested with JS animation disabled; submission text leads with the verifiable-record story.
+Before submitting: 60fps verified on mid-range Android; reduced-motion variant screenshotted; the live self-audit passing and screenshotted; custom 404 live; contact email real and copyable; ledger data fresh; C1 attached; site tested with JS animation disabled; submission text leads with the verifiable-record story.
 
-## 14. Build roadmap and risks
+**Roadmap:** (1) static structure + real content + ledger.json; (2) motion system + transitions + reduced-motion policy; (3) generated assets in (AI-ASSET-PROMPTS.md order); (4) the tape + ticker + self-audit; (5) performance + a11y pass against section 11; (6) slop audit (section 13) + submission.
 
-**Phases**: (1) static structure + real content + ledger.json; (2) motion system + transitions; (3) WebGL + generated assets in; (4) data layer + ticker; (5) performance + a11y + reduced-motion pass; (6) slop audit (section 12) + Awwards submission.
-
-**Risks and mitigations**: hero video weight → 6MB cap + poster + DPR caps; Fraunces wonk readability → wonk only at display sizes, Archivo carries body; ledger staleness → build-time sync + dated stamps; over-animation → every animation must name its job (section 4); the concept reading as "terminal cliché" → no window chrome, no scanlines, mono is a voice not a prop.
+**Risks and mitigations:** hero video weight -> 6MB cap + poster LCP + replay-on-re-entry; Fraunces crowding -> Zodiak swap decided pre-build; the tape reading as gimmick -> scrub must reveal structure (date, repo, size), not slide; kolam reading as brochure -> documentary camera, imperfections, no saturation boost (research/06 Concept 1 risks); the self-audit finding real violations -> fix them before shipping, then the colophon line is honest; ledger staleness -> build-time sync + dated stamps.
