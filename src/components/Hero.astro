@@ -24,16 +24,32 @@
 
   <a class="cta" href="mailto:sainimal1ba@gmail.com">say hello</a>
 
-  <!--
-    [VID: H1 kolam-draw · 16:9 · 15s · one event (the draw) · <=6MB · muted ·
-     playsinline · plays once on load, holds last frame, replays on re-entry only]
-    [IMG: H1a kolam poster · 16:9 · 4K · the LCP image, fetchpriority=high,
-     also the no-JS and reduced-motion fallback]
-    [ANIM: preloader-exit -> kolam draw -> type walks its screen-reader demo,
-     one authored sentence, hero moments <= 1.75s]
-  -->
-  <div class="ph ph-vid" data-tag="VID H1" style="--ph-ar: 16/9">
-    kolam draw · one continuous line, drawn once · replaces this box
+  <!-- The artifact: H1, the kolam being drawn, plays once behind the type and
+       holds its final frame; replays on viewport re-entry only (motion.js heroRitual).
+       H1a is the LCP image (fetchpriority=high) and the no-JS / reduced-motion
+       fallback; the video fades in over it when playback starts. -->
+  <div class="hero-media">
+    <img
+      data-hero-poster
+      src="/images/h1a.webp"
+      alt="A rice-flour kolam freshly drawn on a dark wet-stone threshold at dawn; a straw broom rests at the left edge and a small brass oil lamp glows at the right."
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+    />
+    <video
+      data-hero-video
+      class="hero-video"
+      muted
+      playsinline
+      preload="auto"
+      poster="/images/h1a.webp"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <source src="/videos/h1.webm" type="video/webm" />
+      <source src="/videos/h1.mp4" type="video/mp4" />
+    </video>
   </div>
 
   <!-- [MODEL: 20-threshold-stone-slab + 19-kolam-flour-bowl + 04-brass-oil-lamp + 03-straw-broom] -->

@@ -55,3 +55,29 @@ export function tapeScrub(track) {
     scrollTrigger: { trigger: track, start: 'top top', end: '+=120%', scrub: 0 },
   });
 }
+
+// [ANIM: hero-ritual] H1 plays once behind the type and holds its final frame;
+// replays only on viewport re-entry after absence (a ritual, not a screensaver).
+// Reduced motion never reaches here: CSS serves the poster instead.
+export function heroRitual() {
+  const v = document.querySelector('[data-hero-video]');
+  if (!v || reduced) return;
+  tag('hero-ritual', 'play once on gate lift, hold last frame, replay on re-entry');
+  v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+  v.play().catch(() => {}); // data-saver or decode hiccup: the poster stays
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  let absent = false;
+  new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) {
+        absent = true;
+        if (!v.paused) v.pause();
+      } else if (absent) {
+        absent = false;
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      }
+    }
+  }, { threshold: 0.2 }).observe(hero);
+}
