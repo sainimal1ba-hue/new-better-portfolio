@@ -1,0 +1,101 @@
+---
+// Selected Work - four sticky-stacking case cards.
+// Each card renders its real models in a stage; cover images and case-page
+// media are placeholder-marked.
+const cases = [
+  {
+    index: '01 / 04',
+    name: 'AccessAudit',
+    tag: '1st place · Blaze a Trail 3.0',
+    line: 'Scans any URL for WCAG 2.1/2.2 violations, simulates color blindness and low vision, and writes the fix.',
+    stage: 'ishihara plate + filter gel + lightbox · 3 models',
+    models: [
+      { src: '/models/08-ishihara-plate.glb', p: [0, 0.35, 0], s: 0.55 },
+      { src: '/models/09-color-filter-gel.glb', p: [0.25, 0.5, 0.55], s: 0.32, r: [0, 0.2, -0.25] },
+      { src: '/models/10-small-lightbox.glb', p: [-0.15, 0, -0.35], s: 0.45 },
+    ],
+    img: 'W1 · ishihara-at-dawn · 4:5 · 2K',
+    anims: 'gel slides across the plate on hover = the simulation, physically · stamp lands "1st place" on case open',
+  },
+  {
+    index: '02 / 04',
+    name: 'CecureUs',
+    tag: 'student internship · jun 2026 - present',
+    line: 'A React Native app with a local LLaMA answering in under 20 seconds, and WhatsApp notifications that lifted engagement 10%.',
+    stage: 'smartphone + notebook + davara-tumbler · 3 models',
+    models: [
+      { src: '/models/06-smartphone.glb', p: [0.2, 0.18, 0], s: 0.5, r: [0, 0.4, 0] },
+      { src: '/models/07-spiral-notebook.glb', p: [-0.1, 0, 0.35], s: 0.45, r: [0, -0.3, 0] },
+      { src: '/models/05-davara-tumbler-set.glb', p: [-0.6, 0, -0.2], s: 0.28 },
+    ],
+    img: 'W3 · the night desk, monsoon · 4:5 · 2K',
+    anims: 'phone screen lights up (the app in production) · coffee steam, one drift, no loop',
+  },
+  {
+    index: '03 / 04',
+    name: 'Decision Engine CRM',
+    tag: 'finalist · Speedathon 26 at SRM',
+    line: 'A CRM that prices on its own, from what each customer actually does.',
+    stage: 'price tag + handloom fabric + rubber stamp · 3 models',
+    models: [
+      { src: '/models/12-paper-price-tag.glb', p: [0, 0.12, 0], s: 0.6 },
+      { src: '/models/13-handloom-fabric.glb', p: [0, -0.02, 0], s: 0.62 },
+      { src: '/models/11-rubber-stamp.glb', p: [0.55, 0.25, 0.3], s: 0.38, r: [0, -0.5, 0] },
+    ],
+    img: 'W4 · the price stamp · 4:5 · 2K',
+    anims: 'vermillion stamp lands on the tag = the pricing decision, 0.4s power4.in',
+  },
+  {
+    index: '04 / 04',
+    name: 'CP Auto-Tracker',
+    tag: 'distributed systems · boring infrastructure',
+    line: 'One Apps Script library, distributed across accounts, tracking three judge platforms daily.',
+    stage: 'split-flap board + mechanical keyboard · 2 models',
+    models: [
+      { src: '/models/01-split-flap-board.glb', p: [0, 0.15, 0], s: 0.5 },
+      { src: '/models/02-mechanical-keyboard.glb', p: [0, -0.1, 0.45], s: 0.45 },
+    ],
+    img: 'W2 · the split-flap boards · 4:5 · 2K',
+    anims: 'flaps flip 1582 -> ratings mid-flip band · optional 10s video W2 · 16:9',
+  },
+];
+---
+
+<section class="work" id="work" aria-label="Selected work">
+  <span class="mono">selected work · four cases, every claim linked</span>
+  <ul class="work-list" data-cards>
+    {
+      cases.map((c) => (
+        <li class="work-card">
+          <div class="stage">
+            <model-stage
+              data-label={c.stage}
+              data-models={JSON.stringify(c.models)}
+            />
+          </div>
+          <div class="meta">
+            <span class="mono index">{c.index}</span>
+            <h3 class="name">{c.name}</h3>
+            <span class="mono">{c.tag}</span>
+            <p class="one-liner">{c.line}</p>
+            <div class="ph ph-img" data-tag="IMG" style="--ph-ar: 4/5">
+              {c.img}
+            </div>
+            <span class="ph ph-anim" data-tag="ANIM">
+              {c.anims}
+            </span>
+            <div class="links mono">
+              <!-- [DATA: real links - repo / PR / release / demo, filled at content pass] -->
+              <span>repo ▸ placeholder</span>
+              <span>proof ▸ placeholder</span>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <span class="ph ph-anim" data-tag="ANIM" style="margin-top: 1.5rem">
+    sticky-stacking: covered card scales to 0.92 and dims to 0.5, scrubbed ·
+    cover revealed by clip-path wipe 0.8-1.0s expo.inOut
+  </span>
+</section>

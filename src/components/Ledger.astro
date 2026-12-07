@@ -1,0 +1,102 @@
+---
+// The Upstream Ledger - the signature section.
+// Real table, real PR states (checked 2026-12-07), real links.
+// The sewing models sit as the backdrop: patches sewn into fabric.
+const rows = [
+  {
+    repo: 'jqlang/jq', pr: 3712,
+    fix: 'docs: document to_entries support for arrays',
+    type: 'docs', date: '2026-12', status: 'merged',
+    url: 'https://github.com/jqlang/jq/pull/3712',
+  },
+  {
+    repo: 'ray-project/ray', pr: 67943,
+    fix: '[Data] Prune Parquet row groups for derived predicates',
+    type: 'perf', date: '2026-12', status: 'in review',
+    url: 'https://github.com/ray-project/ray/pull/67943',
+  },
+  {
+    repo: 'gofr-dev/gofr', pr: 4638,
+    fix: 'fix(pubsub/nats): fetch JetStream messages only when the handler is ready',
+    type: 'bug', date: '2026-12', status: 'in review',
+    url: 'https://github.com/gofr-dev/gofr/pull/4638',
+  },
+  {
+    repo: 'k2-fsa/sherpa-onnx', pr: 4256,
+    fix: 'Make VAD sharable between streams',
+    type: 'api', date: '2026-12', status: 'in review',
+    url: 'https://github.com/k2-fsa/sherpa-onnx/pull/4256',
+  },
+];
+---
+
+<section class="ledger" id="ledger" aria-label="The upstream ledger">
+  <span class="mono">the upstream ledger · public record, linked</span>
+
+  <div class="ledger-wrap">
+    <!--
+      [IMG: U1 patches-sewn · 16:9 · 2K · needle sewing vermillion-threaded
+       labels (pandas, ray) into cloth · muted · sits behind this section at
+       low opacity under a dark overlay]
+    -->
+    <!-- [MODEL: 14-sewing-needle + 15-thread-spool + 16-brass-thimble + 17-tailors-scissors + 18-woven-garment-label] -->
+    <div class="stage ledger-backdrop" aria-hidden="true">
+      <model-stage
+        data-spin="off"
+        data-label="u1 backdrop · the sewing table · 5 models"
+        data-models='[
+          {"src":"/models/14-sewing-needle.glb","p":[0,0.2,0],"s":0.5,"r":[0,0.3,0]},
+          {"src":"/models/15-thread-spool.glb","p":[1.1,0,-0.2],"s":0.28},
+          {"src":"/models/16-brass-thimble.glb","p":[-1.05,0,0.3],"s":0.2},
+          {"src":"/models/17-tailors-scissors.glb","p":[0.85,0.3,0.55],"s":0.4,"r":[0,1.2,0]},
+          {"src":"/models/18-woven-garment-label.glb","p":[-0.7,0.1,0.7],"s":0.42,"r":[0,0.6,0]}
+        ]'
+      ></model-stage>
+    </div>
+
+    <table class="ledger">
+      <caption class="mono" style="text-align:left">shipped upstream · 4 of 22 shown, synced 2026-12-07</caption>
+      <thead>
+        <tr>
+          <th scope="col">repo</th>
+          <th scope="col">pr</th>
+          <th scope="col">fix</th>
+          <th scope="col">type</th>
+          <th scope="col">date</th>
+          <th scope="col">status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr>
+              <td>{r.repo}</td>
+              <td>
+                <a href={r.url} target="_blank" rel="noopener">#{r.pr}</a>
+              </td>
+              <td>{r.fix}</td>
+              <td>{r.type}</td>
+              <td>{r.date}</td>
+              <td class={r.status === 'merged' ? 'status-merged' : 'status-review'}>
+                {r.status}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+
+    <p class="mono tape-note">
+      <!--
+        [ANIM: upstream-tape] the 10 strongest merged PRs as a horizontal
+        scrub-driven manifest (ScrollTrigger scrub 0), typeset like a shipping
+        log; scrubbing moves through time, each row links out
+      -->
+      <span class="ph ph-anim" data-tag="ANIM">upstream tape · horizontal scrub manifest · stub active</span>
+      <span class="ph ph-anim" data-tag="DATA">
+        live ticker · newest open PR, 6h cache, static fallback, synced [date] ·
+        18 more merged rows sync at build time into ledger.json
+      </span>
+    </p>
+  </div>
+</section>

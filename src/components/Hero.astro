@@ -1,0 +1,56 @@
+---
+// Hero - the threshold at dawn. Four real models compose the scene;
+// the kolam video/poster and the draw animation are placeholder-marked.
+---
+
+<section class="hero" id="top" aria-label="Sainimal G E, engineer">
+  <p class="mono status">
+    <span data-clock>IST --:--</span> · intern @ CecureUs ·
+    <span data-merged>22</span> merged upstream
+  </p>
+
+  <h1 class="wordmark" data-hero-line>Sainimal G&nbsp;E</h1>
+  <p class="role mono" data-hero-line>
+    engineer · accessibility auditor · automation builder · upstream contributor
+  </p>
+
+  <p class="statement" data-hero-line>
+    <em>Fixes go upstream.</em>
+  </p>
+  <p class="sub" data-hero-line>
+    I build AI products people use, and send fixes into the software they run.
+    22 patches merged upstream. Every claim on this page links to its proof.
+  </p>
+
+  <a class="cta" href="mailto:sainimal1ba@gmail.com">say hello</a>
+
+  <!--
+    [VID: H1 kolam-draw · 16:9 · 15s · one event (the draw) · <=6MB · muted ·
+     playsinline · plays once on load, holds last frame, replays on re-entry only]
+    [IMG: H1a kolam poster · 16:9 · 4K · the LCP image, fetchpriority=high,
+     also the no-JS and reduced-motion fallback]
+    [ANIM: preloader-exit -> kolam draw -> type walks its screen-reader demo,
+     one authored sentence, hero moments <= 1.75s]
+  -->
+  <div class="ph ph-vid" data-tag="VID H1" style="--ph-ar: 16/9">
+    kolam draw · one continuous line, drawn once · replaces this box
+  </div>
+
+  <!-- [MODEL: 20-threshold-stone-slab + 19-kolam-flour-bowl + 04-brass-oil-lamp + 03-straw-broom] -->
+  <div class="stage hero-stage" data-hero-stage>
+    <model-stage
+      data-spin="off"
+      data-label="hero threshold scene · 4 models"
+      data-models='[
+        {"src":"/models/20-threshold-stone-slab.glb","p":[0,0,0],"s":1.15},
+        {"src":"/models/19-kolam-flour-bowl.glb","p":[0.5,0.22,0.18],"s":0.26},
+        {"src":"/models/04-brass-oil-lamp.glb","p":[-0.6,0.22,-0.12],"s":0.4},
+        {"src":"/models/03-straw-broom.glb","p":[0.75,0.22,-0.2],"s":0.5,"r":[0,0.5,0.15]}
+      ]'
+    ></model-stage>
+  </div>
+
+  <span class="ph ph-anim" data-tag="ANIM">
+    broom sweep wipes yesterday's kolam (preloader exit beat) · lamp flame flicker
+  </span>
+</section>

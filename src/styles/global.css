@@ -1,0 +1,217 @@
+/* ============================================================
+   global.css - scaffold tokens + the placeholder system
+   Palette and type from DESIGN-PLAN.md section 2.
+   Font files are NOT self-hosted yet: [ASSET: fonts] placeholder
+   below; fallback stacks keep the scaffold readable.
+   ============================================================ */
+
+:root {
+  --ink: #16191C;
+  --paper: #F1EDE3;
+  --vermillion: #E8502F;
+  --steel: #8A939B;
+  --brass: #B08D57;
+
+  /* [ASSET: fonts fraunces-var archivo jetbrains-mono, self-hosted + subset] */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Archivo', Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* the cross-site primary curve, research/05 */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { background: var(--ink); color: var(--paper); }
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 380; }
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--steel);
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--vermillion); }
+:focus-visible { outline: 2px solid var(--vermillion); outline-offset: 3px; }
+.skip-link {
+  position: absolute; left: 1rem; top: -3rem; z-index: 100;
+  background: var(--vermillion); color: var(--ink);
+  padding: 0.5rem 1rem; font-family: var(--font-mono); font-size: 0.75rem;
+  transition: top 0.2s var(--ease-out);
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- section shells ---------- */
+section { padding: clamp(4rem, 12vh, 9rem) clamp(1.25rem, 5vw, 4rem); }
+section > .mono { display: block; margin-bottom: 1.5rem; }
+
+/* ============================================================
+   PLACEHOLDER SYSTEM - the visible markers you asked for.
+   Every box below marks where a real asset or animation lands.
+   They are scaffolding only and come out at production.
+   ============================================================ */
+
+.ph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--steel);
+  pointer-events: none;
+}
+.ph::after {
+  content: attr(data-tag);
+  position: absolute; top: 0.4rem; left: 0.5rem;
+  font-size: 0.62rem; letter-spacing: 0.14em;
+}
+
+/* image slots: dashed vermillion */
+.ph-img {
+  border: 1px dashed var(--vermillion);
+  background: rgba(232, 80, 47, 0.04);
+  aspect-ratio: var(--ph-ar, 4 / 5);
+}
+/* video slots: dashed steel */
+.ph-vid {
+  border: 1px dashed var(--steel);
+  background: rgba(138, 147, 155, 0.05);
+  aspect-ratio: var(--ph-ar, 16 / 9);
+}
+/* animation markers: dotted brass */
+.ph-anim {
+  border: 1px dotted var(--brass);
+  background: rgba(176, 141, 87, 0.05);
+  padding: 0.5rem 1rem;
+  display: inline-block;
+}
+
+/* 3D stage shells: real GLBs render here */
+.stage {
+  position: relative;
+  border: 1px solid rgba(241, 237, 227, 0.14);
+  background: rgba(241, 237, 227, 0.02);
+  min-height: 380px;
+}
+.stage model-stage { position: absolute; inset: 0; display: block; }
+.stage-label {
+  position: absolute; bottom: 0.5rem; left: 0.6rem; z-index: 2;
+  font-family: var(--font-mono); font-size: 0.62rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel);
+}
+.stage-missing {
+  position: absolute; top: 0.5rem; left: 0.6rem; z-index: 2;
+  font-family: var(--font-mono); font-size: 0.62rem; color: var(--vermillion);
+}
+
+/* ---------- grain overlay ---------- */
+/* [ASSET: E1 grain tiles 512x512 x8-10, 8-12 steps/s] - static stand-in below */
+.grain {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- preloader ---------- */
+.preloader {
+  position: fixed; inset: 0; z-index: 80;
+  background: var(--ink);
+  display: grid; place-items: center;
+  transition: opacity 0.5s var(--ease-out);
+}
+.preloader[data-done] { opacity: 0; pointer-events: none; }
+.preloader pre {
+  font-family: var(--font-mono); font-size: 0.72rem; line-height: 2;
+  color: var(--steel); text-transform: uppercase; letter-spacing: 0.12em;
+}
+.preloader .count { color: var(--vermillion); }
+
+/* ---------- hero ---------- */
+.hero { min-height: 100svh; display: grid; align-content: center; gap: 1.75rem; position: relative; }
+.hero .wordmark { font-size: clamp(3.5rem, 11vw, 10.5rem); line-height: 0.95; letter-spacing: -0.01em; }
+.hero .role { color: var(--paper); }
+.hero .statement { font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1.05; }
+.hero .statement em { font-style: normal; color: var(--vermillion); }
+.hero .sub { color: var(--steel); max-width: 44ch; }
+.cta {
+  display: inline-block; width: fit-content;
+  font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+  border: 1px solid var(--vermillion); color: var(--paper);
+  padding: 0.9rem 1.6rem; text-decoration: none;
+}
+.cta:hover { background: var(--vermillion); color: var(--ink); }
+.hero-stage { height: min(52vh, 560px); }
+
+/* ---------- work: sticky stacking cards ---------- */
+.work-list { list-style: none; display: grid; gap: 2rem; }
+.work-card {
+  position: sticky; top: 6vh;
+  border: 1px solid rgba(241, 237, 227, 0.14);
+  background: var(--ink);
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  min-height: 70vh;
+}
+.work-card .meta { display: grid; align-content: start; gap: 1rem; }
+.work-card .name { font-size: clamp(1.4rem, 3vw, 2.4rem); line-height: 1.1; }
+.work-card .index { color: var(--vermillion); }
+.work-card .one-liner { color: var(--steel); }
+.work-card .links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.work-card .ph-img { height: 100%; }
+@media (max-width: 800px) { .work-card { grid-template-columns: 1fr; min-height: unset; } }
+
+/* ---------- ledger ---------- */
+.ledger-wrap { position: relative; }
+.ledger-backdrop { opacity: 0.22; height: 46vh; position: absolute; inset: 0; pointer-events: none; }
+table.ledger { width: 100%; border-collapse: collapse; position: relative; background: rgba(22, 25, 28, 0.55); }
+table.ledger th, table.ledger td {
+  text-align: left; padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(241, 237, 227, 0.12);
+  font-size: 0.95rem;
+}
+table.ledger th { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--steel); }
+table.ledger td.status-merged { color: var(--vermillion); }
+table.ledger td.status-review { color: var(--steel); }
+table.ledger tr { transition: background 0.2s var(--ease-out); }
+table.ledger tbody tr:hover { background: rgba(232, 80, 47, 0.08); } /* [ANIM: row hover fill + cursor 'view pr'] */
+.tape-note { margin-top: 1rem; }
+
+/* ---------- who ---------- */
+.who .beats { display: grid; gap: 1.25rem; max-width: 62ch; }
+.currently { margin-top: 2.5rem; border: 1px solid rgba(241, 237, 227, 0.14); padding: 1.25rem 1.5rem; display: grid; gap: 0.5rem; width: fit-content; }
+
+/* ---------- contact / footer ---------- */
+.contact .display { font-size: clamp(3.5rem, 11vw, 10.5rem); line-height: 1; }
+.contact .rows { margin-top: 2rem; display: grid; gap: 0.75rem; }
+footer { border-top: 1px solid rgba(241, 237, 227, 0.14); padding: 2rem clamp(1.25rem, 5vw, 4rem); display: grid; gap: 1rem; }
+.marquee { overflow: clip; white-space: nowrap; color: var(--steel); } /* [ANIM: 30s ambient loop, speed linked to scroll velocity] */
+.colophon { color: var(--steel); }
+
+/* ---------- 404 ---------- */
+.diff-block {
+  font-family: var(--font-mono); font-size: 0.9rem; line-height: 1.9;
+  border: 1px solid rgba(241, 237, 227, 0.14); padding: 2rem; max-width: 62ch;
+  white-space: pre-wrap;
+}
+.diff-block .conflict { color: var(--vermillion); }
+
+/* ---------- reduced motion: the full policy, not a reset ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* every decorative animation lives in here; nothing outside */
+}
+@media (prefers-reduced-motion: reduce) {
+  .preloader { transition: none; }
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
