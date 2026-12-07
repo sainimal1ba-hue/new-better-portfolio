@@ -473,6 +473,21 @@ Edit this image. Dim the half-swept kolam until it is very faint: low contrast, 
 
 The repo still carries the round-1 clips (h1 FAIL, w2 FAIL, w1 GOOD with the faint-74 caveat). The h1 and w2 video fixes stay blocked until s-h1 and s-w2a pass as stills: fix the stills first, then re-run or edit the videos from the fixed frames per the round-1 video fix cards above.
 
+## QA round 3 results (December 7 2026) - the re-run videos
+
+The owner re-ran the h1 and w2 videos before the stills passed, so both clips inherit the round-2 frame flaws. Each clip was QA'd on 8-9 sampled frames plus endpoint comparisons against the approved reference stills, audio loudness, and a numeric border-diff camera check:
+
+| Asset | Verdict | What failed |
+|---|---|---|
+| h1 video, take 2 | FAIL | starts with flour residue on the stone (inherited from the round-2 s-h1); the kolam jumps from one loop motif to half the grid between t=4.0 and t=5.5 (the round-1 jump, moved earlier); the left third is crushed near-black (inherited); the broom hangs from the top edge through the whole clip instead of leaning from the left (inherited, breaks the H1a handoff). Camera locked, no sparkle, ends complete at rest and close to H1a, audio is room tone. |
+| w2 video, take 2 | FAIL | the first frame inherits the round-2 s-w2a flaws verbatim: the center board shows 1537 AND 1701 on two rows, and the right board's 0 hangs jammed mid-flip with a loose flap dangling below; a green/teal cast sits over the whole clip; one whole-frame ghost/dissolve beat at t=4.5; the right board still reads 1204 at t=8.0 and only lands 1248 in the final second, so the settle beat is squeezed. Real progress over round 1: the flips are genuinely mechanical at t=1.6-3.2 (half-rotated flaps, row-by-row snapping), camera locked, plates exact, end numbers correct, no sparkle. |
+
+The rule stands and is now proven twice: the videos inherit their frames. s-h1 and s-w2a must pass as stills first (round-3 fix prompts above), then the videos get re-run from those fixed frames. Take 2 did prove the mechanical-flip grammar works in Flow when the frames cooperate.
+
+### Ship transcodes (this round)
+
+The raw deliveries in public/videos/ are replaced by ship encodes of the same takes, per the section-11 budgets: audio stripped, 720p, H.264 CRF 26 with faststart plus a VP9 webm of each clip. h1: 1.3MB mp4 / 1.7MB webm. w2: 0.74MB / 0.68MB. w1 (the passing take, same transcode): 0.94MB / 0.65MB. All inside budget (h1 <= 6MB, w2/w1 <= 4MB); total video weight drops from 21.6MB to 5.8MB. The raw takes stay with the owner; the site serves these files directly, and the hero <video> picks the webm first with the mp4 as fallback.
+
 ## Sources
 
 Carried from v1 and v2 (opened and read, December 2026):
