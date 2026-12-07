@@ -1,0 +1,103 @@
+---
+// The Upstream Ledger - the signature section.
+// The tape: 10 strongest merged PRs as a horizontal scrub-driven manifest.
+// Under review: the 6 strongest open PRs, honestly labeled.
+// Real links only; practice PRs and forks excluded by design.
+import { MERGED, REVIEW, MERGED_COUNT, REVIEW_COUNT, SYNC_STAMP } from '../data/ledger';
+
+const newest = REVIEW[0]; // ray #67943 — the live ticker row
+---
+
+<section class="ledger-sec" id="ledger" aria-label="The upstream ledger">
+  <div class="ledger-wrap">
+    <!-- U1: patches sewn — the sewing table backdrop, low opacity -->
+    <div class="ledger-backdrop stage" aria-hidden="true">
+      <model-stage
+        data-spin="off"
+        data-label=""
+        data-models='[
+          {"src":"/models/14-sewing-needle.glb","p":[0,0.2,0],"s":0.5,"r":[0,0.3,0]},
+          {"src":"/models/15-thread-spool.glb","p":[1.1,0,-0.2],"s":0.28},
+          {"src":"/models/16-brass-thimble.glb","p":[-1.05,0,0.3],"s":0.2},
+          {"src":"/models/17-tailors-scissors.glb","p":[0.85,0.3,0.55],"s":0.4,"r":[0,1.2,0]},
+          {"src":"/models/18-woven-garment-label.glb","p":[-0.7,0.1,0.7],"s":0.42,"r":[0,0.6,0]}
+        ]'
+      ></model-stage>
+    </div>
+
+    <div class="ledger-inner">
+      <span class="mono">the upstream ledger · public record, every row links out</span>
+      <h2>Shipped <span class="accent">upstream.</span></h2>
+      <p class="ledger-sub">
+        {MERGED_COUNT} patches merged into software you probably already run — pandas, jq,
+        Microsoft PyRIT, wgsl-analyzer and more. {REVIEW_COUNT} more under review right now.
+        Practice PRs and forks stay off this ledger by design.
+      </p>
+
+      <!-- the tape: scrub through time -->
+      <div class="tape-pin" data-tape-pin>
+        <div class="tape-heads mono" aria-hidden="true">
+          <span>← scrub through time</span>
+          <span>{MERGED.length} of {MERGED_COUNT} merged shown</span>
+        </div>
+        <div class="tape-track" data-tape aria-label="Merged pull requests, newest last">
+          {
+            MERGED.map((r) => (
+              <a class="tape-row" href={r.url} target="_blank" rel="noopener" data-cursor="view pr">
+                <span class="repo">{r.repo}</span>
+                <span class="pr">#{r.pr}</span>
+                <span class="fix">{r.title}</span>
+                <span class="date">{r.date}</span>
+                <span class="impact">{r.impact}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- under review: real table semantics, scrolls horizontally on small screens -->
+      <div class="table-scroll">
+        <table class="review-table">
+          <caption class="mono" style="text-align:left; margin-bottom: 0.4rem">
+            under review · honest states, never badged as merged
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">repo</th>
+              <th scope="col">pr</th>
+              <th scope="col">what</th>
+              <th scope="col">state</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              REVIEW.map((r) => (
+                <tr>
+                  <td class="repo">{r.repo}</td>
+                  <td>
+                    <a href={r.url} target="_blank" rel="noopener">
+                      {r.pr > 0 ? `#${r.pr}` : 'queue'}
+                    </a>
+                  </td>
+                  <td>{r.title}</td>
+                  <td class="since">in review since {r.date}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ledger-foot">
+        <span class="ticker-live mono">
+          <span class="pulse" aria-hidden="true"></span>
+          latest under review: {newest.repo.split('/')[1]} #{newest.pr} · {newest.title}
+        </span>
+        <span class="mono">{SYNC_STAMP}</span>
+        <a class="mono" href="https://github.com/sainimal1ba-hue" target="_blank" rel="noopener" style="color: var(--paper)">
+          full record on github →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
