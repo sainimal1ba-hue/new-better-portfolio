@@ -409,6 +409,70 @@ The take passes on motion, loop, and camera. One optional edit to strengthen the
 Edit this video. Strengthen the number formed by the Ishihara plate's dots so it reads unambiguously as "74" - a seven and then a four - at a glance, in every frame where the plate is unfiltered. Keep everything else exactly the same: the locked camera, the gel sliding in from the right with its hard edge, the dissolve at the gel's edge, the pause, the gel sliding fully back out, the seamless loop with the first and last frame matching.
 ```
 
+## QA round 2 results and fix prompts (December 7 2026)
+
+The owner regenerated the 7 failed stills (e1 was not regenerated). Each was QA'd against its card's Check list; every failure claim was then re-verified with a second neutral pass on tight crops. Results:
+
+| Asset | Verdict | What failed |
+|---|---|---|
+| w3 | FAIL, one artifact only | every functional check passed (phone is a pure glow, scribbles unreadable, LC CF AC exact, steam, worn keycap, rainy window); one dark four-pointed sparkle on the desk at ~73% left / 80% top |
+| s-h1 | FAIL | comma-shaped white smudge at ~45%/67% plus a fleck and a thin streak nearby; the broom now enters from the top edge, handle cut off above the frame, breaking the H1a match; left third heavily crushed. The round-1 sparkle is gone. |
+| w2 still | FAIL | 1204 and the green tint are fixed; the center board still has no mid-flip row: 1701 sits directly under 1537 and the third row is blank dark cells; stray black sparkle on the wall at ~72%/78% |
+| s-w2a | FAIL | the double 1537/1701 rows are fixed; the right board's 0 in 1204 hangs jammed mid-flip with a loose flap card dangling below the cell and another loose flap in the row beneath; sparkle/diamond on the wall at ~84%/72% |
+| w1 still | FAIL | the dots still form no readable number; under the gel the digits stay faintly visible (dissolve unconvincing); dark diamond on the desk at ~70%/78%; fingerprint whorl on the gel. Two rounds without a readable 74: re-roll, do not edit again. |
+| s-w1 | FAIL | the 74 is now ambiguous (reads 74 or 24, soft, low contrast); the plate and lightbox run to the right edge instead of a clean dark desk edge |
+| c1 | FAIL | all five text strings still character-exact, but the background became a full photographic scene (door, sunlit pavement, broom, lamp) instead of the quiet dark ground; the kolam spans the middle of the frame (30-75% left, 35-70% top); sparkle at ~90%/84%. Revert to the round-1 take, then dim its kolam. |
+
+Systematic artifact: five of the seven takes carry a four-pointed sparkle or diamond outline in the lower-right region (w2, s-w2a, w1, w3, c1). Round 1 carried the same artifact on four takes. After every edit or roll, zoom the lower-right corner and strip any sparkle before submitting the take.
+
+### Fix: s-h1 (round 3, edit the round-2 take)
+
+```
+Edit this photograph. Three changes, everything else stays exactly the same. 1) Remove the small comma-shaped white smear on the stone at about 45% from the left, two-thirds down, along with the small pale fleck just left of it and the thin pale streak nearby: the swept stone must be completely clean and empty there. Only the faint worn ghost patch near the door on the right stays. 2) Move the straw broom so it leans into the frame from the left edge, matching the H1a reference: handle crossing the left edge on a diagonal, bristles resting on the stone; it must not hang from the top edge. 3) Lift the left third out of near-black: keep it as deep soft shadow with visible stone texture and film grain, never crushed. Keep the closed wooden door edge at the right, the brass oil lamp and its low flame at the far right, the wet-stone charcoal #16191C palette, the pre-dawn grey-gold light, the fixed camera and framing, the subtle 35mm film grain. No kolam, no dots, no flour anywhere. No text, no letters, no logos, no watermarks, no sparkles, no glints, no graphic marks anywhere.
+```
+
+### Fix: w2 still (round 3, edit the round-2 take)
+
+```
+Edit this photograph. Two changes, everything else stays exactly the same. 1) Rebuild the center split-flap board so all three rows are present and filled: the top row reading exactly 1537, the bottom row reading exactly 1701, and between them a middle row that is a chunky mechanical blur of half-rotated split flaps catching bright edge light - physical flap cards caught mid-rotation, never empty dark cells, never blank, never a smear. Currently the board shows 1537, then 1701 directly beneath it, then a row of empty dark cells: replace that layout. 2) Remove the small black four-pointed sparkle or star graphic mark from the wall at the lower right, about 72% from the left and 78% from the top. Keep everything else unchanged: the brass plates reading exactly LEETCODE, CODEFORCES, ATCODER, the left board's 1542, the right board's 1204, the dust, chipped paint, the dead half-flap, the tungsten light, the blue-grey wet-stone charcoal wall with no green tint, the composition. No text except the exact quoted strings. No sparkles, glints or graphic marks anywhere.
+```
+
+### Fix: s-w2a (round 3, edit the round-2 take)
+
+```
+Edit this photograph. Two changes, everything else stays exactly the same. 1) Settle the right split-flap board fully: its third digit, the 0 in 1204, currently hangs jammed mid-flip with a loose flap card dangling below the cell, and another loose flap card hangs in the row beneath. Every flap on every board must sit flush and settled; the right board reads exactly 1204 with all four digits crisp; no loose, dangling or hanging flap cards anywhere. 2) Remove the small four-pointed sparkle or diamond graphic mark from the wall at the lower right, about 84% from the left and 72% from the top. Keep everything else unchanged: the left board reading exactly 1542, the center board showing exactly one settled row reading 1537 with no other number anywhere on it, the brass plates reading exactly LEETCODE, CODEFORCES, ATCODER, the dust and chipped paint, the tungsten light, the blue-grey charcoal wall, the framing. No text except the exact quoted strings. No sparkles, glints or graphic marks anywhere.
+```
+
+### Fix: w1 still (round 3, re-roll; two edits failed to produce a readable 74)
+
+```
+A documentary still-life photograph, 4:5 portrait, made on a study desk at first light, fixed tripod, two light sources with one dominant: the white glow of a small lightbox from below, and a weak warm desk lamp from above. Subject: a printed Ishihara color-vision test plate lying on the lightbox at the desk's edge, shot in macro. The plate is a circle of densely packed colored dots on a pale ground, and the dots form one unmistakable number: 74. Build it the way a real Ishihara plate works: the dots that form the two digits 7 and 4 sit in a distinctly different color family, dull orange-red, from the surrounding dots, which are muted greens, browns and yellows; the contrast in color, not in brightness, makes the 74 pop instantly to normal vision, unmistakable at a glance, never ambiguous, never readable as 24 or 47. A rectangular color filter gel has been slid halfway across the plate, held by a hand entering from the right edge; where the gel covers the plate the digits dissolve into the dot field, the pattern a color-blind viewer sees; at the gel's hard edge the number is half present and half dissolved. The gel carries a thumbprint at its corner and a fine scratch; no fingerprint whorl patterns. Paper grain and slight dot misregistration visible on the plate. In the blurred foreground: the corner of a spiral notebook and a pencil with tooth marks; a pencil shaving lies on the desk. Desk surface dark, the color of wet-stone charcoal #16191C, with one old coffee ring. Lighting: the lightbox makes the plate glow softly from beneath, the desk lamp rakes from above leaving deep soft shadow that keeps detail, never pure black. Camera: fixed tripod, macro lens, straight-down three-quarter angle, 50mm-equivalent framing, shallow but honest depth of field. Style: documentary editorial photography, honest muted color, subtle 35mm film grain, restrained contrast. Composition: off-center, the plate sitting right of center, the blurred desk foreground filling the lower left as quiet negative space reserved for typography. No text except the exact quoted string 74 formed by the plate's dots. No waves, no terrain, no topographic contour lines, no particle fields, no floating dots, no glowing lines, no neon, no lens bloom, no glassmorphism, no gradient backgrounds, no centered composition, no uniform soft focus, no logos, no watermarks, no user-interface elements, no sparkles, no glints, no graphic marks of any kind.
+```
+
+### Fix: s-w1 (round 3, edit the round-2 take)
+
+```
+Edit this photograph. Two changes, everything else stays exactly the same. 1) Strengthen the number formed by the plate's dots so it reads unambiguously as 74 - a seven then a four - instantly at a glance: make the digit dots a distinctly different color family, dull orange-red, from the surrounding dots in muted greens, browns and yellows, so the contrast in color makes the 74 pop and could never be misread as 24 or 47. 2) Pull the plate and lightbox back from the right edge so the frame's right edge shows only the quiet dark desk surface, the color of wet-stone charcoal #16191C; the plate sits right of center but clear of the edge. Keep everything else the same: no filter gel, no hand, the notebook corner and pencil with tooth marks in the foreground, the coffee ring, the lightbox glow from below, the fixed camera, the film grain. No text except the number formed by the plate's dots. No sparkles, glints or graphic marks anywhere.
+```
+
+### Fix: w3 (round 3, edit the round-2 take; one artifact only)
+
+```
+Edit this photograph. One change only: remove the small dark four-pointed sparkle or diamond graphic mark drawn on the desk surface at the lower right, about 73% from the left and 80% from the top. Everything else stays exactly the same: the davara-tumbler with its steam, the keyboard with the worn keycap, the notebook with its LC, CF, AC column heads and faint unreadable scribbles, the phone as a pure overexposed unreadable glow, the rainy window at the top edge, the chewed pen cap, the coffee ring, the dog-eared page, the warm lamp raking from the left, the wet-stone charcoal #16191C desk, the film grain. No text except the tiny column heads exactly LC, CF, AC. No sparkles, glints or graphic marks anywhere.
+```
+
+### Fix: c1 (round 3; revert to the round-1 take, then edit)
+
+The round-2 take went the wrong way: it became a full photographic scene (door, sunlit pavement, broom, lamp) with the type laid over it. An OG image needs the quiet flat ground. Recover the round-1 take with `git show ed53f21:public/images/c1.png > c1-round1.png`, then edit it with:
+
+```
+Edit this image. Dim the half-swept kolam until it is very faint: low contrast, barely lighter than the dark ground, a ghost of a half-swept pattern confined strictly to the lower third of the frame, never bright, never dominant, never climbing past a third of the way up. Keep the background the quiet flat dark ground of wet-stone charcoal #16191C throughout - no door, no floor scene, no broom, no lamp, no photographic objects, no bright doorway. Keep all text exactly unchanged, character for character: the wordmark SAINIMAL in its serif, the thin vermillion rule beneath it, and the three monospace lines engineer. chennai., 22 patches merged upstream., every claim links to its proof. Keep the subtle film grain. No other text, letters, numbers, logos, watermarks, sparkles, glints or graphic marks anywhere.
+```
+
+### Videos: unchanged this round
+
+The repo still carries the round-1 clips (h1 FAIL, w2 FAIL, w1 GOOD with the faint-74 caveat). The h1 and w2 video fixes stay blocked until s-h1 and s-w2a pass as stills: fix the stills first, then re-run or edit the videos from the fixed frames per the round-1 video fix cards above.
+
 ## Sources
 
 Carried from v1 and v2 (opened and read, December 2026):
