@@ -1,0 +1,1472 @@
+/* ==========================================================================
+   SECTIONS.CSS — Round 2 Awwwards Comic-Book Layout & Living Cartoon Motion
+   ========================================================================== */
+
+/* 1. HERO — ISSUE #01 COMIC COVER */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: stretch;
+  padding: 6.2rem var(--pad) 2.2rem;
+}
+
+.hero-shell {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.comic-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--card);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 14px;
+}
+
+.masthead-left,
+.masthead-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.issue-box {
+  padding: 0.22rem 0.6rem;
+  background: var(--orange);
+  color: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.price-box {
+  padding: 0.2rem 0.55rem;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  font-size: 0.66rem;
+}
+
+.barcode {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 20px;
+}
+
+.barcode i {
+  display: block;
+  width: 2px;
+  background: var(--ink);
+}
+
+.barcode i:nth-child(2),
+.barcode i:nth-child(5) {
+  width: 4px;
+}
+
+.hero-core {
+  margin: auto 0;
+  max-width: 780px;
+}
+
+.speech-bubble {
+  position: relative;
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  font-weight: 900;
+  font-size: 1.05rem;
+  margin-bottom: 1.4rem;
+  transform: rotate(-2deg);
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -13px;
+  left: 26px;
+  width: 18px;
+  height: 18px;
+  background: var(--yellow);
+  border-right: var(--border);
+  border-bottom: var(--border);
+  transform: rotate(45deg);
+}
+
+.hero-title {
+  font-size: clamp(3.15rem, 8.2vw, 7.2rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  margin-bottom: 1.6rem;
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-bottom: 0.08em;
+}
+
+.hero-sub {
+  max-width: 46ch;
+  font-size: 1.08rem;
+  color: var(--ink-muted);
+  line-height: 1.62;
+  margin-bottom: 1.85rem;
+  background: rgba(255, 253, 247, 0.9);
+  padding: 0.85rem 1.05rem;
+  border-radius: 14px;
+  border: 2.5px dashed rgba(20, 20, 20, 0.35);
+}
+
+.hero-sub strong {
+  color: var(--ink);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hero-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 3px solid var(--ink);
+  color: var(--ink-muted);
+}
+
+/* 2. MANIFESTO — 3-PANEL SEQUENTIAL COMIC STRIP (BUTTERCUP ACT) */
+.manifesto {
+  padding: 3.5rem var(--pad) 5.5rem;
+}
+
+.manifesto-strip {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.strip-panel {
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 240px;
+}
+
+.sp-2 {
+  background: #fff6d1;
+}
+
+.sp-3 {
+  background: #e4fcef;
+}
+
+.panel-caption {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.28rem 0.7rem;
+  background: var(--ink);
+  color: var(--yellow);
+  border-radius: 8px;
+  font-size: 0.7rem;
+}
+
+.strip-text {
+  font-size: clamp(1.22rem, 2.1vw, 1.58rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.strip-sfx {
+  align-self: flex-end;
+  padding: 0.24rem 0.65rem;
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  transform: rotate(-3deg);
+  font-size: 0.7rem;
+}
+
+.hl-yellow,
+.hl-mint {
+  padding: 0.04em 0.24em;
+  border-radius: 8px;
+  border: 2.5px solid var(--ink);
+  color: var(--ink);
+  display: inline-block;
+}
+
+.hl-yellow {
+  background: var(--yellow);
+}
+
+.hl-mint {
+  background: var(--mint);
+}
+
+/* 3. SELECTED WORK — ASYMMETRIC COMIC SPLASH GRID */
+.work {
+  padding: 4rem var(--pad) 6rem;
+}
+
+.work-list {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+/* Asymmetric Magazine/Comic Pacing: EP 01 wide flagship (12), EP 02 (7) + EP 03 (5), EP 04 (12) */
+.work-card:nth-child(1),
+.work-card:nth-child(4) {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.4rem, 3vw, 2.6rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.work-card:nth-child(2) {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+}
+
+.work-card:nth-child(3) {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+}
+
+/* Stylized Comic Product UI Preview Frames */
+.ui-frame {
+  position: relative;
+  width: 100%;
+  background: var(--card);
+  border: var(--border);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--ink);
+  overflow: visible;
+}
+
+.ui-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 2.5px solid var(--ink);
+  background: var(--paper);
+  border-radius: 13px 13px 0 0;
+  font-size: 0.64rem;
+}
+
+.ui-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.ui-dots i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--orange);
+}
+
+.ui-dots i:nth-child(2) {
+  background: var(--yellow);
+}
+
+.ui-dots i:nth-child(3) {
+  background: var(--mint);
+}
+
+.ui-pill {
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  font-size: 0.6rem;
+}
+
+.pill-mint {
+  background: var(--mint);
+}
+.pill-yellow {
+  background: var(--yellow);
+}
+.pill-orange {
+  background: var(--orange);
+  color: var(--card);
+}
+
+.ui-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ui-score-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+}
+
+.ui-score {
+  padding: 0.55rem;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.6rem;
+}
+
+.ui-score strong {
+  font-size: 0.88rem;
+  color: var(--blue);
+}
+
+.ui-diff {
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  background: #141414;
+  color: #fffdf7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.64rem;
+}
+
+.d-del {
+  color: #ff8a7a;
+}
+
+.d-add {
+  color: #2ee59d;
+}
+
+.ui-chat {
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.chat-msg {
+  padding: 0.55rem 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.chat-user {
+  background: var(--paper);
+  align-self: flex-start;
+}
+
+.chat-ai {
+  background: #dcfce7;
+  align-self: flex-end;
+}
+
+.ui-mini-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  color: var(--blue);
+  padding-top: 0.35rem;
+}
+
+.crm-row {
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+}
+
+.crm-offer {
+  padding: 0.85rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--yellow);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.offer-price {
+  font-size: 1.85rem;
+  font-weight: 900;
+}
+
+.offer-meta {
+  font-size: 0.62rem;
+}
+
+.cp-line {
+  display: grid;
+  grid-template-columns: 88px 1fr 54px;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.64rem;
+}
+
+.cp-bar {
+  height: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.cp-bar i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+}
+
+.corner-sticker {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 0.66rem;
+  z-index: 4;
+}
+
+.work-card.tint-orange .work-art {
+  background: #ffe9e1;
+}
+
+.work-card.tint-blue .work-art {
+  background: #e4ecff;
+}
+
+.work-card.tint-yellow .work-art {
+  background: #fff3c4;
+}
+
+.work-card.tint-mint .work-art {
+  background: #dcfce7;
+}
+
+.work-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+
+.work-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ep-tag {
+  padding: 0.24rem 0.58rem;
+  background: var(--ink);
+  color: var(--card);
+  border-radius: 8px;
+}
+
+.badge-tag {
+  padding: 0.24rem 0.62rem;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.68rem;
+}
+
+.work-name {
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.work-line {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.work-outcome {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.58;
+}
+
+.work-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.metric-cell {
+  padding: 0.65rem 0.75rem;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.metric-k {
+  font-size: 0.62rem;
+  color: var(--ink-muted);
+}
+
+.metric-v {
+  font-size: 0.94rem;
+  font-weight: 900;
+}
+
+.work-foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.work-stack-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.work-stack-pills span {
+  padding: 0.26rem 0.56rem;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  font-size: 0.66rem;
+}
+
+.work-art {
+  border-radius: 16px;
+  border: var(--border);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  min-height: 260px;
+}
+
+.toon-svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+}
+
+/* 4. UPSTREAM LEDGER — HOLOGRAPHIC PR CARDS + TORN-EDGE BULLPEN DISPATCH */
+.ledger-sec {
+  padding: 4.5rem var(--pad) 6rem;
+}
+
+.ledger-head {
+  max-width: var(--max);
+  margin: 0 auto 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.ledger-title-row {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+}
+
+.ledger-kpis {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.kpi-sticker {
+  padding: 0.75rem 1.2rem;
+  border: var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 118px;
+}
+
+.kpi-blue {
+  background: var(--blue);
+  color: var(--card);
+  transform: rotate(-2deg);
+}
+
+.kpi-cream {
+  background: var(--card);
+  transform: rotate(2deg);
+}
+
+.kpi-num {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.kpi-lbl {
+  font-size: 0.66rem;
+}
+
+.ledger-intro {
+  max-width: 54ch;
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+
+.tape-pin {
+  max-width: var(--max);
+  margin: 0 auto 3.5rem;
+  padding: 1rem 0 1.5rem;
+}
+
+.tape-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.tape-count-pill {
+  padding: 0.3rem 0.75rem;
+  background: var(--blue);
+  color: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+}
+
+.tape-progress {
+  width: 100%;
+  height: 10px;
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.tape-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--blue);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.tape-viewport {
+  overflow: hidden;
+  padding: 0.4rem 0.2rem 0.8rem;
+}
+
+.tape-track {
+  display: flex;
+  gap: 1.35rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.pr-card {
+  position: relative;
+  overflow: hidden;
+  width: 350px;
+  flex-shrink: 0;
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+/* Holographic Comic Foil Sheen on Hover */
+.pr-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(
+    from 110deg at 50% 50%,
+    rgba(255, 92, 53, 0.12),
+    rgba(255, 212, 59, 0.16),
+    rgba(46, 229, 157, 0.14),
+    rgba(43, 107, 255, 0.14),
+    rgba(255, 92, 53, 0.12)
+  );
+  transition: opacity 0.25s ease;
+}
+
+.pr-card:hover .pr-foil {
+  opacity: 1;
+}
+
+.pr-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.pr-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.68rem;
+}
+
+.pr-issue {
+  padding: 0.18rem 0.5rem;
+  background: var(--ink);
+  color: var(--card);
+  border-radius: 6px;
+}
+
+.pr-type {
+  padding: 0.18rem 0.5rem;
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.pr-type.type-fix {
+  background: var(--orange);
+  color: var(--card);
+}
+
+.pr-type.type-feat {
+  background: var(--blue);
+  color: var(--card);
+}
+
+.pr-repo-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.pr-repo {
+  font-weight: 900;
+  font-size: 1.02rem;
+}
+
+.pr-num {
+  color: var(--blue);
+}
+
+.pr-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.28;
+}
+
+.pr-impact {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.pr-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.8rem;
+  border-top: 2.5px dashed rgba(20, 20, 20, 0.25);
+}
+
+.merged-stamp {
+  padding: 0.22rem 0.65rem;
+  background: var(--mint);
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  font-weight: 900;
+  transform: rotate(-4deg);
+}
+
+/* Torn-Edge Bullpen Dispatch Slip */
+.dispatch-slip {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(1.4rem, 2.8vw, 2.3rem);
+  background: #fffdf5;
+  border: var(--border);
+  border-top: 6px dashed var(--ink);
+  border-bottom: 6px dashed var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.dispatch-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 3px solid var(--ink);
+}
+
+.dispatch-title {
+  padding: 0.28rem 0.7rem;
+  background: var(--ink);
+  color: var(--card);
+  border-radius: 6px;
+}
+
+.dispatch-stamp {
+  color: var(--ink-muted);
+}
+
+.dispatch-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.dispatch-row {
+  display: grid;
+  grid-template-columns: 36px 200px 80px minmax(0, 1fr) 115px;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.9rem 0.6rem;
+  border-bottom: 2px dotted rgba(20, 20, 20, 0.25);
+  transition: background 0.15s ease;
+}
+
+.dispatch-row:hover {
+  background: var(--yellow);
+}
+
+.dispatch-check {
+  color: var(--blue);
+}
+
+.dispatch-repo {
+  font-weight: 800;
+}
+
+.dispatch-pr {
+  color: var(--orange);
+}
+
+.dispatch-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.dispatch-desc strong {
+  font-size: 0.94rem;
+}
+
+.dispatch-desc small {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.dispatch-date {
+  text-align: right;
+  font-size: 0.7rem;
+}
+
+.ledger-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+}
+
+/* 5. CHARACTER DOSSIER ZINE SPREAD */
+.who {
+  padding: 4.5rem var(--pad) 6rem;
+}
+
+.dossier-spread {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+.dossier-page {
+  padding: clamp(1.6rem, 3vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dossier-left {
+  border-right: 3px dashed var(--ink);
+}
+
+.bio-beats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.bio-beats strong {
+  color: var(--ink);
+}
+
+.telemetry-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.telemetry-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 2px dashed rgba(20, 20, 20, 0.2);
+}
+
+.telemetry-list > div:last-child {
+  border-bottom: 0;
+}
+
+.telemetry-list dt {
+  color: var(--ink-muted);
+  font-size: 0.68rem;
+}
+
+.telemetry-list dd {
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.open-quest {
+  color: #0e8a58;
+}
+
+/* Animated Stat Meters */
+.meter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.meter-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  margin-bottom: 0.38rem;
+}
+
+.meter-track {
+  width: 100%;
+  height: 14px;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.fill-mint {
+  background: var(--mint);
+}
+.fill-blue {
+  background: var(--blue);
+}
+.fill-orange {
+  background: var(--orange);
+}
+.fill-yellow {
+  background: var(--yellow);
+}
+
+.inventory-wrap {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 2.5px dashed rgba(20, 20, 20, 0.25);
+}
+
+.inv-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.7rem;
+}
+
+.inv-hint {
+  color: var(--orange);
+}
+
+.sg-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.sg-pills span {
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 0.72rem;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.sg-pills span.is-dragging {
+  cursor: grabbing;
+  position: relative;
+  z-index: 20;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.sg-pills .p-yellow {
+  background: var(--yellow);
+}
+
+.sg-pills .p-mint {
+  background: var(--mint);
+}
+
+.sg-pills .p-orange {
+  background: var(--orange);
+  color: var(--card);
+}
+
+.sg-pills .p-blue {
+  background: var(--blue);
+  color: var(--card);
+}
+
+/* 6. CONTACT & FOOTER */
+.contact {
+  padding: 4.5rem var(--pad) 6rem;
+}
+
+.contact-card {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem);
+  background: #e9fdf3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+}
+
+.contact-headline {
+  font-size: clamp(3.2rem, 9.5vw, 7.8rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.contact-sub {
+  max-width: 50ch;
+  color: var(--ink-muted);
+  font-size: 1.06rem;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  width: 100%;
+}
+
+.mail-cta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.8rem;
+  padding: 1.1rem 1.45rem;
+  border-radius: 16px;
+  background: var(--yellow);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  max-width: 560px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.mail-cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.mail-cta:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.mail-cta.is-copied {
+  background: var(--mint);
+}
+
+.mail-text {
+  font-size: clamp(1.1rem, 2.3vw, 1.55rem);
+  font-weight: 900;
+}
+
+.mail-badge {
+  padding: 0.38rem 0.78rem;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 0.68rem;
+}
+
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.site-footer {
+  border-top: 3px solid var(--ink);
+  padding: 1.6rem var(--pad);
+  background: var(--card);
+}
+
+.footer-grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.72rem;
+}
+
+.foot-left,
+.foot-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+/* 7. 404 PAGE */
+.not-found {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 6rem var(--pad) 3rem;
+}
+
+.not-found-inner {
+  max-width: 560px;
+  width: 100%;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.not-found-code {
+  font-size: clamp(4.5rem, 14vw, 8.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+}
+
+.not-found-text {
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+}
+
+/* 8. LIVING CARTOON ANIMATIONS (GPU-ONLY KEYFRAMES) */
+.toon-char {
+  display: inline-block;
+  transform-origin: center bottom;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.comic-burst {
+  position: fixed;
+  z-index: 1600;
+  pointer-events: none;
+  padding: 0.32rem 0.72rem;
+  border-radius: 10px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 0.78rem;
+  font-weight: 900;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+.anim-float-gentle {
+  animation: toonFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes toonFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.anim-eye-look {
+  animation: eyeLook 4.2s ease-in-out infinite;
+}
+
+@keyframes eyeLook {
+  0%,
+  35%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  45%,
+  60% {
+    transform: translate(-11px, -3px);
+  }
+  72%,
+  85% {
+    transform: translate(8px, 4px);
+  }
+}
+
+.anim-spin-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starSpin 9s linear infinite;
+}
+
+@keyframes starSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-wiggle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: toonWiggle 2.8s ease-in-out infinite;
+}
+
+@keyframes toonWiggle {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.anim-tag-swing {
+  transform-box: fill-box;
+  transform-origin: 85% 50%;
+  animation: tagSwing 3.2s ease-in-out infinite;
+}
+
+@keyframes tagSwing {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(-5deg);
+  }
+}
+
+.anim-bounce-coin {
+  animation: coinBounce 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+@keyframes coinBounce {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.anim-crown-float {
+  animation: crownFloat 2.6s ease-in-out infinite;
+}
+
+@keyframes crownFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+.anim-chat-1 {
+  animation: chatPop 3.6s ease-in-out infinite;
+}
+.anim-chat-2 {
+  animation: chatPop 3.6s ease-in-out infinite 0.35s;
+}
+.anim-chat-3 {
+  animation: chatPop 3.6s ease-in-out infinite 0.7s;
+}
+
+@keyframes chatPop {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+/* 9. RESPONSIVE & REDUCED MOTION */
+@media (max-width: 960px) {
+  .nav-links,
+  .nav-cta {
+    display: none;
+  }
+
+  .nav-burger {
+    display: inline-flex;
+  }
+
+  .manifesto-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .work-card:nth-child(1),
+  .work-card:nth-child(2),
+  .work-card:nth-child(3),
+  .work-card:nth-child(4) {
+    grid-column: span 12;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tape-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .tape-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pr-card {
+    width: 300px;
+    scroll-snap-align: start;
+  }
+
+  .dispatch-row {
+    grid-template-columns: 28px 1fr;
+    gap: 0.35rem 0.6rem;
+  }
+
+  .dispatch-pr,
+  .dispatch-date {
+    text-align: left;
+  }
+
+  .dossier-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .dossier-left {
+    border-right: 0;
+    border-bottom: 3px dashed var(--ink);
+  }
+}
+
+@media (max-width: 560px) {
+  .work-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .toon-preloader {
+    display: none !important;
+  }
+}

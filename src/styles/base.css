@@ -1,0 +1,574 @@
+/* ==========================================================================
+   BASE.CSS — Spider-Verse Print-Quality Comic Studio Design System
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/Fraunces.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #fff9ec;
+  --card: #fffdf7;
+  --ink: #141414;
+  --ink-muted: #4b4740;
+  --orange: #ff5c35;
+  --blue: #2b6bff;
+  --yellow: #ffd43b;
+  --mint: #2ee59d;
+  --border: 3px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+  --max: 1260px;
+  --pad: clamp(1.1rem, 4vw, 3rem);
+  --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(20, 20, 20, 0.075) 1px, transparent 1px);
+  background-size: 18px 18px;
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: clip;
+  position: relative;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.bang {
+  color: var(--orange);
+}
+
+/* Subtle CMYK Print Misregistration on Hover */
+.cmyk-hover {
+  transition: text-shadow 0.16s ease;
+}
+
+.cmyk-hover:hover {
+  text-shadow:
+    -2px 0 0 rgba(43, 107, 255, 0.55),
+    2px 0 0 rgba(255, 92, 53, 0.55);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.65rem 1.1rem;
+  background: var(--yellow);
+  color: var(--ink);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  font-weight: 800;
+  border-radius: 12px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Cartoon Preloader + Circular Looney-Tunes Iris-Wipe */
+html[data-preloading] {
+  overflow: hidden;
+}
+
+.toon-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+  clip-path: circle(150% at 72% 46%);
+  transition: clip-path 0.72s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.toon-preloader.is-iris-open {
+  clip-path: circle(0% at 72% 46%);
+  pointer-events: none;
+}
+
+@media (max-width: 960px) {
+  .toon-preloader {
+    clip-path: circle(150% at 50% 38%);
+  }
+  .toon-preloader.is-iris-open {
+    clip-path: circle(0% at 50% 38%);
+  }
+}
+
+.pre-card {
+  width: min(320px, calc(100% - 2.5rem));
+  padding: 2rem 1.75rem;
+  border-radius: 22px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--orange);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.pre-buddy {
+  width: 78px;
+  height: 78px;
+  animation: preBounce 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
+}
+
+@keyframes preBounce {
+  from {
+    transform: translateY(0) scale(1.04, 0.96);
+  }
+  to {
+    transform: translateY(-10px) scale(0.96, 1.06);
+  }
+}
+
+.pre-label {
+  font-size: 0.74rem;
+  color: var(--ink);
+}
+
+.pre-bar-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  border: 3px solid var(--ink);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.pre-bar-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--yellow);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.pre-pct {
+  font-size: 0.82rem;
+  color: var(--orange);
+}
+
+/* Pre-baked static tiled paper-grain layer (zero Safari GPU repaint cost) */
+.paper-grain-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+  background-repeat: repeat;
+}
+
+.page-counter {
+  padding: 0.34rem 0.65rem;
+  border-radius: 8px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  font-size: 0.66rem;
+}
+
+@media (max-width: 960px) {
+  .page-counter {
+    display: none;
+  }
+}
+
+/* Persistent Spider-Verse Cel-Shaded 3D Cartoon World — FOREGROUND STAGE (above cards, below nav!) */
+.world-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 400;
+  pointer-events: none;
+}
+
+.page-layer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Chunky Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  z-index: 900;
+  pointer-events: none;
+  background: rgba(20, 20, 20, 0.08);
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--orange);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   COMIC PRIMITIVES: PANELS, STICKERS, TACTILE PRESS-DOWN BUTTONS
+   ========================================================================== */
+.comic-panel {
+  background: var(--card);
+  border: var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sticker:hover {
+  transform: rotate(-4deg) scale(1.06);
+}
+
+.sticker-yellow {
+  background: var(--yellow);
+}
+
+.sticker-mint {
+  background: var(--mint);
+}
+
+.sticker-orange {
+  background: var(--orange);
+  color: var(--card);
+}
+
+.sticker-blue {
+  background: var(--blue);
+  color: var(--card);
+}
+
+.sticker-cream {
+  background: var(--card);
+}
+
+.comic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.45rem;
+  border-radius: 14px;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  font-weight: 800;
+  font-size: 0.94rem;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.comic-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.comic-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn-orange {
+  background: var(--orange);
+  color: var(--card);
+}
+
+.btn-cream {
+  background: var(--card);
+  color: var(--ink);
+}
+
+.btn-small {
+  padding: 0.6rem 1.05rem;
+  font-size: 0.82rem;
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   COMIC-STRIP FLOATING NAV + PROCEDURAL SFX TOGGLE
+   ========================================================================== */
+.nav-shell {
+  position: fixed;
+  top: 1rem;
+  left: 0;
+  right: 0;
+  z-index: 600;
+  padding: 0 var(--pad);
+  pointer-events: none;
+}
+
+.nav {
+  pointer-events: auto;
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.75rem 0.55rem 0.9rem;
+  border-radius: 18px;
+  background: var(--card);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 900;
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
+}
+
+.brand-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--yellow);
+  border: 2.5px solid var(--ink);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.nav-links a {
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  border: 2px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.is-current {
+  background: var(--yellow);
+  border-color: var(--ink);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.sfx-toggle {
+  padding: 0.44rem 0.78rem;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 0.68rem;
+  transition: background 0.14s ease, transform 0.12s ease;
+}
+
+.sfx-toggle.is-on {
+  background: var(--mint);
+}
+
+.sfx-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 11px;
+  background: var(--orange);
+  color: var(--card);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.nav-cta:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.nav-cta:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.nav-burger {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 2.5px solid var(--ink);
+  background: var(--yellow);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nav-burger span {
+  display: block;
+  width: 16px;
+  height: 2.5px;
+  background: var(--ink);
+  transition: transform 0.2s ease;
+}
+
+.nav-burger.is-open span:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.nav-burger.is-open span:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+/* Mobile Drawer */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 550;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  padding: 5.5rem var(--pad) 2.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobile-drawer-inner > a {
+  font-size: clamp(1.9rem, 8vw, 3rem);
+  font-weight: 900;
+  padding: 0.6rem 1rem;
+  background: var(--card);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 14px;
+}
+
+.mobile-drawer-foot {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Shared Section Headers */
+.section-head {
+  max-width: var(--max);
+  margin: 0 auto 2.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.section-title {
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}

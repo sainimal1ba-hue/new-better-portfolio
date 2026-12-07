@@ -1,109 +1,106 @@
 ---
-// Ledger — section C: the upstream log. A deliberate NIGHT REGISTER: the same
-// instrument language (hairline rules, mono labels, reg marks, tabular
-// numerals) inverted onto ink ground — and, because this site audits itself,
-// the register carries its own live contrast readout: every pairing it uses
-// is measured from its computed styles in the visitor's browser.
+// Upstream Ledger — Velocity-skewed holographic PR trading cards (Cobalt Act)
+// + "AT THE PRINTERS" torn-edge comic bullpen dispatch slip.
 import { MERGED, REVIEW, MERGED_COUNT, REVIEW_COUNT, SYNC_STAMP } from '../data/ledger';
-import { SITE } from '../data/site';
 
-const rowDelay = (i: number) => `--d:${(0.04 + i * 0.045).toFixed(3)}s`;
+const newest = REVIEW[0];
 ---
-<section class="ledger" id="ledger" aria-label="The upstream ledger">
-  <div class="ticks-x ticks-x--inv" data-rule aria-hidden="true"></div>
-  <header class="sec-head" data-reveal>
-    <span class="sec-no mono">sec. C</span>
-    <h2>The upstream ledger</h2>
-    <p class="sec-meta">night register — same rules, ink ground · {MERGED_COUNT} merged · every row linked</p>
-    <p class="sec-verify mono" data-verify="ledger">✓ live check — counting…</p>
-  </header>
 
-  <p class="ledger-intro" data-reveal style="--d:.08s">
-    Fixes go upstream: reproduce the bug, patch it, test it, send it back to the project that owns it.
-    <b>Merged means merged</b> — and review rows stay labeled review, because at 44,000-star projects the
-    clock is reviewer bandwidth, not code quality. Rows are ordered by reach, not date — the strongest
-    first, dates on the left.
-  </p>
-
-  <div class="log-group">
-    <p class="log-group-head mono" data-reveal>
-      <span><span class="ttl">shipped upstream</span> — the 10 strongest of {MERGED_COUNT} merged</span>
-      <span>{SYNC_STAMP}</span>
-    </p>
-    <div class="log-rows">
-      {MERGED.map((r, i) => (
-        <a class="log-row" href={r.url} target="_blank" rel="noopener" data-reveal style={rowDelay(i)}>
-          <span class="l-date num">{r.date}</span>
-          <span class="l-repo">{r.repo}</span>
-          <span class="l-type">{r.type}</span>
-          <span class="l-title">
-            {r.title}
-            {r.impact && <span class="impact">{r.impact}</span>}
-          </span>
-          <span class="l-status merged">merged <span class="l-out" aria-hidden="true">↗</span></span>
-        </a>
-      ))}
-    </div>
-  </div>
-
-  <div class="log-group">
-    <p class="log-group-head mono" data-reveal>
-      <span><span class="ttl">in review</span> — 6 strongest of {REVIEW_COUNT} open</span>
-      <span>reviewer bandwidth sets the clock</span>
-    </p>
-    <div class="log-rows">
-      {REVIEW.map((r, i) => (
-        <a class="log-row" href={r.url} target="_blank" rel="noopener" data-reveal style={rowDelay(i)}>
-          <span class="l-date num">{r.date}</span>
-          <span class="l-repo">{r.repo}</span>
-          <span class="l-type">{r.type}</span>
-          <span class="l-title">
-            {r.title}
-            {r.impact && <span class="impact">{r.impact}</span>}
-          </span>
-          <span class="l-status review">review <span class="l-out" aria-hidden="true">↗</span></span>
-        </a>
-      ))}
-    </div>
-  </div>
-
-  <div class="panel panel--night reg" data-reveal style="--d:.1s">
-    <div class="panel-head">
-      <span class="panel-title">night register — its own ink, measured live</span>
-      <span class="panel-sub mono">same wcag 2.2 math · this section's computed styles, in your browser, now</span>
-    </div>
-    <div class="specimen-rows">
-      <div class="spec-row" data-pair="ledger">
-        <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#F2F0E9"></span><span class="sw b" style="background:#191A17"></span></span>
-        <span class="spec-label">register text — paper on ink</span>
-        <span class="spec-ratio num" data-ratio>···</span>
-        <span class="spec-verdict num" data-verdict>···</span>
-      </div>
-      <div class="spec-row" data-pair="ledger-sec">
-        <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#A6AA9C"></span><span class="sw b" style="background:#191A17"></span></span>
-        <span class="spec-label">register dates — steel-ink on ink</span>
-        <span class="spec-ratio num" data-ratio>···</span>
-        <span class="spec-verdict num" data-verdict>···</span>
-      </div>
-      <div class="spec-row" data-pair="ledger-acc">
-        <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#EE7A4E"></span><span class="sw b" style="background:#191A17"></span></span>
-        <span class="spec-label">register verdicts — vermillion-ink on ink</span>
-        <span class="spec-ratio num" data-ratio>···</span>
-        <span class="spec-verdict num" data-verdict>···</span>
+<section class="ledger-sec" id="ledger" aria-label="The Upstream Ledger">
+  <div class="ledger-head" data-pop>
+    <span class="sticker sticker-blue mono">CHAPTER 02 · OPEN SOURCE</span>
+    <div class="ledger-title-row">
+      <h2 class="section-title cmyk-hover">Shipped Upstream!</h2>
+      <div class="ledger-kpis mono">
+        <div class="kpi-sticker kpi-blue">
+          <span class="kpi-num">{MERGED_COUNT}</span>
+          <span class="kpi-lbl">MERGED PRS</span>
+        </div>
+        <div class="kpi-sticker kpi-cream">
+          <span class="kpi-num">{REVIEW_COUNT}</span>
+          <span class="kpi-lbl">IN REVIEW</span>
+        </div>
       </div>
     </div>
-    <p class="spec-foot mono">
-      a dark register on an auditing site must audit itself first — an accessibility portfolio cannot ship one
-      sub-4.5:1 pair, here or anywhere. these ratios are computed from this section's own computed styles at
-      load, and recompute through whichever lens is active. the paper half of the page is measured too, in
-      report 01.
+    <p class="ledger-intro">
+      Real patches merged into pandas, jq, Microsoft PyRIT, wgsl-analyzer, and more.
+      Every trading card links straight to its public GitHub pull request.
     </p>
   </div>
 
-  <p class="log-foot mono" data-reveal style="--d:.08s">
-    <span>practice PRs and fork noise excluded by curation, not hidden by styling</span>
-    <a href={`${SITE.github}/pulls`} target="_blank" rel="noopener">
-      the full trail — github.com/{SITE.github.split('/').pop()} ↗
-    </a>
-  </p>
+  <!-- Horizontal holographic trading-card rail -->
+  <div class="tape-pin" data-tape-pin>
+    <div class="tape-bar mono">
+      <span>SCROLL TO FLIP THROUGH MERGED ISSUES →</span>
+      <span class="tape-count-pill">
+        <strong data-tape-counter>01</strong> / {String(MERGED.length).padStart(2, '0')}
+      </span>
+    </div>
+
+    <div class="tape-progress" aria-hidden="true">
+      <div class="tape-progress-fill" data-tape-progress></div>
+    </div>
+
+    <div class="tape-viewport">
+      <div class="tape-track" data-tape aria-label="Merged pull requests">
+        {
+          MERGED.map((r, i) => (
+            <a class="comic-panel pr-card" href={r.url} target="_blank" rel="noopener" data-skew-card>
+              <div class="pr-foil" aria-hidden="true"></div>
+              <div class="pr-card-top mono">
+                <span class="pr-issue">ISSUE #{String(i + 1).padStart(2, '0')}</span>
+                <span class={`pr-type type-${r.type}`}>{r.type.toUpperCase()}</span>
+                <span class="pr-date">{r.date}</span>
+              </div>
+
+              <div class="pr-repo-row">
+                <span class="pr-repo">{r.repo}</span>
+                <span class="pr-num mono">#{r.pr}</span>
+              </div>
+
+              <h3 class="pr-title">{r.title}</h3>
+              <p class="pr-impact">{r.impact}</p>
+
+              <div class="pr-card-foot mono">
+                <span class="merged-stamp cmyk-hover">MERGED!</span>
+                <span class="pr-arrow" aria-hidden="true">OPEN PR ↗</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Torn-Edge Bullpen Dispatch Slip (Replaces Plain Table) -->
+  <div class="dispatch-slip" data-pop>
+    <div class="dispatch-head mono">
+      <span class="dispatch-title">AT THE PRINTERS // IN-PRESS DISPATCH</span>
+      <span class="dispatch-stamp">{SYNC_STAMP.toUpperCase()}</span>
+    </div>
+
+    <div class="dispatch-list" role="list" aria-label="Pull requests currently under review">
+      {
+        REVIEW.map((r) => (
+          <a class="dispatch-row" href={r.url} target="_blank" rel="noopener" role="listitem">
+            <span class="dispatch-check mono" aria-hidden="true">[ ]</span>
+            <span class="dispatch-repo mono">{r.repo}</span>
+            <span class="dispatch-pr mono">{r.pr > 0 ? `#${r.pr}` : 'QUEUE'}</span>
+            <span class="dispatch-desc">
+              <strong>{r.title}</strong>
+              <small>{r.impact}</small>
+            </span>
+            <span class="dispatch-date mono">{r.date} ↗</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="ledger-foot mono">
+      <span>LATEST DISPATCH: {newest.repo} #{newest.pr}</span>
+      <a class="comic-btn btn-small btn-cream" href="https://github.com/sainimal1ba-hue" target="_blank" rel="noopener">
+        Full GitHub Record ↗
+      </a>
+    </div>
+  </div>
 </section>

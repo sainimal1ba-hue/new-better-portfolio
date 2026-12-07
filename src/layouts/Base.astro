@@ -2,14 +2,19 @@
 import '../styles/global.css';
 import { SITE } from '../data/site';
 
-interface Props { title?: string; description?: string }
+interface Props {
+  title?: string;
+  description?: string;
+}
+
 const {
-  title = 'Sainimal G E — the keyboard that ships itself',
-  description = 'Sainimal G E builds software that audits software: accessibility auditing, AI products, automation, 22 patches merged upstream. The hero is a hand-coded mechanical keyboard that types his real PR record.',
+  title = 'Sainimal G E — Software Engineer & Open-Source Builder',
+  description = 'Cartoon-crafted 3D portfolio of Sainimal G E: AI products with real users, 22 patches merged upstream into pandas, jq, Microsoft PyRIT, and more.',
 } = Astro.props;
 ---
+
 <!doctype html>
-<html lang="en">
+<html lang="en" data-preloading>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,80 +23,111 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#131009" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23131009'/%3E%3Crect x='2' y='5' width='12' height='7' rx='1' fill='none' stroke='%23D9A036' stroke-width='1.4'/%3E%3Crect x='4' y='7' width='8' height='1.6' fill='%23D9A036'/%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#FFF9EC" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23FFD43B' stroke='%23141414' stroke-width='3'/%3E%3Ccircle cx='12' cy='13' r='2.3' fill='%23141414'/%3E%3Ccircle cx='20' cy='13' r='2.3' fill='%23141414'/%3E%3Cpath d='M11 19c1.5 2.4 8.5 2.4 10 0' fill='none' stroke='%23141414' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
     <link rel="preload" href="/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <noscript><style>.toon-preloader { display: none !important; }</style></noscript>
   </head>
   <body>
-    <a class="skip" href="#main">skip to content</a>
-    <header class="nav">
-      <a class="brand" href="/#top">SAINIMAL<span class="v">·</span>KBD</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#work">work</a>
-        <a href="#ledger">ledger</a>
-        <a href="#who">who</a>
-        <a href="#contact">contact</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Pre-baked static tiled paper-grain layer (zero GPU repaint lag) -->
+    <div class="paper-grain-layer" aria-hidden="true"></div>
+
+    <!-- Persistent 6-Act Cel-Shaded 3D Cartoon Buddy -->
+    <canvas class="world-canvas" data-world-canvas aria-hidden="true"></canvas>
+
+    <!-- Chunky comic progress bar -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" data-scroll-bar></div>
+    </div>
+
+    <!-- Comic-strip floating header -->
+    <header class="nav-shell" data-nav>
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="/#top">
+          <span class="brand-badge" aria-hidden="true">SG</span>
+          <span>SAINIMAL</span>
+        </a>
+
+        <div class="nav-links" role="list">
+          <a href="/#work" data-nav-link="work">Projects</a>
+          <a href="/#ledger" data-nav-link="ledger">Upstream</a>
+          <a href="/#who" data-nav-link="who">Dossier</a>
+          <a href="/#contact" data-nav-link="contact">Say Hi</a>
+        </div>
+
+        <div class="nav-right">
+          <span class="page-counter mono" data-page-counter aria-hidden="true">P. 01/05</span>
+          <button
+            type="button"
+            class="sfx-toggle mono"
+            data-sfx-toggle
+            aria-pressed="false"
+            title="Toggle cartoon sound effects"
+          >
+            SFX: OFF
+          </button>
+          <a class="nav-cta" href="/#contact">
+            <span>Let's team up</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            class="nav-burger"
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            data-menu-toggle
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </nav>
-      <p class="nav-ro mono" aria-label="Chennai local time">
-        chennai · ist
-        <span class="ro-val" data-clock>--:--:--</span>
-      </p>
     </header>
-    <main id="main">
+
+    <!-- Mobile drawer -->
+    <div class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <a href="/#work" data-drawer-link>01 · Projects</a>
+        <a href="/#ledger" data-drawer-link>02 · Upstream</a>
+        <a href="/#who" data-drawer-link>03 · Dossier</a>
+        <a href="/#contact" data-drawer-link>04 · Say Hi</a>
+        <div class="mobile-drawer-foot mono">
+          <span>{SITE.location}</span>
+          <a href="/resume.pdf" download>Resume PDF ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-layer">
       <slot />
-    </main>
-    <footer class="colophon">
-      <div>
-        <b>chennai · ist</b><br />
-        <span class="time" data-clock>--:--:--</span><br />
-        <span>engine <span data-fps>— fps</span></span>
-      </div>
-      <div>
-        <b>materials</b><br />
-        pbt caps · brass weight · anodized case<br />
-        canvas 2.5d — painter's algorithm, no webgl<br />
-        dpr cap 1.5 · one raf loop · paused offscreen
-      </div>
-      <div>
-        <b>type</b><br />
-        archivo — machine nameplate energy<br />
-        jetbrains mono — data, legends, the tape<br />
-        every visual drawn by code — no images
-      </div>
-      <div>
-        <b>design + code — sainimal g e</b><br />
-        <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
-        {SITE.version} · tungsten &amp; basalt
-      </div>
-    </footer>
+    </div>
+
     <script>
-      // header: hides as you scroll down (content never fights it), returns on scroll up
-      (() => {
-        const nav = document.querySelector('.nav') as HTMLElement | null;
-        if (!nav) return;
-        let lastY = scrollY, ticking = false;
-        const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const upd = () => {
-          const y = scrollY;
-          if (rm || y < 90) nav.classList.remove('hidden');
-          else if (y > lastY + 6) nav.classList.add('hidden');
-          else if (y < lastY - 6) nav.classList.remove('hidden');
-          lastY = y; ticking = false;
-        };
-        addEventListener('scroll', () => {
-          if (!ticking) { ticking = true; requestAnimationFrame(upd); }
-        }, { passive: true });
-      })();
-    </script>
-    <script>
-      // live IST clock — the one readout that never lies
-      const clocks = document.querySelectorAll('[data-clock]');
-      const tick = () => {
-        const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour12: false });
-        clocks.forEach((c) => (c.textContent = t + ' ist'));
+      import { runPreloader } from '../scripts/preloader.js';
+      import { startTicker } from '../scripts/ticker.js';
+      import { initWorldWebGL } from '../scripts/world-webgl.js';
+      import { initMotion } from '../scripts/motion.js';
+
+      startTicker();
+      initWorldWebGL();
+      runPreloader();
+
+      let started = false;
+      const start = () => {
+        if (started) return;
+        started = true;
+        initMotion();
       };
-      tick(); setInterval(tick, 1000);
+
+      document.addEventListener('preloader:done', start, { once: true });
+      if (!document.documentElement.hasAttribute('data-preloading')) start();
     </script>
   </body>
 </html>

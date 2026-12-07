@@ -1,30 +1,54 @@
 ---
-// Contact — section E: file a report. Email copyable in one click, real links.
+// Contact — Giant comic-book finale splash + tactile copy-email button + clean footer.
 import { SITE } from '../data/site';
-const [user, host] = SITE.email.split('@');
 ---
 
 <section class="contact" id="contact" aria-label="Contact">
-  <header class="sec-head" data-reveal>
-    <span class="sec-no mono">sec. E</span>
-    <h2>File a report<em>.</em></h2>
-    <p class="sec-meta">one email · answered from chennai · no middleman</p>
-    <p class="sec-verify mono" data-verify="contact">✓ live check — counting…</p>
-  </header>
+  <div class="comic-panel contact-card" data-pop>
+    <span class="sticker sticker-yellow mono">FINAL CHAPTER · SAY HI</span>
 
-  <div class="contact-grid">
-    <div class="mail-row" data-reveal style="--d:.06s">
-      <button class="mail-big num" type="button" data-copy={SITE.email} data-cursor="copy" aria-label={`Copy email address ${SITE.email} to clipboard`}>
-        {user}<span class="at">@</span>{host}
+    <h2 class="contact-headline">
+      LET’S TEAM UP<span class="bang">!</span>
+    </h2>
+
+    <p class="contact-sub">
+      Shipping an AI product or sitting on a stubborn bug nobody wants to touch?
+      Drop me a line—remote-friendly, based in Chennai.
+    </p>
+
+    <div class="contact-actions">
+      <button type="button" class="mail-cta" data-copy={SITE.email}>
+        <span class="mail-text">{SITE.email}</span>
+        <span class="mail-badge mono" data-copy-badge>COPY EMAIL</span>
       </button>
-      <p class="copy-hint">click copies the address — verified by the toast, not by hope</p>
-    </div>
 
-    <div class="contact-links mono" data-reveal style="--d:.14s">
-      <a href={`mailto:${SITE.email}`}>open mail app <span class="out" aria-hidden="true">↗</span></a>
-      <a href={SITE.github} target="_blank" rel="noopener">github — sainimal1ba-hue <span class="out" aria-hidden="true">↗</span></a>
-      <a href={SITE.linkedin} target="_blank" rel="noopener">linkedin — sainimal g e <span class="out" aria-hidden="true">↗</span></a>
-      <a href="/resume.pdf" target="_blank" rel="noopener">resume.pdf — dec 2026 <span class="out" aria-hidden="true">↗</span></a>
+      <div class="social-row mono">
+        <a class="comic-btn btn-cream" href={SITE.github} target="_blank" rel="noopener">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="comic-btn btn-cream" href={SITE.linkedin} target="_blank" rel="noopener">
+          <span>LinkedIn</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="comic-btn btn-orange" href="/resume.pdf" download>
+          <span>Resume PDF</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
+
+<footer class="site-footer">
+  <div class="footer-grid mono">
+    <div class="foot-left">
+      <strong>SAINIMAL G E</strong>
+      <span>· {SITE.location.toUpperCase()} · TO BE CONTINUED...</span>
+    </div>
+    <div class="foot-right">
+      <span data-clock>IST --:--</span>
+      <a class="comic-btn btn-small btn-cream" href="#top">Back to Top ↑</a>
+    </div>
+  </div>
+</footer>

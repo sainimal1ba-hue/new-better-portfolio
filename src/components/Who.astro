@@ -1,67 +1,116 @@
 ---
-// Who — section D: the operator. 150 words, first person, four beats
-// (what I build / how I work / where / what I'm open to).
+// Character Dossier // Who — Zine spread with perforated fold, animated stat meters,
+// and interactive physics-draggable Inventory stickers.
 import { SITE } from '../data/site';
 ---
 
-<section class="who" id="who" aria-label="Who is Sainimal">
-  <header class="sec-head" data-reveal>
-    <span class="sec-no mono">sec. D</span>
-    <h2>The operator</h2>
-    <p class="sec-meta">who runs this instrument · chennai, tamil nadu, india</p>
-    <p class="sec-verify mono" data-verify="who">✓ live check — verifying…</p>
-  </header>
+<section class="who" id="who" aria-label="Character dossier and background">
+  <div class="section-head" data-pop>
+    <span class="sticker sticker-mint mono">CHAPTER 03 · CHARACTER DOSSIER</span>
+    <h2 class="section-title cmyk-hover">Meet the Builder!</h2>
+  </div>
 
-  <div class="who-grid">
-    <div class="who-body" data-reveal style="--d:.06s">
-      <p class="who-lede">
-        I'm Sainimal — I build software that <em>checks other software</em>, and I like bugs other people route around.
-      </p>
-      <p data-spec="body-ink">
-        My flagship is AccessAudit: a WCAG 2.1/2.2 auditing platform that scans live URLs with axe-core, simulates
-        color blindness and low vision, and writes the fix. It placed first at Blaze a Trail 3.0. I work
-        upstream-first — reproduce the bug, patch it, test it, send it home to the project that owns it. 22 merges
-        so far, in codebases I don't control, from pandas to Microsoft's PyRIT.
-      </p>
-      <p>
-        By day I intern at CecureUs in Tamil Nadu, shipping a React Native app with a local LLaMA assistant and
-        WhatsApp notifications. I'm reading for a B.Tech in Computer Science at St. Joseph's Institute of
-        Technology, Chennai, expected 2029. I keep a public ledger because a claim you can't click isn't a claim.
-        I'm open to product-engineering roles and accessibility work.
-      </p>
+  <div class="comic-panel dossier-spread" data-pop>
+    <!-- Left Zine Page: Origin + Live Status -->
+    <div class="dossier-page dossier-left">
+      <div class="panel-caption mono">PAGE A · ORIGIN STORY</div>
+      <div class="bio-beats">
+        <p>
+          I build <strong>AI products people actually use</strong>, and I fix the open-source
+          software underneath them. Products first: an accessibility auditor that won 1st place,
+          and a production mobile app answering in under 20 seconds via local LLaMA.
+        </p>
+        <p>
+          My loop is simple: <strong>reproduce, fix, test, merge upstream.</strong>
+          Twenty-two merged patches across pandas, jq, Microsoft PyRIT, wgsl-analyzer, and more.
+        </p>
+        <p>
+          Based in <strong>Chennai, Tamil Nadu</strong>. B.Tech CS at St. Joseph's Institute
+          of Technology (2029), IEEE Student Member, and student intern at CecureUs since June 2026.
+        </p>
+      </div>
+
+      <dl class="telemetry-list mono">
+        <div>
+          <dt>CURRENT ROLE</dt>
+          <dd>Intern @ CecureUs</dd>
+        </div>
+        <div>
+          <dt>LOCAL CLOCK</dt>
+          <dd data-clock>IST --:--</dd>
+        </div>
+        <div>
+          <dt>LAST MERGED</dt>
+          <dd>jqlang/jq #3712</dd>
+        </div>
+        <div>
+          <dt>ACTIVE PR</dt>
+          <dd>ray-project/ray #67943</dd>
+        </div>
+        <div>
+          <dt>QUEST STATUS</dt>
+          <dd class="open-quest">● Open to Internships ({SITE.location})</dd>
+        </div>
+      </dl>
     </div>
 
-    <aside class="op-card reg" aria-label="Operator card" data-reveal style="--d:.14s">
-      <p class="op-card-head">
-        <span class="t mono">operator card</span>
-        <span class="mono dim">id: 22</span>
-      </p>
-      <div class="op-rows">
-        <div class="op-row">
-          <span class="k">name</span>
-          <span class="v">{SITE.name}</span>
+    <!-- Right Zine Page: Animated Stat Meters + Draggable Skill Stickers -->
+    <div class="dossier-page dossier-right">
+      <div class="panel-caption mono">PAGE B · VERIFIED STATS</div>
+
+      <div class="meter-list">
+        <div class="meter-row">
+          <div class="meter-top mono">
+            <span>MERGED UPSTREAM PRS</span>
+            <strong>22 MERGED</strong>
+          </div>
+          <div class="meter-track"><div class="meter-fill fill-mint" data-meter="88"></div></div>
         </div>
-        <div class="op-row">
-          <span class="k">base</span>
-          <span class="v">chennai · <span class="live num" data-clock>--:--:--</span> ist</span>
+        <div class="meter-row">
+          <div class="meter-top mono">
+            <span>OPEN REVIEW QUEUE</span>
+            <strong>29 ACTIVE</strong>
+          </div>
+          <div class="meter-track"><div class="meter-fill fill-blue" data-meter="94"></div></div>
         </div>
-        <div class="op-row">
-          <span class="k">now</span>
-          <span class="v">student intern — cecureus, tamil nadu</span>
+        <div class="meter-row">
+          <div class="meter-top mono">
+            <span>MOBILE DEV TIME SAVED (CECUREUS)</span>
+            <strong>−50% TIME</strong>
+          </div>
+          <div class="meter-track"><div class="meter-fill fill-orange" data-meter="78"></div></div>
         </div>
-        <div class="op-row">
-          <span class="k">reading</span>
-          <span class="v">b.tech cs · st. joseph's institute of technology · 2029</span>
-        </div>
-        <div class="op-row">
-          <span class="k">open to</span>
-          <span class="v">product engineering · accessibility work</span>
-        </div>
-        <div class="op-row">
-          <span class="k">proof</span>
-          <span class="v"><a href="/resume.pdf">resume.pdf</a> · <a href={SITE.github}>github ↗</a></span>
+        <div class="meter-row">
+          <div class="meter-top mono">
+            <span>LOCAL LLAMA INFERENCE SPEED</span>
+            <strong>&lt;20s AVG</strong>
+          </div>
+          <div class="meter-track"><div class="meter-fill fill-yellow" data-meter="90"></div></div>
         </div>
       </div>
-    </aside>
+
+      <div class="inventory-wrap">
+        <div class="inv-head mono">
+          <span>INVENTORY STICKERS</span>
+          <span class="inv-hint">DRAG &amp; FLING ANY STICKER ↗</span>
+        </div>
+        <div class="sg-pills mono">
+          <span class="p-yellow" data-drag-sticker>Python</span>
+          <span class="p-blue" data-drag-sticker>TypeScript</span>
+          <span class="p-orange" data-drag-sticker>JavaScript</span>
+          <span class="p-mint" data-drag-sticker>React Native</span>
+          <span data-drag-sticker>React</span>
+          <span data-drag-sticker>Next.js</span>
+          <span class="p-orange" data-drag-sticker>Local LLaMA</span>
+          <span class="p-yellow" data-drag-sticker>Gemini API</span>
+          <span class="p-mint" data-drag-sticker>Playwright</span>
+          <span data-drag-sticker>MongoDB Atlas</span>
+          <span class="p-yellow" data-drag-sticker>Git / Upstream</span>
+          <span class="p-blue" data-drag-sticker>Three.js</span>
+          <span data-drag-sticker>Java</span>
+          <span data-drag-sticker>C</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>

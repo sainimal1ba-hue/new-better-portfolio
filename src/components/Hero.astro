@@ -1,107 +1,72 @@
 ---
-// Hero — section A: the instrument. Name, claim, availability, one mailto CTA,
-// fig. 01 (the plate), the lens, and the live telemetry strip.
-import { SITE } from '../data/site';
+// Hero — Clean Comic Issue #01 Cover (viewer-facing copy only, zero dev meta text).
 import { MERGED_COUNT } from '../data/ledger';
-import IshiharaPlate from './IshiharaPlate.astro';
+import { SITE } from '../data/site';
 
-const chars = SITE.wordmark.split('');
-const LENSES = [
-  { v: 'none', label: 'trichromatic' },
-  { v: 'protan', label: 'protanopia' },
-  { v: 'deutan', label: 'deuteranopia' },
-  { v: 'tritan', label: 'tritanopia' },
-  { v: 'achroma', label: 'achromatopsia' },
-];
+const line1 = 'SAINIMAL'.split('');
+const line2 = ['G', '\u00A0', 'E', '!'];
 ---
 
-<section class="hero" id="top" aria-label="Introduction">
-  <p class="hero-status mono" data-reveal style="--d:.02s">
-    <span><span class="k">instr.</span> no. 22 — a self-auditing portfolio</span>
-    <span><span class="k">avail.</span> <span class="live-dot" aria-hidden="true"></span>open to product-engineering roles</span>
-    <span><span class="k">base.</span> chennai · ist <span class="num" data-clock>--:--:--</span></span>
-    <span><span class="k">now.</span> intern @ cecureus</span>
-  </p>
+<section class="hero" id="top" aria-label="Sainimal G E, Software Engineer" data-hero>
+  <div class="hero-shell">
+    <!-- Clean Comic Issue Masthead -->
+    <div class="comic-masthead mono" data-hero-pop>
+      <div class="masthead-left">
+        <span class="issue-box">ISSUE #01</span>
+        <span>{SITE.location.toUpperCase()}</span>
+        <span class="sep-dot" aria-hidden="true">•</span>
+        <span>INTERN @ CECUREUS</span>
+      </div>
+      <div class="masthead-right" aria-hidden="true">
+        <span class="price-box">{MERGED_COUNT} MERGED UPSTREAM</span>
+        <span class="barcode"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
 
-  <h1 class="wordmark" data-wordmark aria-label="Sainimal">
-    <span aria-hidden="true">
-      {chars.map((c, i) => (
-        <span class="ch" style={`--d:${(0.05 + i * 0.045).toFixed(3)}s`}>{c}</span>
-      ))}<span class="ch wm-dot" style={`--d:${(0.05 + chars.length * 0.045).toFixed(3)}s`}>.</span>
-    </span>
-  </h1>
+    <div class="hero-core">
+      <!-- Dynamic comic greeting speech bubble synced with waving 3D buddy -->
+      <div class="speech-bubble" data-hero-pop>
+        <span data-buddy-speech>HI! I’m Sainimal G E! 👋</span>
+      </div>
 
-  <div class="hero-main">
-    <div>
-      <p class="claim" data-reveal style="--d:.12s">
-        I build software that <em>audits software</em>. This page is running its own audit, live, in your browser.
+      <h1 class="hero-title cmyk-hover" aria-label="Sainimal G E">
+        <span class="line-mask">
+          {
+            line1.map((ch) => (
+              <span class="toon-char" data-hero-char>{ch}</span>
+            ))
+          }
+        </span>
+        <span class="line-mask">
+          {
+            line2.map((ch) => (
+              <span class={`toon-char ${ch === '!' ? 'bang' : ''}`} data-hero-char>{ch}</span>
+            ))
+          }
+        </span>
+      </h1>
+
+      <p class="hero-sub" data-hero-pop>
+        Software engineer building <strong>AI products with real users</strong>—and
+        patching the open-source software underneath them. Every project and PR
+        below links straight to its public proof.
       </p>
-      <p class="hero-sub" data-reveal style="--d:.2s" data-spec="secondary">
-        Sainimal G E, engineer in Chennai. {MERGED_COUNT} patches merged upstream into pandas, jq and Microsoft
-        PyRIT — codebases I don't own. <b>Every claim on this page links to its proof.</b>
-      </p>
-      <div class="cta-row" data-reveal style="--d:.28s">
-        <a class="cta" href={`mailto:${SITE.email}`} data-magnetic>
-          file a report <span class="arr" aria-hidden="true">→</span>
+
+      <div class="hero-actions" data-hero-pop>
+        <a class="comic-btn btn-orange" href="#work">
+          <span>See My Projects</span>
+          <span aria-hidden="true">↓</span>
         </a>
-        <p class="cta-note">one email · no form · <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        <a class="comic-btn btn-cream" href="#ledger">
+          <span>{MERGED_COUNT} Merged PRs</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
 
-    <div>
-      <IshiharaPlate />
-    </div>
-  </div>
-
-  <div class="hero-controls" data-reveal style="--d:.34s">
-    <div class="hero-controls-row">
-      <span class="lens-label mono" id="lens-label">lens — view the page as</span>
-      <div class="lens-btns" role="radiogroup" aria-labelledby="lens-label" data-lens-group>
-        {LENSES.map((l, i) => (
-          <label class="lens-opt">
-            <input type="radio" name="lens" value={l.v} checked={i === 0} />
-            <span class="mono">{l.label}</span>
-          </label>
-        ))}
-      </div>
-    </div>
-    <p class="lens-ro mono" data-lens-ro>
-      no lens active — bare-eye view. body ink measured at <span class="num" data-ro-ink>···</span> on chart paper ·
-      fig. 01 figure/ground <span class="num" data-ro-plate>···</span> — the 22 rides on hue alone.
-    </p>
-    <p class="lens-note mono">
-      machado 2009 · an approximation, not a diagnosis · at rest the 22 rides hue alone — settled, it commits to ink · telemetry continues below ↓
-    </p>
-  </div>
-
-  <div class="telemetry mono" data-reveal style="--d:.4s" role="group" aria-label="Live telemetry, measured in your browser">
-    <div class="ro">
-      <span class="ro-label">ist · chennai</span>
-      <span class="ro-val num" data-clock>--:--:--</span>
-    </div>
-    <div class="ro">
-      <span class="ro-label">fps · measured</span>
-      <span class="ro-val num" data-fps>—</span>
-    </div>
-    <div class="ro">
-      <span class="ro-label">viewport</span>
-      <span class="ro-val num" data-vp>—</span>
-    </div>
-    <div class="ro">
-      <span class="ro-label">device pixel ratio</span>
-      <span class="ro-val num" data-dpr>—</span>
-    </div>
-    <div class="ro">
-      <span class="ro-label">connection</span>
-      <span class="ro-val num" data-net>—</span>
-    </div>
-    <div class="ro">
-      <span class="ro-label">scroll depth</span>
-      <span class="ro-val num" data-scroll>0%</span>
-    </div>
-    <div class="ro">
-      <span class="ro-label">self-audit</span>
-      <span class="ro-val num v" data-audit-hero>booting…</span>
+    <div class="hero-bottom mono" data-hero-pop>
+      <span>{SITE.location.toUpperCase()} · {SITE.coords}</span>
+      <span>SCROLL TO EXPLORE ↓</span>
     </div>
   </div>
 </section>

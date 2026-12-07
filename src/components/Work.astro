@@ -1,185 +1,218 @@
 ---
-// Work — section B: four audit reports. Every fact from portfolio-facts.md;
-// report 01 carries the specimen (live contrast) + the reader (live focus
-// walk); report 02 carries the production metrics with one live counter.
-import { CASES } from '../data/cases';
-import { SITE } from '../data/site';
-
-const daysSince = (iso) => {
-  const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
-  return d.toLocaleString('en-IN');
-};
+// Selected Work — 4 sticky-stacking 3D depth architectural case cards.
+// Each card houses a live, zero-lag GPU-animated engineering visualizer (no static bloat).
+const cases = [
+  {
+    id: 'accessaudit',
+    num: '01',
+    index: '01 / 04',
+    name: 'AccessAudit',
+    badge: '1ST PLACE · BLAZE A TRAIL 3.0',
+    line: 'Scans any live URL for WCAG 2.1/2.2 violations, simulates color-vision deficiencies in real time, and generates drop-in code fixes.',
+    outcome: 'Engineered end-to-end with Playwright headless DOM inspection, automated contrast & ARIA auditing, and Gemini 2.5 Flash remediation patches.',
+    metrics: [
+      { k: 'RESULT', v: '1st Place' },
+      { k: 'ENGINE', v: 'Playwright + Gemini' },
+      { k: 'STANDARD', v: 'WCAG 2.2 AA/AAA' },
+    ],
+    stack: ['React', 'TypeScript', 'Express', 'Playwright', 'MongoDB Atlas', 'Gemini 2.5'],
+    links: [{ label: 'Inspect Repository', url: 'https://github.com/sainimal1ba-hue' }],
+    visual: 'accessaudit',
+  },
+  {
+    id: 'cecureus',
+    num: '02',
+    index: '02 / 04',
+    name: 'CecureUs',
+    badge: 'PRODUCTION INTERNSHIP · JUN 2026 – PRESENT',
+    line: 'Cross-platform React Native application powered by a locally hosted LLaMA assistant and automated WhatsApp Business workflows.',
+    outcome: 'Cut mobile delivery time in half by unifying two native codebases, hit sub-20s local LLM inference latency, and lifted user engagement by 10%.',
+    metrics: [
+      { k: 'DEV VELOCITY', v: '-50% Time' },
+      { k: 'LOCAL LLAMA', v: '<20s Avg' },
+      { k: 'ENGAGEMENT', v: '+10% Lift' },
+    ],
+    stack: ['React Native', 'TypeScript', 'Local LLaMA', 'WhatsApp API', 'Production'],
+    links: [{ label: 'View Role & Impact', url: 'https://linkedin.com/in/sainimal-g-e-503345387' }],
+    visual: 'cecureus',
+  },
+  {
+    id: 'crm',
+    num: '03',
+    index: '03 / 04',
+    name: 'Decision Engine CRM',
+    badge: 'FINALIST · SPEEDATHON 26 @ SRM',
+    line: 'An AI-native CRM that autonomously computes personalized pricing and discounts from live customer behavior.',
+    outcome: 'Ingests purchase history, wishlist signals, and search intent into an autonomous dynamic-pricing pipeline that adapts offers in real time.',
+    metrics: [
+      { k: 'AWARD', v: 'Finalist' },
+      { k: 'MODE', v: 'Autonomous Pricing' },
+      { k: 'SIGNALS', v: 'Real-Time Intent' },
+    ],
+    stack: ['Python', 'TypeScript', 'Dynamic Pricing', 'AI-Native CRM', 'Event Pipeline'],
+    links: [{ label: 'Speedathon Profile', url: 'https://linkedin.com/in/sainimal-g-e-503345387' }],
+    visual: 'crm',
+  },
+  {
+    id: 'cptracker',
+    num: '04',
+    index: '04 / 04',
+    name: 'CP Auto-Tracker',
+    badge: 'DISTRIBUTED AUTOMATION · SYSTEMS',
+    line: 'A single Apps Script library distributed across client accounts to track LeetCode, Codeforces, and AtCoder ratings daily.',
+    outcome: 'Architected around per-account execution quotas to bypass API rate limits and script timeouts—eliminating manual tracking for an entire cohort.',
+    metrics: [
+      { k: 'PLATFORMS', v: '3 Judges' },
+      { k: 'TOPOLOGY', v: 'Distributed Quota' },
+      { k: 'MANUAL WORK', v: '0 Min / Day' },
+    ],
+    stack: ['Google Apps Script', 'JavaScript', 'Distributed Quotas', 'Judge APIs'],
+    links: [{ label: 'Inspect Repository', url: 'https://github.com/sainimal1ba-hue' }],
+    visual: 'cptracker',
+  },
+];
 ---
 
-<section class="work" id="work" aria-label="Selected work, four audit reports">
-  <header class="sec-head" data-reveal>
-    <span class="sec-no mono">sec. B</span>
-    <h2>Selected work</h2>
-    <p class="sec-meta">four audit reports · problem, decisions, outcome · every claim linked</p>
-    <p class="sec-verify mono" data-verify="work">✓ live check — counting…</p>
-  </header>
+<section class="work" id="work" aria-label="Selected work">
+  <div class="section-head" data-pop>
+    <span class="sticker sticker-orange mono">CHAPTER 01 · PROJECTS</span>
+    <h2 class="section-title cmyk-hover">Stuff I Built!</h2>
+  </div>
 
-  {CASES.map((c, ri) => (
-    <article class="report" id={c.id} aria-labelledby={`${c.id}-h`}>
-      <header class="report-head" data-reveal>
-        <span class="report-no">report {c.no}/04</span>
-        <h3 id={`${c.id}-h`} data-reader-stop data-reader-say={`heading, level three — ${c.name}`}>{c.name}</h3>
-        <span class={`stamp ${c.verdictKind === 'win' ? 'stamp--fill' : ''}`}>{c.verdict}</span>
-      </header>
+  <div class="work-list">
+    {
+      cases.map((c, idx) => (
+        <article
+          class={`comic-panel work-card ${['tint-orange', 'tint-blue', 'tint-yellow', 'tint-mint'][idx]}`}
+          data-case={c.id}
+          data-pop
+        >
+          <div class="work-meta">
+            <div class="work-top-row mono">
+              <span class="ep-tag">EP. {c.num}</span>
+              <span class="badge-tag">{c.badge}</span>
+            </div>
 
-      <p class="report-line" data-reveal style="--d:.06s">{c.line}</p>
+            <h3 class="work-name">{c.name}</h3>
+            <p class="work-line">{c.line}</p>
+            <p class="work-outcome">{c.outcome}</p>
 
-      <div class="report-body">
-        <div class="field" data-reveal style="--d:.1s">
-          <h4>problem</h4>
-          <p data-reader-stop data-reader-say="paragraph — the problem, as filed">{c.problem}</p>
-        </div>
-        <div class="field" data-reveal style="--d:.16s">
-          <h4>decisions</h4>
-          <ol class="decisions">
-            {c.decisions.map((d) => (
-              <li>
-                <span class="d-tag">{d.label}</span>
-                <p data-reader-stop data-reader-say={`paragraph — decision ${d.label}`}>{d.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div class="field" data-reveal style="--d:.22s">
-          <h4>outcome</h4>
-          <p>{c.outcome}</p>
-          <ul class="stack-row">
-            {c.stack.map((s) => (<li>{s}</li>))}
-          </ul>
-        </div>
-      </div>
+            <div class="work-metrics">
+              {c.metrics.map((m) => (
+                <div class="metric-cell">
+                  <span class="metric-k mono">{m.k}</span>
+                  <span class="metric-v">{m.v}</span>
+                </div>
+              ))}
+            </div>
 
-      <div class="evidence mono" data-reveal style="--d:.1s">
-        {c.links.map((l) => (
-          <a href={l.url} target="_blank" rel="noopener" data-reader-stop data-reader-say={`link — ${l.label}`}>
-            {l.label} <span class="out" aria-hidden="true">↗</span>
-          </a>
-        ))}
-        {c.since && (
-          <span class="report-no" aria-label={`live counter: ${daysSince(c.since)} days since June 2026`}>
-            <span class="v num" data-since={c.since}>{daysSince(c.since)}</span> days in production
-          </span>
-        )}
-      </div>
+            <div class="work-foot-row">
+              <div class="work-stack-pills mono">
+                {c.stack.map((tech) => (
+                  <span>{tech}</span>
+                ))}
+              </div>
 
-      {c.id === 'accessaudit' && (
-        <div class="panel reg" data-reveal style="--d:.12s">
-          <div class="panel-head">
-            <span class="panel-title">specimen — this page's own ink, measured live</span>
-            <span class="panel-sub mono">getcomputedstyle → wcag 2.2 math · in your browser, now</span>
-          </div>
-
-          <div class="specimen-rows" data-specimen>
-            <div class="spec-row" data-pair="body-ink">
-              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#191A17"></span><span class="sw b" style="background:#F2F0E9"></span></span>
-              <span class="spec-label">body text — ink on chart paper</span>
-              <span class="spec-ratio num" data-ratio>···</span>
-              <span class="spec-verdict num" data-verdict>···</span>
-            </div>
-            <div class="spec-row" data-pair="secondary">
-              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#474B43"></span><span class="sw b" style="background:#F2F0E9"></span></span>
-              <span class="spec-label">secondary text — steel on paper</span>
-              <span class="spec-ratio num" data-ratio>···</span>
-              <span class="spec-verdict num" data-verdict>···</span>
-            </div>
-            <div class="spec-row" data-pair="verdict">
-              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#9E3413"></span><span class="sw b" style="background:#F2F0E9"></span></span>
-              <span class="spec-label">verdict ink — vermillion on paper</span>
-              <span class="spec-ratio num" data-ratio>···</span>
-              <span class="spec-verdict num" data-verdict>···</span>
-            </div>
-            <div class="spec-row" data-pair="stamp">
-              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#F6F4EE"></span><span class="sw b" style="background:#9E3413"></span></span>
-              <span class="spec-label">stamp fill — paper on vermillion</span>
-              <span class="spec-ratio num" data-ratio>···</span>
-              <span class="spec-verdict num" data-verdict>···</span>
-            </div>
-            <div class="spec-row" data-pair="ledger">
-              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#F2F0E9"></span><span class="sw b" style="background:#191A17"></span></span>
-              <span class="spec-label">log text — paper on ink</span>
-              <span class="spec-ratio num" data-ratio>···</span>
-              <span class="spec-verdict num" data-verdict>···</span>
-            </div>
-            <div class="spec-row" data-pair="ledger-acc">
-              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#EE7A4E"></span><span class="sw b" style="background:#191A17"></span></span>
-              <span class="spec-label">log verdict — vermillion-on-ink</span>
-              <span class="spec-ratio num" data-ratio>···</span>
-              <span class="spec-verdict num" data-verdict>···</span>
-            </div>
-            <div class="spec-row" data-pair="ledger-sec">
-              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#A6AA9C"></span><span class="sw b" style="background:#191A17"></span></span>
-              <span class="spec-label">log dates — steel-ink on ink</span>
-              <span class="spec-ratio num" data-ratio>···</span>
-              <span class="spec-verdict num" data-verdict>···</span>
+              {c.links.map((l) => (
+                <a class="comic-btn btn-small btn-cream" href={l.url} target="_blank" rel="noopener">
+                  <span>{l.label}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
             </div>
           </div>
 
-          <p class="spec-foot mono" data-spec-foot>
-            ratios computed at load from this page's computed styles — never copied from a design file.
-            switch the lens in the hero: the panel recomputes every pair through the same matrix, and any pair
-            that fails through that lens says <b class="v">fail</b>, out loud. that recompute is accessaudit's core
-            check, performed by the portfolio on itself.
-          </p>
-        </div>
-      )}
+          <div class="work-art" aria-hidden="true">
+            {c.visual === 'accessaudit' && (
+              <div class="ui-frame">
+                <div class="ui-bar mono">
+                  <span class="ui-dots"><i></i><i></i><i></i></span>
+                  <span>accessaudit.scan // WCAG 2.2</span>
+                  <span class="ui-pill pill-mint">AAA PASS</span>
+                </div>
+                <div class="ui-body">
+                  <div class="ui-score-row mono">
+                    <div class="ui-score"><strong>14.8:1</strong><span>CONTRAST</span></div>
+                    <div class="ui-score"><strong>0 ERR</strong><span>ARIA TREE</span></div>
+                    <div class="ui-score"><strong>SIM ON</strong><span>DEUTERANOPIA</span></div>
+                  </div>
+                  <div class="ui-diff mono">
+                    <span class="d-del">- color: #8c8c8c; /* 3.2:1 FAIL */</span>
+                    <span class="d-add">+ color: #141414; /* 14.8:1 Gemini Fix */</span>
+                  </div>
+                </div>
+                <span class="corner-sticker anim-wiggle mono">🔍 1ST PLACE!</span>
+              </div>
+            )}
 
-      {c.id === 'accessaudit' && (
-        <div class="panel reg reader" data-reveal style="--d:.18s">
-          <div class="panel-head">
-            <span class="panel-title">the reader — this report, as assistive tech receives it</span>
-            <span class="panel-sub mono">real focus() calls · real accessible names</span>
-          </div>
-          <div class="reader-row">
-            <button class="reader-btn" type="button" data-reader-btn aria-pressed="false" data-cursor="read">
-              run the reader
-            </button>
-            <p class="reader-cap" data-reader-cap aria-live="polite">
-              <span class="sr">waiting — the walk moves real focus through this report and prints what a screen reader would announce.</span>
-            </p>
-          </div>
-          <p class="reader-note mono">
-            a simulation of the announcement, not a screen reader itself — the focus, the roles and the names are
-            real. stop anytime with esc or the button. this is how this report introduces itself to visitors who
-            don't look at it.
-          </p>
-        </div>
-      )}
+            {c.visual === 'cecureus' && (
+              <div class="ui-frame ui-mobile">
+                <div class="ui-bar mono">
+                  <span>CecureUs · React Native</span>
+                  <span class="ui-pill pill-yellow">LOCAL LLAMA</span>
+                </div>
+                <div class="ui-chat">
+                  <div class="chat-msg chat-user">Check policy compliance &amp; send alert</div>
+                  <div class="chat-msg chat-ai anim-chat-2">
+                    <strong>LLaMA (14.2s):</strong> Verified &amp; dispatched via WhatsApp API ✓
+                  </div>
+                  <div class="ui-mini-stats mono">
+                    <span>−50% DEV TIME</span>
+                    <span>+10% ENGAGEMENT</span>
+                  </div>
+                </div>
+                <span class="corner-sticker sticker-blue anim-bounce-coin mono">⚡ &lt;20s</span>
+              </div>
+            )}
 
-      {c.id === 'cecureus' && (
-        <div class="panel" data-reveal style="--d:.12s">
-          <div class="panel-head">
-            <span class="panel-title">production metrics — reported outcomes, sourced</span>
-            <span class="panel-sub mono">reported by the operator, not measured by this page · day counter: computed live</span>
+            {c.visual === 'crm' && (
+              <div class="ui-frame">
+                <div class="ui-bar mono">
+                  <span>Decision Engine CRM</span>
+                  <span class="ui-pill pill-orange">AUTO-PRICE</span>
+                </div>
+                <div class="ui-body">
+                  <div class="crm-row mono">
+                    <span>SIGNALS: 3x Wishlist · High Search Intent</span>
+                  </div>
+                  <div class="crm-offer">
+                    <span class="offer-price">−12.5%</span>
+                    <span class="offer-meta mono">AUTONOMOUS OFFER GENERATED</span>
+                  </div>
+                </div>
+                <span class="corner-sticker sticker-yellow anim-tag-swing mono">★ FINALIST</span>
+              </div>
+            )}
+
+            {c.visual === 'cptracker' && (
+              <div class="ui-frame">
+                <div class="ui-bar mono">
+                  <span>CP Auto-Tracker · Distributed Cron</span>
+                  <span class="ui-pill pill-mint">0 TIMEOUTS</span>
+                </div>
+                <div class="ui-body">
+                  <div class="cp-line mono">
+                    <span>LEETCODE</span>
+                    <span class="cp-bar"><i style="width:92%"></i></span>
+                    <span>SYNCED</span>
+                  </div>
+                  <div class="cp-line mono">
+                    <span>CODEFORCES</span>
+                    <span class="cp-bar"><i style="width:84%"></i></span>
+                    <span>SYNCED</span>
+                  </div>
+                  <div class="cp-line mono">
+                    <span>ATCODER</span>
+                    <span class="cp-bar"><i style="width:78%"></i></span>
+                    <span>SYNCED</span>
+                  </div>
+                </div>
+                <span class="corner-sticker sticker-orange anim-crown-float mono">👑 3 JUDGES</span>
+              </div>
+            )}
           </div>
-          <div class="metrics">
-            <div class="ro">
-              <span class="ro-label">dev time vs two native codebases · reported</span>
-              <span class="ro-val num">−50<span class="u">%</span></span>
-            </div>
-            <div class="ro">
-              <span class="ro-label">assistant avg response · reported</span>
-              <span class="ro-val num">&lt;20<span class="u">s</span></span>
-            </div>
-            <div class="ro">
-              <span class="ro-label">engagement · response rate · reported</span>
-              <span class="ro-val num">+10<span class="u">%</span></span>
-            </div>
-            <div class="ro">
-              <span class="ro-label">days since jun 2026 — measured live</span>
-              <span class="ro-val num v" data-since="2026-06-01">{daysSince('2026-06-01')}</span>
-            </div>
-          </div>
-          <p class="metrics-src mono">
-            sources — <a href="/resume.pdf">resume.pdf, dec 2026</a> · <a href="https://linkedin.com/in/sainimal-g-e-503345387" target="_blank" rel="noopener">linkedin record ↗</a>.
-            these three are internship outcomes as recorded in the resume; the day counter is the only figure this page computes itself.
-          </p>
-        </div>
-      )}
-    </article>
-  ))}
+        </article>
+      ))
+    }
+  </div>
 </section>
