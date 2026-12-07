@@ -1,15 +1,18 @@
 ---
-// Hero - the threshold at dawn. Four real models compose the scene;
-// the kolam video/poster and the draw animation are placeholder-marked.
+// Hero - the threshold at dawn.
+// Layer 1 (artifact): the kolam H1 video behind the type, poster as LCP.
+// Layer 2 (demonstration): the type walk, real content only.
+import { MERGED_COUNT } from '../data/ledger';
 ---
 
 <section class="hero" id="top" aria-label="Sainimal G E, engineer">
-  <p class="mono status">
-    <span data-clock>IST --:--</span> · intern @ CecureUs ·
-    <span data-merged>22</span> merged upstream
+  <p class="mono status" data-hero-line>
+    <span class="live">intern @ CecureUs</span>
+    <span><span data-clock>IST --:--</span></span>
+    <span><span data-merged>{MERGED_COUNT}</span> merged upstream</span>
   </p>
 
-  <h1 class="wordmark" data-hero-line>Sainimal G&nbsp;E</h1>
+  <h1 class="wordmark" data-hero-line>Sainimal G&nbsp;E<span class="accent">.</span></h1>
   <p class="role mono" data-hero-line>
     engineer · accessibility auditor · automation builder · upstream contributor
   </p>
@@ -19,15 +22,11 @@
   </p>
   <p class="sub" data-hero-line>
     I build AI products people use, and send fixes into the software they run.
-    22 patches merged upstream. Every claim on this page links to its proof.
+    <strong>22 patches merged upstream.</strong> Every claim on this page links to its proof.
   </p>
 
-  <a class="cta" href="mailto:sainimal1ba@gmail.com">say hello</a>
+  <a class="cta" href="#contact" data-hero-line data-magnetic>say hello</a>
 
-  <!-- The artifact: H1, the kolam being drawn, plays once behind the type and
-       holds its final frame; replays on viewport re-entry only (motion.js heroRitual).
-       H1a is the LCP image (fetchpriority=high) and the no-JS / reduced-motion
-       fallback; the video fades in over it when playback starts. -->
   <div class="hero-media">
     <img
       data-hero-poster
@@ -47,16 +46,15 @@
       aria-hidden="true"
       tabindex="-1"
     >
-      <source src="/videos/h1.webm" type="video/webm" />
       <source src="/videos/h1.mp4" type="video/mp4" />
     </video>
   </div>
 
-  <!-- [MODEL: 20-threshold-stone-slab + 19-kolam-flour-bowl + 04-brass-oil-lamp + 03-straw-broom] -->
-  <div class="stage hero-stage" data-hero-stage>
+  <!-- the threshold scene: slab + flour bowl + brass lamp + broom -->
+  <div class="hero-stage stage" aria-hidden="true">
     <model-stage
       data-spin="off"
-      data-label="hero threshold scene · 4 models"
+      data-label="the threshold · slab · bowl · lamp · broom"
       data-models='[
         {"src":"/models/20-threshold-stone-slab.glb","p":[0,0,0],"s":1.15},
         {"src":"/models/19-kolam-flour-bowl.glb","p":[0.5,0.22,0.18],"s":0.26},
@@ -66,7 +64,8 @@
     ></model-stage>
   </div>
 
-  <span class="ph ph-anim" data-tag="ANIM">
-    broom sweep wipes yesterday's kolam (preloader exit beat) · lamp flame flicker
-  </span>
+  <p class="mono scroll-hint" aria-hidden="true">
+    <span>scroll the ledger</span>
+    <span class="bar"></span>
+  </p>
 </section>

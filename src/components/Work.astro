@@ -1,62 +1,83 @@
 ---
-// Selected Work - four sticky-stacking case cards.
-// Each card renders its real models in a stage; cover images and case-page
-// media are placeholder-marked.
+// Selected Work - four sticky-stacking case cards, each with its real
+// models in a 3D stage, its generated cover plate, and verifiable links.
 const cases = [
   {
     index: '01 / 04',
     name: 'AccessAudit',
     tag: '1st place · Blaze a Trail 3.0',
     line: 'Scans any URL for WCAG 2.1/2.2 violations, simulates color blindness and low vision, and writes the fix.',
-    stage: 'ishihara plate + filter gel + lightbox · 3 models',
+    outcome: 'First place at Blaze a Trail 3.0. Built with React, TypeScript, Express, Playwright and MongoDB Atlas; AI fixes via Gemini 2.5 Flash.',
+    img: '/images/w1.webp',
+    imgAlt: 'A printed Ishihara color-vision test plate on a small lightbox at the edge of a study desk at dawn, a red filter gel slid halfway across it so the number dissolves at the boundary.',
+    coverTag: 'the ishihara plate · the flagship',
+    links: [
+      { label: 'repo', url: 'https://github.com/sainimal1ba-hue' },
+    ],
+    stage: 'the ishihara plate, physically: plate + filter gel + lightbox',
     models: [
       { src: '/models/08-ishihara-plate.glb', p: [0, 0.35, 0], s: 0.55 },
       { src: '/models/09-color-filter-gel.glb', p: [0.25, 0.5, 0.55], s: 0.32, r: [0, 0.2, -0.25] },
       { src: '/models/10-small-lightbox.glb', p: [-0.15, 0, -0.35], s: 0.45 },
     ],
-    img: 'W1 · ishihara-at-dawn · 4:5 · 2K',
-    anims: 'gel slides across the plate on hover = the simulation, physically · stamp lands "1st place" on case open',
   },
   {
     index: '02 / 04',
     name: 'CecureUs',
     tag: 'student internship · jun 2026 - present',
     line: 'A React Native app with a local LLaMA answering in under 20 seconds, and WhatsApp notifications that lifted engagement 10%.',
-    stage: 'smartphone + notebook + davara-tumbler · 3 models',
+    outcome: 'Cross-platform React Native + TypeScript app — <b>50% dev-time cut</b> vs two native codebases. Locally hosted LLaMA assistant, <b>avg response under 20s</b>. WhatsApp Business API, <b>+10% engagement</b>.',
+    img: '/images/w3.webp',
+    imgAlt: 'An overhead documentary shot of a desk at night during the Chennai monsoon: a steel davara-tumbler of filter coffee with steam, a spiral notebook with hand-drawn columns, and a phone lighting up with a message.',
+    coverTag: 'the night desk, monsoon · production',
+    links: [
+      { label: 'internship', url: 'https://linkedin.com/in/sainimal-g-e-503345387' },
+    ],
+    stage: 'the app in production: smartphone + notebook + davara-tumbler',
     models: [
       { src: '/models/06-smartphone.glb', p: [0.2, 0.18, 0], s: 0.5, r: [0, 0.4, 0] },
       { src: '/models/07-spiral-notebook.glb', p: [-0.1, 0, 0.35], s: 0.45, r: [0, -0.3, 0] },
       { src: '/models/05-davara-tumbler-set.glb', p: [-0.6, 0, -0.2], s: 0.28 },
     ],
-    img: 'W3 · the night desk, monsoon · 4:5 · 2K',
-    anims: 'phone screen lights up (the app in production) · coffee steam, one drift, no loop',
   },
   {
     index: '03 / 04',
     name: 'Decision Engine CRM',
     tag: 'finalist · Speedathon 26 at SRM',
     line: 'A CRM that prices on its own, from what each customer actually does.',
-    stage: 'price tag + handloom fabric + rubber stamp · 3 models',
+    outcome: 'AI-native CRM with an autonomous dynamic-pricing algorithm: purchase histories, wishlists and search patterns become personalized discounts in real time.',
+    img: '/images/w4.webp',
+    imgAlt: 'Overhead macro of a workbench: a rubber stamp coming down on a paper price tag, vermillion ink spreading into the paper fiber, handloom cloth beneath.',
+    coverTag: 'the price stamp · the decision',
+    links: [
+      { label: 'speedathon', url: 'https://linkedin.com/in/sainimal-g-e-503345387' },
+    ],
+    stage: 'the pricing decision, physically: price tag + fabric + rubber stamp',
     models: [
       { src: '/models/12-paper-price-tag.glb', p: [0, 0.12, 0], s: 0.6 },
       { src: '/models/13-handloom-fabric.glb', p: [0, -0.02, 0], s: 0.62 },
       { src: '/models/11-rubber-stamp.glb', p: [0.55, 0.25, 0.3], s: 0.38, r: [0, -0.5, 0] },
     ],
-    img: 'W4 · the price stamp · 4:5 · 2K',
-    anims: 'vermillion stamp lands on the tag = the pricing decision, 0.4s power4.in',
   },
   {
     index: '04 / 04',
     name: 'CP Auto-Tracker',
     tag: 'distributed systems · boring infrastructure',
     line: 'One Apps Script library, distributed across accounts, tracking three judge platforms daily.',
-    stage: 'split-flap board + mechanical keyboard · 2 models',
+    outcome: 'Google Apps Script tracking LeetCode, Codeforces and AtCoder daily. A central library <b>distributed across client accounts</b> to bypass execution timeouts and API rate limits — manual entry eliminated for an entire cohort.',
+    img: '/images/w2.webp',
+    imgAlt: 'Three worn split-flap display boards on a dark wall with engraved plates reading LEETCODE, CODEFORCES and ATCODER, the center board frozen mid-flip between two ratings, tungsten light from above.',
+    coverTag: 'the split-flap boards · the tracker',
+    video: '/videos/w2.mp4',
+    videoPoster: '/images/w2.webp',
+    links: [
+      { label: 'repo', url: 'https://github.com/sainimal1ba-hue' },
+    ],
+    stage: 'the tracker as a mechanism: split-flap board + mechanical keyboard',
     models: [
       { src: '/models/01-split-flap-board.glb', p: [0, 0.15, 0], s: 0.5 },
       { src: '/models/02-mechanical-keyboard.glb', p: [0, -0.1, 0.45], s: 0.45 },
     ],
-    img: 'W2 · the split-flap boards · 4:5 · 2K',
-    anims: 'flaps flip 1582 -> ratings mid-flip band · optional 10s video W2 · 16:9',
   },
 ];
 ---
@@ -67,35 +88,43 @@ const cases = [
     {
       cases.map((c) => (
         <li class="work-card">
-          <div class="stage">
-            <model-stage
-              data-label={c.stage}
-              data-models={JSON.stringify(c.models)}
-            />
-          </div>
           <div class="meta">
             <span class="mono index">{c.index}</span>
-            <h3 class="name">{c.name}</h3>
+            <h2 class="name">{c.name}</h2>
             <span class="mono">{c.tag}</span>
             <p class="one-liner">{c.line}</p>
-            <div class="ph ph-img" data-tag="IMG" style="--ph-ar: 4/5">
-              {c.img}
+            <p class="outcome" set:html={c.outcome} />
+            <div class="case-links mono">
+              {c.links.map((l) => (
+                <a href={l.url} target="_blank" rel="noopener">
+                  {l.label} <span class="arrow">→</span>
+                </a>
+              ))}
             </div>
-            <span class="ph ph-anim" data-tag="ANIM">
-              {c.anims}
-            </span>
-            <div class="links mono">
-              <!-- [DATA: real links - repo / PR / release / demo, filled at content pass] -->
-              <span>repo ▸ placeholder</span>
-              <span>proof ▸ placeholder</span>
+          </div>
+          <div class="cover">
+            {c.video ? (
+              <video
+                muted
+                playsinline
+                loop
+                preload="none"
+                poster={c.videoPoster}
+                aria-hidden="true"
+                data-case-video
+              >
+                <source src={c.video} type="video/mp4" />
+              </video>
+            ) : (
+              <img src={c.img} alt={c.imgAlt} loading="lazy" decoding="async" />
+            )}
+            <div class="stage">
+              <model-stage data-label={c.stage} data-models={JSON.stringify(c.models)} />
             </div>
+            <span class="cover-tag">{c.coverTag}</span>
           </div>
         </li>
       ))
     }
   </ul>
-  <span class="ph ph-anim" data-tag="ANIM" style="margin-top: 1.5rem">
-    sticky-stacking: covered card scales to 0.92 and dims to 0.5, scrubbed ·
-    cover revealed by clip-path wipe 0.8-1.0s expo.inOut
-  </span>
 </section>

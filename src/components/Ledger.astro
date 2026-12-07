@@ -1,49 +1,20 @@
 ---
 // The Upstream Ledger - the signature section.
-// Real table, real PR states (checked 2026-12-07), real links.
-// The sewing models sit as the backdrop: patches sewn into fabric.
-const rows = [
-  {
-    repo: 'jqlang/jq', pr: 3712,
-    fix: 'docs: document to_entries support for arrays',
-    type: 'docs', date: '2026-12', status: 'merged',
-    url: 'https://github.com/jqlang/jq/pull/3712',
-  },
-  {
-    repo: 'ray-project/ray', pr: 67943,
-    fix: '[Data] Prune Parquet row groups for derived predicates',
-    type: 'perf', date: '2026-12', status: 'in review',
-    url: 'https://github.com/ray-project/ray/pull/67943',
-  },
-  {
-    repo: 'gofr-dev/gofr', pr: 4638,
-    fix: 'fix(pubsub/nats): fetch JetStream messages only when the handler is ready',
-    type: 'bug', date: '2026-12', status: 'in review',
-    url: 'https://github.com/gofr-dev/gofr/pull/4638',
-  },
-  {
-    repo: 'k2-fsa/sherpa-onnx', pr: 4256,
-    fix: 'Make VAD sharable between streams',
-    type: 'api', date: '2026-12', status: 'in review',
-    url: 'https://github.com/k2-fsa/sherpa-onnx/pull/4256',
-  },
-];
+// The tape: 10 strongest merged PRs as a horizontal scrub-driven manifest.
+// Under review: the 6 strongest open PRs, honestly labeled.
+// Real links only; practice PRs and forks excluded by design.
+import { MERGED, REVIEW, MERGED_COUNT, REVIEW_COUNT, SYNC_STAMP } from '../data/ledger';
+
+const newest = REVIEW[0]; // ray #67943 — the live ticker row
 ---
 
-<section class="ledger" id="ledger" aria-label="The upstream ledger">
-  <span class="mono">the upstream ledger · public record, linked</span>
-
+<section class="ledger-sec" id="ledger" aria-label="The upstream ledger">
   <div class="ledger-wrap">
-    <!--
-      [IMG: U1 patches-sewn · 16:9 · 2K · needle sewing vermillion-threaded
-       labels (pandas, ray) into cloth · muted · sits behind this section at
-       low opacity under a dark overlay]
-    -->
-    <!-- [MODEL: 14-sewing-needle + 15-thread-spool + 16-brass-thimble + 17-tailors-scissors + 18-woven-garment-label] -->
-    <div class="stage ledger-backdrop" aria-hidden="true">
+    <!-- U1: patches sewn — the sewing table backdrop, low opacity -->
+    <div class="ledger-backdrop stage" aria-hidden="true">
       <model-stage
         data-spin="off"
-        data-label="u1 backdrop · the sewing table · 5 models"
+        data-label=""
         data-models='[
           {"src":"/models/14-sewing-needle.glb","p":[0,0.2,0],"s":0.5,"r":[0,0.3,0]},
           {"src":"/models/15-thread-spool.glb","p":[1.1,0,-0.2],"s":0.28},
@@ -54,49 +25,79 @@ const rows = [
       ></model-stage>
     </div>
 
-    <table class="ledger">
-      <caption class="mono" style="text-align:left">shipped upstream · 4 of 22 shown, synced 2026-12-07</caption>
-      <thead>
-        <tr>
-          <th scope="col">repo</th>
-          <th scope="col">pr</th>
-          <th scope="col">fix</th>
-          <th scope="col">type</th>
-          <th scope="col">date</th>
-          <th scope="col">status</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          rows.map((r) => (
-            <tr>
-              <td>{r.repo}</td>
-              <td>
-                <a href={r.url} target="_blank" rel="noopener">#{r.pr}</a>
-              </td>
-              <td>{r.fix}</td>
-              <td>{r.type}</td>
-              <td>{r.date}</td>
-              <td class={r.status === 'merged' ? 'status-merged' : 'status-review'}>
-                {r.status}
-              </td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
+    <div class="ledger-inner">
+      <span class="mono">the upstream ledger · public record, every row links out</span>
+      <h2>Shipped <span class="accent">upstream.</span></h2>
+      <p class="ledger-sub">
+        {MERGED_COUNT} patches merged into software you probably already run — pandas, jq,
+        Microsoft PyRIT, wgsl-analyzer and more. {REVIEW_COUNT} more under review right now.
+        Practice PRs and forks stay off this ledger by design.
+      </p>
 
-    <p class="mono tape-note">
-      <!--
-        [ANIM: upstream-tape] the 10 strongest merged PRs as a horizontal
-        scrub-driven manifest (ScrollTrigger scrub 0), typeset like a shipping
-        log; scrubbing moves through time, each row links out
-      -->
-      <span class="ph ph-anim" data-tag="ANIM">upstream tape · horizontal scrub manifest · stub active</span>
-      <span class="ph ph-anim" data-tag="DATA">
-        live ticker · newest open PR, 6h cache, static fallback, synced [date] ·
-        18 more merged rows sync at build time into ledger.json
-      </span>
-    </p>
+      <!-- the tape: scrub through time -->
+      <div class="tape-pin" data-tape-pin>
+        <div class="tape-heads mono" aria-hidden="true">
+          <span>← scrub through time</span>
+          <span>{MERGED.length} of {MERGED_COUNT} merged shown</span>
+        </div>
+        <div class="tape-track" data-tape aria-label="Merged pull requests, newest last">
+          {
+            MERGED.map((r) => (
+              <a class="tape-row" href={r.url} target="_blank" rel="noopener" data-cursor="view pr">
+                <span class="repo">{r.repo}</span>
+                <span class="pr">#{r.pr}</span>
+                <span class="fix">{r.title}</span>
+                <span class="date">{r.date}</span>
+                <span class="impact">{r.impact}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- under review: real table semantics, scrolls horizontally on small screens -->
+      <div class="table-scroll">
+        <table class="review-table">
+          <caption class="mono" style="text-align:left; margin-bottom: 0.4rem">
+            under review · honest states, never badged as merged
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">repo</th>
+              <th scope="col">pr</th>
+              <th scope="col">what</th>
+              <th scope="col">state</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              REVIEW.map((r) => (
+                <tr>
+                  <td class="repo">{r.repo}</td>
+                  <td>
+                    <a href={r.url} target="_blank" rel="noopener">
+                      {r.pr > 0 ? `#${r.pr}` : 'queue'}
+                    </a>
+                  </td>
+                  <td>{r.title}</td>
+                  <td class="since">in review since {r.date}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ledger-foot">
+        <span class="ticker-live mono">
+          <span class="pulse" aria-hidden="true"></span>
+          latest under review: {newest.repo.split('/')[1]} #{newest.pr} · {newest.title}
+        </span>
+        <span class="mono">{SYNC_STAMP}</span>
+        <a class="mono" href="https://github.com/sainimal1ba-hue" target="_blank" rel="noopener" style="color: var(--paper)">
+          full record on github →
+        </a>
+      </div>
+    </div>
   </div>
 </section>

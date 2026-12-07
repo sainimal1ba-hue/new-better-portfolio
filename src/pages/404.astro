@@ -2,13 +2,14 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="404 · not found upstream - Sainimal G E">
+<Base title="404 · not found upstream — Sainimal G E">
   <main id="main" class="contact" style="min-height: 100svh; display: grid; align-content: center;">
-    <h1 class="display">404</h1>
+    <span class="mono">error · the diff is honest</span>
+    <h1 class="display" style="font-size: clamp(3.5rem, 12vw, 11rem)">404</h1>
     <div
       class="diff-block"
       role="note"
-      set:text={'$ git push upstream your_url\nCONFLICT (content): merge failed in your_url\n404 · not found upstream'}
+      set:text={'$ git push upstream your_url\nCONFLICT (content): merge failed in your_url\n\nhint: the page you asked for was never merged into this branch.\nhint: inspect the working tree, or return to the threshold.'}
     ></div>
     <p style="margin-top: 1.5rem">
       <a class="cta" href="/">return home</a>

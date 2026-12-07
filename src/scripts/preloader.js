@@ -43,14 +43,18 @@ export function runPreloader(root = document) {
   const settle = () => {
     cancelAnimationFrame(raf);
     const step = () => {
+      if (finished) return;
       const actual = done / TOTAL;
       if (shown < actual) {
         shown = Math.min(actual, shown + (reduced ? actual : 0.035));
         paint(shown);
-        raf = requestAnimationFrame(step);
-      } else if (done >= TOTAL) {
-        setTimeout(() => finish(), reduced ? 0 : 250); // the kolam closes, then the curtain
       }
+      if (done >= TOTAL && shown >= actual) {
+        // the kolam closes, then the curtain
+        setTimeout(() => finish(), reduced ? 0 : 250);
+        return; // loop ends; finish is idempotent
+      }
+      raf = requestAnimationFrame(step); // always keep polling for the next hit
     };
     raf = requestAnimationFrame(step);
   };
@@ -60,7 +64,6 @@ export function runPreloader(root = document) {
     done += 1;
     log(label);
     settle();
-    if (performance.now() - t0 > CAP_MS) finish('gate cap 2s');
   };
 
   paint(0);
