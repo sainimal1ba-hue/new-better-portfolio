@@ -314,6 +314,101 @@ Check (unchanged from v1, which passed QA): no seed control exists, each run var
 11. **File budgets.** H1 <= 6MB, W2 video <= 4MB, W1 optional video <= 4MB (all H.264 + VP9, audio stripped, muted + playsinline in code), covers <= 250KB AVIF/WebP, U1 <= 400KB, E1 tiles 512x512, C1 exactly 1200x630.
 12. **Fact re-verification before ship.** The judge names, the ratings, "22 patches merged upstream", and the internship claims in any caption must be re-checked against the live GitHub and LinkedIn record on the shipping date. An asset whose captions fail fact-checking fails the batch.
 
+## QA round 1 results and fix prompts (December 7 2026)
+
+The first generated batch was QA'd against each card's Check list. Results:
+
+| Asset | Verdict | What failed |
+|---|---|---|
+| h1a, s-w2b, w4, u1 | GOOD | - |
+| w1 video | GOOD, one caveat | the plate number reads as a faint "7", not a crisp "74" |
+| s-h1 | FAIL | flour smudge across the stone (not empty); stray sparkle mark lower right |
+| w2 still | FAIL | right board 1294 not 1204; mid-flip row reads blank; green tint in shadows |
+| s-w2a | FAIL | center board shows 1537 AND 1701 in two rows; stray sparkle mark |
+| w1 still | FAIL | dots never form a readable 74; stray dark diamond lower right |
+| s-w1 | FAIL | dots never form a readable 74 |
+| w3 | FAIL | legible messaging app on the phone; readable handwritten dates on the page |
+| c1 | FAIL | kolam bright and dominant center-frame, not faint lower-third (all five text strings character-exact) |
+| e1 | FAIL | one curved scratch lower right (prompt unchanged; take a clean one) |
+| h1 video | FAIL | starts with flour residue (inherited from s-h1); sparkle artifact near the lamp; abrupt growth jump at 6-7s |
+| w2 video | FAIL | cross-dissolve instead of mechanical flips at ~4s; green tint (inherited from the w2 still) |
+
+The failures cascade: both failed videos inherited their first frames' flaws. Fix order: s-h1 and w2/s-w2a stills first, then re-run the videos from the fixed frames. Every fix below is a conversational edit (attach the failed take, paste the prompt); re-roll only if two edits fail. Verified December 7: the ship budgets are reachable (test transcodes, audio stripped: h1 2.0MB raw -> 1.3MB, w2 7.1MB -> 0.6MB, w1 11.5MB -> 0.5MB, all H.264 CRF 24-27 720p). The delivered h1 video runs 10s, not the card's 15s (the free Flow tier caps at 10s); accepted, the event grammar holds, and 10s is lighter for the hero.
+
+### Fix: s-h1 (edit the failed take)
+
+```
+Edit this photograph. Remove the large white flour smudge and all flour markings from the stone threshold so the swept stone is completely clean and empty, keeping only a very faint worn ghost patch near the door at the right edge. Remove the small white four-pointed sparkle or star graphic near the lower right corner completely. Keep everything else exactly the same: the straw broom leaning from the left, the brass oil lamp and its low flame at the far right, the camera position and framing, the wet-stone charcoal #16191C palette in the pre-dawn light, the subtle 35mm film grain. No text, no letters, no logos, no watermarks, no graphic marks of any kind.
+```
+
+### Fix: w2 still (edit the failed take)
+
+```
+Edit this photograph. Correct the right split-flap board so it reads exactly "1204" in its settled flap characters. Make the center board's middle row a mechanical blur of half-rotated split flaps caught mid-flip, chunky and physical, not empty cells and not a smear. Remove the green tint from the wall and shadows so the concrete reads as blue-grey wet-stone charcoal #16191C with honest neutral color. Keep everything else exactly unchanged: the brass plates reading exactly "LEETCODE", "CODEFORCES", "ATCODER", the left board's "1542", the center board's top row "1537" and bottom row "1701", the wear, dust, chipped paint, the tungsten light, the composition. No text except the exact quoted strings.
+```
+
+### Fix: s-w2a (edit the failed take; regenerate if two edits fail)
+
+```
+Edit this photograph. The center split-flap board must show exactly one number, "1537", on a single row of settled flap characters. Remove the second row reading "1701" completely; there is no extra row and no other number anywhere on the center board. Remove any sparkle or star-shaped mark near the lower right corner. Keep everything else exactly the same: the left board reading exactly "1542", the right board reading exactly "1204", the brass plates reading exactly "LEETCODE", "CODEFORCES", "ATCODER", the wear and dust, the tungsten light, the framing, the wet-stone charcoal #16191C wall. No text except the exact quoted strings.
+```
+
+### Fix: w1 still (edit the failed take; re-roll if the number stays weak)
+
+```
+Edit this photograph. Make the Ishihara plate's dots form one unmistakable, clearly readable number: "74" - a seven and then a four, both digits unambiguous at a glance through the unfiltered portion of the plate, in the classic Ishihara style. Remove the stray dark diamond-shaped graphic from the desk at the lower right completely. Keep everything else exactly the same: the color filter gel slid halfway across with its hard edge, the partial hand entering from the right, the lightbox glow, the notebook corner and pencil in the foreground, the wet-stone charcoal #16191C desk, the film grain. No text except the number formed by the plate's dots, no logos, no watermarks, no graphic marks.
+```
+
+### Fix: s-w1 (edit the failed take; re-roll if the number stays weak)
+
+```
+Edit this photograph. Make the Ishihara plate's dots form one unmistakable, clearly readable number: "74" - a seven and then a four, both digits unambiguous at a glance, in the classic Ishihara style, clearly legible with no filter gel over the plate. Keep everything else exactly the same: the plate on the lightbox, the dark desk with its right edge clean and empty, the notebook corner and pencil with tooth marks in the foreground, the coffee ring, the lightbox glow from below, the wet-stone charcoal #16191C desk, the film grain. No filter gel, no hand, no text except the number formed by the plate's dots, no logos, no watermarks.
+```
+
+### Fix: w3 (edit the failed take)
+
+```
+Edit this photograph. Make the smartphone screen a pure overexposed glow: a blank slightly-too-bright rectangle of light with no readable interface, no chat bubbles, no text, no app - it must read as light only. Make the notebook page's handwritten entries illegible: reduce all the dated numbers to faint unreadable scribble strokes so that only the three column heads, exactly "LC", "CF", "AC", remain readable. Keep everything else exactly the same: the davara-tumbler coffee set with its steam, the mechanical keyboard with the worn keycap, the chewed pen cap, the coffee ring, the dog-eared page, the rainy window at the top edge, the warm lamp raking from the left, the wet-stone charcoal #16191C desk, the film grain. No text except the tiny column heads exactly "LC", "CF", "AC".
+```
+
+### Fix: c1 (edit the failed take)
+
+```
+Edit this image. Dim the kolam in the lower third until it is very faint: low contrast, barely lighter than the dark ground, clearly a ghost of a half-swept pattern, never bright, never dominant, and confined strictly to the lower third so it never competes with the typography above. Keep all text exactly unchanged, character for character: the wordmark "SAINIMAL", the thin vermillion rule beneath it, and the three lines "engineer. chennai.", "22 patches merged upstream.", "every claim links to its proof." Keep the wet-stone charcoal #16191C background, the quiet mood, and the subtle film grain. No other text, letters, numbers, logos, or watermarks anywhere.
+```
+
+### Fix: e1 (no prompt change; take a clean run)
+
+The December 7 tile has one curved scratch in the lower right; any shape breaks tiling. Run the same E1 prompt again 8-10 times and keep only tiles with zero scratches, streaks, clumping, or vignette. The prompt itself passed QA in v1 and is unchanged.
+
+### Fix: h1 video (edit the clip in Flow; regenerate from fixed frames if two edits fail)
+
+Attach the failed h1 clip in Flow and edit with:
+
+```
+Edit this video. Remove the small glowing sparkle or star artifact near the oil lamp at the lower right of the frame, in every frame where it appears. Make the kolam grow continuously and evenly: no sudden jump, no time-lapse acceleration - the line must progress smoothly stroke by stroke from the hand's movement across the whole clip, the flour falling from the moving fingers. Begin with the threshold clean and empty apart from a faint ghost patch near the door. Keep everything else exactly the same: the locked tripod camera with no movement, the hand entering from the right, the dots and the looping line, the hand's clean withdrawal, the final hold on the complete kolam at rest, the pre-dawn light, the charcoal stone, the film grain.
+```
+
+If two edits fail: regenerate with Frames to Video, first frame the FIXED s-h1, end frame H1a, using the H1 card's prompt unchanged.
+
+### Fix: w2 video (edit the clip in Flow; regenerate from fixed frames if two edits fail)
+
+Attach the failed w2 clip in Flow and edit with:
+
+```
+Edit this video. Make every number change a physical mechanical split-flap flip: each character snaps through half-rotations row by row in the staggered clacking rhythm of a Solari board - no cross-dissolve, no ghosting, no double-exposure, no morphing digits, in any transition. Remove the green or teal tint from the wall and shadows so the concrete reads as blue-grey wet-stone charcoal #16191C with honest neutral color. Keep everything else exactly the same: the locked camera, the brass plates reading exactly "LEETCODE", "CODEFORCES", "ATCODER", the start numbers 1542, 1537, 1204, the end numbers 1582, 1701, 1248, the left-then-center-then-right stagger, the settle into stillness at the end.
+```
+
+If two edits fail: regenerate with Frames to Video, first frame the FIXED s-w2a, end frame s-w2b, using the W2 video card's prompt unchanged.
+
+### Fix: w1 video (optional polish on the passing take)
+
+The take passes on motion, loop, and camera. One optional edit to strengthen the number:
+
+```
+Edit this video. Strengthen the number formed by the Ishihara plate's dots so it reads unambiguously as "74" - a seven and then a four - at a glance, in every frame where the plate is unfiltered. Keep everything else exactly the same: the locked camera, the gel sliding in from the right with its hard edge, the dissolve at the gel's edge, the pause, the gel sliding fully back out, the seamless loop with the first and last frame matching.
+```
+
 ## Sources
 
 Carried from v1 and v2 (opened and read, December 2026):
