@@ -74,8 +74,8 @@ a { color: var(--ink); }
   line-height: 0.95; text-transform: uppercase; white-space: nowrap;
 }
 .hero-copy h1 .ge {
-  display: block; font-family: var(--font-mono); font-weight: 500;
-  font-size: 0.32em; letter-spacing: 0.42em; color: var(--steel); margin-top: 0.5em;
+  font-family: var(--font-mono); font-weight: 500;
+  font-size: 0.42em; letter-spacing: 0.3em; color: var(--brass); margin-left: 0.4em;
 }
 .hero-copy .sub { max-width: 34ch; color: var(--steel); font-size: 0.95rem; }
 .hero-copy a, .tape-wrap a { pointer-events: auto; }

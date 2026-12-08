@@ -340,7 +340,7 @@ if (canvas) {
     const yFar = -(R.length * u) / 2 - casePad - u * 2.55, yNear = yFar + u * 2.05;
     const TL = proj(-tw / 2, yFar, 0), TR = proj(tw / 2, yFar, 0), BL = proj(-tw / 2, yNear, 0);
     if (TL.y < 8 || TR.y > H) return;
-    const Ht = u * 2.0, fs = Ht * 0.5;
+    const Ht = u * 2.1, fs = Ht * 0.54;
     ctx.save();
     ctx.transform((TR.x - TL.x) / tw, (TR.y - TL.y) / tw, (BL.x - TL.x) / Ht, (BL.y - TL.y) / Ht, TL.x, TL.y);
     try { (ctx as any).letterSpacing = `${fs * 0.08}px`; } catch {}
@@ -348,7 +348,7 @@ if (canvas) {
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     const t = 'I BUILD SOFTWARE THAT AUDITS SOFTWARE';
     ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillText(t, tw / 2 + fs * 0.02, Ht * 0.8 + fs * 0.05); // engraved inset
-    ctx.fillStyle = 'rgba(216,201,172,0.82)'; ctx.fillText(t, tw / 2, Ht * 0.8);
+    ctx.fillStyle = 'rgba(238,225,197,0.95)'; ctx.fillText(t, tw / 2, Ht * 0.8);
     try { (ctx as any).letterSpacing = '0px'; } catch {}
     ctx.restore();
   }
