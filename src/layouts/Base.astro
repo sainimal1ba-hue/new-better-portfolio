@@ -108,6 +108,10 @@ const {
          Deliberately NOT lensable — the control must stay findable through
          the lens it applies. -->
     <aside class="lens-dock" data-lens-dock aria-label="Color-vision lens — persistent control">
+      <button class="dock-chip mono" type="button" data-dock-chip aria-expanded="false" aria-controls="lens-dock-panel">
+        <span class="dock-chip-dot" aria-hidden="true"></span>
+        lens · <span data-dock-state>trichromatic</span> <span class="caret" aria-hidden="true">▴</span>
+      </button>
       <div class="lens-dock-panel" id="lens-dock-panel" hidden>
         <p class="dock-cap mono" id="lens-dock-label">
           lens — view this page as a color-blind visitor does. the same simulation
@@ -122,10 +126,6 @@ const {
         </div>
         <p class="dock-readout mono" data-dock-readout>no lens active — bare-eye view.</p>
       </div>
-      <button class="dock-chip mono" type="button" data-dock-chip aria-expanded="false" aria-controls="lens-dock-panel">
-        <span class="dock-chip-dot" aria-hidden="true"></span>
-        lens · <span data-dock-state>trichromatic</span> <span class="caret" aria-hidden="true">▴</span>
-      </button>
     </aside>
 
     <main id="main" class="lensable" tabindex="-1">

@@ -1299,7 +1299,9 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   bottom: 1.1rem;
   z-index: 150;
   display: none;
-  flex-direction: column;
+  /* chip first in the DOM = chip first in tab order; column-reverse paints
+     the panel above the chip */
+  flex-direction: column-reverse;
   align-items: flex-end;
   opacity: 0;
   pointer-events: none;
@@ -1342,7 +1344,7 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   border: 1px solid var(--line-strong);
   border-top: 2px solid var(--verm);
   padding: 0.9rem 1rem 1rem;
-  margin-bottom: 0.55rem;
+  margin-top: 0.55rem;
   box-shadow: 0 1px 0 var(--line-strong), 6px 6px 0 color-mix(in srgb, var(--ink) 10%, transparent);
 }
 .dock-cap {
@@ -1458,24 +1460,31 @@ html[data-lens="achroma"] .lensable { filter: url(#lens-achroma); }
   .report-head .stamp { justify-self: start; text-align: left; margin-top: 0.4rem; }
   .report-no { grid-area: no; padding-bottom: 0; }
   .report-head h3 { grid-area: title; }
-  /* the metadata row becomes a clean instrument list: one datum per line,
-     label inline, text wrapping to the container edge — no orphaned indents */
+  /* the metadata row becomes a clean spec list: one datum per line, label
+     pinned to a label column, values wrapping within their own column */
   .hero-status { border-bottom: 0; }
   .hero-status > * {
-    display: block;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
     width: 100%;
     margin: 0;
     padding: 0.5rem 0;
     border-right: 0;
     border-bottom: 1px solid var(--line);
-    text-wrap: pretty;
   }
   .hero-status > :last-child { border-bottom: 0; }
-  .hero-status .k { margin-right: 0.6rem; }
+  .hero-status .k { flex: 0 0 5.5ch; margin-right: 0; }
+  .hero-status .live-dot { flex: 0 0 auto; }
   .claim { margin-top: 0.5rem; font-size: 1.22rem; }
   .hero { gap: 0.75rem; }
   .hero-sub { font-size: 0.92rem; }
-  .plate-fig { justify-self: start; width: min(86vw, 330px); margin-top: 0.5rem; }
+  /* on phones the plate comes first: a figure cut by the fold reads as a
+     rendering error, while running text cut by the fold reads as scrolling.
+     name → fig. 01 → the words. */
+  .hero-main > :first-child { order: 2; }
+  .hero-main > :last-child { order: 1; }
+  .plate-fig { justify-self: start; width: min(84vw, 320px); margin-top: 0.2rem; }
   .lens-ro { font-size: 0.62rem; }
   .reg::before, .reg::after { display: none; }
 }
