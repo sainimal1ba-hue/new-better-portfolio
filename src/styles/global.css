@@ -1343,6 +1343,12 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
 }
 .lens-dock.is-away { opacity: 1; pointer-events: auto; transform: none; }
+/* when the chip is on screen the page reserves its space — the instrument
+   never sits on top of a line of text, even collapsed */
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
+  body { transition: padding-bottom 0.3s var(--ease); }
+  body.chip-pad { padding-bottom: calc(36px + 1.6rem); }
+}
 .dock-chip {
   font-family: var(--font-mono);
   font-size: 0.62rem;

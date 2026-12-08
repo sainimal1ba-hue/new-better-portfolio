@@ -581,6 +581,7 @@ if (dock && heroControls && 'IntersectionObserver' in window) {
     (entries) => {
       const away = !entries[entries.length - 1].isIntersecting;
       dock.classList.toggle('is-away', away);
+      document.body.classList.toggle('chip-pad', away);
       if (!away) setDockPanel(false);
     },
     { threshold: 0 }

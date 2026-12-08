@@ -69,3 +69,45 @@ the page still recomputes under each lens (re-verified).
 
 **Total 92/100 by this rubric.** Honest gaps and next actions live in
 HANDOFF.md.
+
+---
+
+# Production polish round (post-victory)
+
+All eight jury/boss findings fixed and re-verified in-browser:
+
+1. **Touch fallback** — tap toggles the plate settle on coarse pointers
+   (ring rotation measured at 0.03° after tap); caption is pointer-aware
+   ("hover:" on fine, "tap:" on coarse, via `@media (hover:none)`).
+2. **Contrast** — palette re-tuned so every text pairing is ≥ 6.23:1
+   (steel #474B43 7.82:1, vermillion #9E3413 6.23:1, verm-on-ink #EE7A4E
+   6.27:1); rail labels enlarged and de-fainted; the specimen panel and lens
+   readout display the new values live — the instrument reports no failing
+   pair of its own page.
+3. **Mobile header** — two clean rows (brand full-width, four links spread),
+   44px tap targets measured, all four links reachable at every width.
+4. **Nav active state** — scroll-driven; the active link gains a vermillion
+   tick + drawn rule (transform affordance, not a color swap).
+5. **Hero density** — tightened rhythm; at 1440×900 the name, claim, lens
+   strip and full plate are on the first screen (measured: lens row top
+   y≈799, plate 323–679 in a 900px viewport).
+6. **Scrim** — expanding the chip dims the page behind it; closes on scrim
+   click / Esc / returning to hero. Additionally the page now reserves the
+   chip's space (`body.chip-pad`) so even the collapsed chip never sits on
+   a line of text (colophon clears it by 50px at page bottom).
+7. **Rail label** — 0.6rem, 0.2em tracking, full steel ink (7.82:1).
+8. **Reader copy** — "how the page introduces itself" → "how this report
+   introduces itself"; the walk is and stays scoped to report 01, honestly.
+
+Production items: README rewritten (honest claims only); CONCEPT/SELF-AUDIT/
+HANDOFF moved to docs/; favicon/meta/og verified present; resume.pdf and
+404 resolve (404 status + path report); 27 external links enumerated; full
+pass clean — build OK, 0 console errors, 0 failed requests, no 375px
+overflow, boot gone by ~2s, reduced motion functional, keyboard reaches
+contact links and the chip.
+
+Known imperfections (not surprises): telemetry strip starts below the fold
+at 1440×900 by design (the lens strip carries the thesis); the plate
+caption's first line lands at the mobile fold, the rest scrolls; reader
+walk still scoped to report 01 (stated in copy); og:image is an SVG route
+(some crawlers rasterize it, some ignore it).
