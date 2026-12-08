@@ -1,81 +1,56 @@
-# Instrument No. 22 — the self-auditing portfolio of Sainimal G E
+# SAINIMAL — the keyboard that ships itself
 
-A portfolio that runs its own audit, live, in the visitor's browser. Every
-number the page displays — contrast ratios, frame rate, clock, scroll depth,
-section counts — is measured at runtime on the page itself, never typed in.
-The concept won a four-way design war (independent jury score 86/100).
+Portfolio of Sainimal G E (Chennai, India): engineer, accessibility auditor,
+automation builder, upstream contributor. Static site, Astro 5, zero runtime
+dependencies beyond one engine file.
 
-## The signature features
+## The centerpiece
 
-- **Live self-audit.** On load, the page runs nine real DOM/WCAG checks
-  (headings order, alt text, landmarks, focus styles, base ink contrast…)
-  and prints the results; every section head carries its own `✓ live check`
-  strip whose values are counted from the DOM at runtime.
-- **The color-vision lens.** A radio strip re-renders the whole page through
-  Machado et al. 2009 color-vision-deficiency matrices (SVG `feColorMatrix`),
-  the same simulation AccessAudit ships. While a lens is active, a live
-  readout reports what the matrix does **to this page** — body-ink ratio
-  through the lens, AA/AAA verdict, and the Ishihara plate's figure/ground
-  ratio — computed from `getComputedStyle`, so simulation and measurement
-  happen in one gesture. A collapsed chip bottom-right mirrors the control
-  when the hero strip scrolls away (never parked over content; Esc /
-  click-out / scrim closes it).
-- **Fig. 01 — the Ishihara plate.** An Ishihara-type plate drawn entirely in
-  code at build time (seeded, deterministic): coral dots form **22**, the
-  count of patches merged upstream. Eleven rings drift out of phase at rest
-  and settle on hover (fine pointers) or tap (coarse pointers); under the
-  protan/deutan lenses the number dissolves, because it rides on hue alone.
-- **The evidence ledger.** A night-register list of the upstream record —
-  merged and in-review rows in pandas, jq, Microsoft PyRIT and more — every
-  row linked to its pull request, with the pairings it renders in measured
-  live from computed styles.
-- **The reader.** A real `focus()` walk through report 01 with
-  screen-reader-style captions (roles and accessible names are real; the
-  announcement is simulated and says so).
+The hero is a mechanical keyboard painted frame-by-frame on a 2D canvas —
+canvas 2.5D, the painter's algorithm: every keycap is three shaded quads
+(top face plus camera-facing side walls) sorted back-to-front through a
+yaw/pitch projection. No WebGL, no images, no libraries.
+
+- **Materials**: charcoal PBT caps with amber LED legends, brass weight bar,
+  anodized graphite case, basalt desk under a tungsten key light.
+- **It is alive**: idle sway, LED breathing, brass underglow pooling on the
+  desk, film grain, a lamp that follows your pointer.
+- **It types his real record**: a human-rhythm typing engine presses the
+  actual mapped keycaps and streams real rows from the upstream ledger
+  (merged and in-review pull requests). Between takes the keys cascade and
+  the board tumbles to a new orientation — "keys changing direction".
+- **The board is the interface**: brass keycaps (work / ledger / who / mail)
+  are hit-tested on their projected quads and navigate the site; the spacebar
+  re-orients the board. Every key has a real DOM fallback link.
+- **Physics**: per-key underdamped springs (travel, overshoot, settle) and a
+  gaussian pointer-magnetization field.
+
+## Identity: tungsten & basalt
+
+Basalt near-black `#131009`, warm paper ink `#EDE4D3`, brass `#D9A036` used
+only as physical light (LED legends, underglow, the keycap CTA). Type:
+Archivo (display/UI) + JetBrains Mono (data, legends, the tape). All text
+tiers ≥ 4.5:1 contrast (ink 15.0:1, steel 8.2:1, dim 6.9:1 on the background).
+
+## Performance
+
+Pre-rendered keycap sprites, pre-baked light/grain layers (per frame: caps +
+two light blits + one grain blit), DPR capped at 1.5, one shared rAF ticker,
+paused offscreen via IntersectionObserver, zero per-frame allocation.
+~16 KB JS (6.7 KB gz). 60fps in software-rendered Chromium at 1440x900.
+
+## Structure
+
+- `src/scripts/board.ts` — the keyboard engine (layout, projection, physics, typing)
+- `src/pages/index.astro` — hero + work + ledger + who + contact
+- `src/data/ledger.ts` — the upstream ledger (10 merged + 6 review rows, all linked)
+- `src/data/site.ts` — identity + links (verified facts)
+- `docs/CONCEPT.md`, `docs/SELF-AUDIT.md` — design rationale and honest audits
+
+Reduced motion: a fully readable static painted board, all content in HTML.
+Mobile (375px): a focused 7-unit board — nav keys, home-row letters, spacebar.
 
 ## Honesty rules
 
-Reported outcomes (the CecureUs internship metrics) are labeled `· reported`
-and sourced to `resume.pdf` and LinkedIn; only values the page computes
-itself are presented as measured. Reported vs. measured is stated in place.
-
-## Stack
-
-- [Astro](https://astro.build) (static output, zero client framework)
-- One hand-written runtime (`src/scripts/main.js`) — one shared rAF ticker,
-  no dependencies; ~6.5 KB gzipped
-- Type: Fraunces (display), Archivo (body), JetBrains Mono (readouts)
-- No images, no canvas — everything drawn in SVG/CSS
-- Color engine (`src/lib/color.js`): WCAG 2.2 relative-luminance math +
-  lens matrices, shared by the browser runtime and the build-time verifier
-
-## Run it
-
-```sh
-npm install
-npm run dev       # develop
-npm run build     # static build → dist/
-npm run preview   # serve dist/ locally
-```
-
-Palette and plate verification:
-
-```sh
-node tools/verify-palette.mjs   # every text pairing ≥ 6:1, plate hue-only
-node tools/gen-og.mjs           # regenerate public/og.svg
-python3 tools/shoot.py http://localhost:4333/   # screenshot + console-error sweep
-```
-
-## Verification summary (re-run before every hand-off)
-
-- `npm run build` clean; 0 console errors, 0 failed requests
-- No horizontal overflow at 375×812; boot curtain gone by ~2s
-- Every displayed contrast ratio recomputes under each active lens
-  (specimen panel + lens readout), and the instrument reports no failing
-  pair of its own page — bare-eye minimum 6.23:1
-- Keyboard: skip link, tab path through every section and both lens groups,
-  Esc closes the chip panel; focus outlines never removed
-- Reduced motion: static variant — boot, cursor and drift disabled; all
-  controls remain functional
-- Design docs: [`docs/CONCEPT.md`](docs/CONCEPT.md),
-  [`docs/SELF-AUDIT.md`](docs/SELF-AUDIT.md), [`docs/HANDOFF.md`](docs/HANDOFF.md)
+Every number is real or honestly labeled: the clock is live, the fps readout
+is measured in your browser, an open PR is never badged as merged.
