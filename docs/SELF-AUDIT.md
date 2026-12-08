@@ -111,3 +111,38 @@ at 1440×900 by design (the lens strip carries the thesis); the plate
 caption's first line lands at the mobile fold, the rest scrolls; reader
 walk still scoped to report 01 (stated in copy); og:image is an SVG route
 (some crawlers rasterize it, some ignore it).
+
+---
+
+# Surgical pass (boss verdict: "ship it after the plate fix")
+
+Three fixes, nothing else touched:
+
+1. **The plate payoff.** When the rings settle (hover on fine pointers, tap or
+   the one-time auto-resolve on coarse pointers) the figure dots now commit
+   to pen ink and thicken ~16% while the ground dots recede to a warm
+   paper-gray — the 22 reads at a glance instead of being told by the
+   caption. Still the same 624 code-drawn dots, still an Ishihara-type
+   plate: at rest the numeral is hue-only (figure/ground ≈ 1.05:1 bare-eye,
+   dissolves under red-green lenses); settled it is luminance-carried
+   (10.37:1 under deutan — "the 22 holds"). That flip IS the product's
+   lesson, and the live lens readout now recomputes on the settle toggle so
+   it always describes the pixels on screen (verified in all three states:
+   rest+deutan 1.01:1 dissolves / settled+deutan 10.37:1 holds / back to
+   rest dissolves). Vision verdict on the settled plate: "YES — The dark
+   dots … clearly form the number 22." Static under reduced motion (the
+   settle lives inside the non-reduced-motion block).
+2. **Lens caveat cut at fold.** The strip's copy was reordered (live readout
+   directly under the radios, static caveat last), the caveat cut to one
+   line ending in an explicit "telemetry continues below ↓" affordance, and
+   the hero rhythm tightened (wordmark cap 7.7rem, plate 322px, tighter
+   gaps). Measured at 1440×900: caveat one line, bottom at y=879 — fully
+   within the fold. Vision: "fully visible … with an explicit ↓ cue; no
+   clipped text observed."
+3. **Ledger ordering.** One honest line appended to the ledger intro:
+   "Rows are ordered by reach, not date — the strongest first, dates on the
+   left."
+
+Regression: build clean, full shoot suite clean (no console errors, no
+375px overflow, mobile 2s/6s fine), plate tap-settle verified on mobile,
+readout honesty verified in both directions.
