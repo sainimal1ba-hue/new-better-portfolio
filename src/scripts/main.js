@@ -814,9 +814,22 @@ if (plate && !REDUCED) {
       wrap.addEventListener('pointerenter', () => (plateHover = true), { passive: true });
       wrap.addEventListener('pointerleave', () => (plateHover = false), { passive: true });
     } else {
-      // coarse pointers: tap toggles the settle — the signature moment must
-      // exist on phones, and the caption says "tap:" there
+      // coarse pointers: tap toggles the settle — and the first time the
+      // plate is well in view it resolves on its own, so the payoff never
+      // depends on the visitor guessing the gesture
       wrap.addEventListener('click', () => (plateHover = !plateHover), { passive: true });
+      const touchIO = new IntersectionObserver(
+        (entries) => {
+          const centered = entries[entries.length - 1].intersectionRatio >= 0.55;
+          if (centered && !wrap.dataset.solved) {
+            wrap.dataset.solved = '1';
+            plateHover = true;
+            setTimeout(() => (plateHover = false), 2600);
+          }
+        },
+        { threshold: [0, 0.55, 0.8] }
+      );
+      touchIO.observe(plate);
     }
   }
   ticker.add((t) => {
