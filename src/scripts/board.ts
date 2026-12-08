@@ -294,9 +294,6 @@ if (canvas) {
     lp.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = lp; ctx.fillRect(0, 0, W, H);
 
-    // the claim, engraved into the desk surface behind the board
-    drawClaim();
-
     // brass underglow pooling on the desk (physical light)
     const ug = ctx.createRadialGradient(cx, cy0 + boardD * 0.28 * scale, 10, cx, cy0 + boardD * 0.2 * scale, boardW * 0.62);
     ug.addColorStop(0, `rgba(255,170,60,${0.10 + breath * 0.07})`);
@@ -325,6 +322,9 @@ if (canvas) {
       k.q = res.top;
     }
 
+    // the claim — maker's plate on the desk, in front of the board
+    drawClaim();
+
     ctx.drawImage(vign!, 0, 0, W, H);
     // film grain, jittered per frame
     ctx.globalAlpha = 0.05;
@@ -336,11 +336,11 @@ if (canvas) {
   }
 
   function drawClaim() {
-    const tw = boardW * 1.04;
-    const yFar = -(R.length * u) / 2 - casePad - u * 2.55, yNear = yFar + u * 2.05;
+    const tw = boardW * 0.98;
+    const yFar = (R.length * u) / 2 + casePad + u * 0.5, yNear = yFar + u * 1.45;
     const TL = proj(-tw / 2, yFar, 0), TR = proj(tw / 2, yFar, 0), BL = proj(-tw / 2, yNear, 0);
-    if (TL.y < 8 || TR.y > H) return;
-    const Ht = u * 2.1, fs = Ht * 0.54;
+    if (TL.y < 8 || BL.y > H - 4) return;
+    const Ht = u * 1.45, fs = Ht * 0.52;
     ctx.save();
     ctx.transform((TR.x - TL.x) / tw, (TR.y - TL.y) / tw, (BL.x - TL.x) / Ht, (BL.y - TL.y) / Ht, TL.x, TL.y);
     try { (ctx as any).letterSpacing = `${fs * 0.08}px`; } catch {}
@@ -475,6 +475,7 @@ if (canvas) {
     ctx.drawImage(desk!, 0, 0, W, H); drawClaim(); drawCase();
     const order = keys.slice().sort((a, b) => b.y - a.y);
     for (const k of order) { k.press = 0; paintKey(k, 0.7, 0); }
+    drawClaim();
     ctx.drawImage(vign!, 0, 0, W, H);
     if (tape) tape.textContent = SITE.claim;
   } else {
