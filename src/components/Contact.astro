@@ -1,36 +1,30 @@
 ---
-// Contact - the final act + footer.
+// Contact — section E: file a report. Email copyable in one click, real links.
 import { SITE } from '../data/site';
+const [user, host] = SITE.email.split('@');
 ---
 
 <section class="contact" id="contact" aria-label="Contact">
-  <span class="mono">contact · one mailto, copyable in one click</span>
-  <h2 data-reveal>Say <span class="accent">hello.</span></h2>
-  <div class="rows" data-reveal>
-    <a class="mail-cta" href={`mailto:${SITE.email}`} data-magnetic data-copy={SITE.email}>
-      {SITE.email}
-    </a>
-    <div class="links mono">
-      <a href={SITE.github} target="_blank" rel="noopener">github <span class="arrow">→</span></a>
-      <a href={SITE.linkedin} target="_blank" rel="noopener">linkedin <span class="arrow">→</span></a>
-      <a href="/resume.pdf" download>resume <span class="arrow">→</span></a>
+  <header class="sec-head" data-reveal>
+    <span class="sec-no mono">sec. E</span>
+    <h2>File a report<em>.</em></h2>
+    <p class="sec-meta">one email · answered from chennai · no middleman</p>
+    <p class="sec-verify mono" data-verify="contact">✓ live check — counting…</p>
+  </header>
+
+  <div class="contact-grid">
+    <div class="mail-row" data-reveal style="--d:.06s">
+      <button class="mail-big num" type="button" data-copy={SITE.email} data-cursor="copy" aria-label={`Copy email address ${SITE.email} to clipboard`}>
+        {user}<span class="at">@</span>{host}
+      </button>
+      <p class="copy-hint">click copies the address — verified by the toast, not by hope</p>
+    </div>
+
+    <div class="contact-links mono" data-reveal style="--d:.14s">
+      <a href={`mailto:${SITE.email}`}>open mail app <span class="out" aria-hidden="true">↗</span></a>
+      <a href={SITE.github} target="_blank" rel="noopener">github — sainimal1ba-hue <span class="out" aria-hidden="true">↗</span></a>
+      <a href={SITE.linkedin} target="_blank" rel="noopener">linkedin — sainimal g e <span class="out" aria-hidden="true">↗</span></a>
+      <a href="/resume.pdf" target="_blank" rel="noopener">resume.pdf — dec 2026 <span class="out" aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
-
-<footer>
-  <p class="marquee" aria-hidden="true">
-    <span class="marquee-track" data-marquee>
-      <span>open to internships and collaborations <i class="dot">·</i> chennai <i class="dot">·</i> remote-friendly <i class="dot">·</i></span>
-      <span>open to internships and collaborations <i class="dot">·</i> chennai <i class="dot">·</i> remote-friendly <i class="dot">·</i></span>
-      <span>open to internships and collaborations <i class="dot">·</i> chennai <i class="dot">·</i> remote-friendly <i class="dot">·</i></span>
-    </span>
-  </p>
-  <div class="foot-grid">
-    <p class="colophon mono">
-      {SITE.version} · designed and built by hand · imagery: generated, directed by Sainimal ·
-      this page: 0 axe-core violations, checked dec 2026
-    </p>
-    <p class="mono"><span data-clock>IST --:--</span> · {SITE.location}</p>
-  </div>
-</footer>

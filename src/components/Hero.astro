@@ -1,71 +1,107 @@
 ---
-// Hero - the threshold at dawn.
-// Layer 1 (artifact): the kolam H1 video behind the type, poster as LCP.
-// Layer 2 (demonstration): the type walk, real content only.
+// Hero — section A: the instrument. Name, claim, availability, one mailto CTA,
+// fig. 01 (the plate), the lens, and the live telemetry strip.
+import { SITE } from '../data/site';
 import { MERGED_COUNT } from '../data/ledger';
+import IshiharaPlate from './IshiharaPlate.astro';
+
+const chars = SITE.wordmark.split('');
+const LENSES = [
+  { v: 'none', label: 'trichromatic' },
+  { v: 'protan', label: 'protanopia' },
+  { v: 'deutan', label: 'deuteranopia' },
+  { v: 'tritan', label: 'tritanopia' },
+  { v: 'achroma', label: 'achromatopsia' },
+];
 ---
 
-<section class="hero" id="top" aria-label="Sainimal G E, engineer">
-  <p class="mono status" data-hero-line>
-    <span class="live">intern @ CecureUs</span>
-    <span><span data-clock>IST --:--</span></span>
-    <span><span data-merged>{MERGED_COUNT}</span> merged upstream</span>
+<section class="hero" id="top" aria-label="Introduction">
+  <p class="hero-status mono" data-reveal style="--d:.02s">
+    <span><span class="k">instr.</span> no. 22 — a self-auditing portfolio</span>
+    <span><span class="k">avail.</span> <span class="live-dot" aria-hidden="true"></span>open to product-engineering roles</span>
+    <span><span class="k">base.</span> chennai · ist <span class="num" data-clock>--:--:--</span></span>
+    <span><span class="k">now.</span> intern @ cecureus</span>
   </p>
 
-  <h1 class="wordmark" data-hero-line>Sainimal G&nbsp;E<span class="accent">.</span></h1>
-  <p class="role mono" data-hero-line>
-    engineer · accessibility auditor · automation builder · upstream contributor
-  </p>
+  <h1 class="wordmark" data-wordmark aria-label="Sainimal">
+    <span aria-hidden="true">
+      {chars.map((c, i) => (
+        <span class="ch" style={`--d:${(0.05 + i * 0.045).toFixed(3)}s`}>{c}</span>
+      ))}<span class="ch wm-dot" style={`--d:${(0.05 + chars.length * 0.045).toFixed(3)}s`}>.</span>
+    </span>
+  </h1>
 
-  <p class="statement" data-hero-line>
-    <em>Fixes go upstream.</em>
-  </p>
-  <p class="sub" data-hero-line>
-    I build AI products people use, and send fixes into the software they run.
-    <strong>22 patches merged upstream.</strong> Every claim on this page links to its proof.
-  </p>
+  <div class="hero-main">
+    <div>
+      <p class="claim" data-reveal style="--d:.12s">
+        I build software that <em>audits software</em>. This page is running its own audit, live, in your browser.
+      </p>
+      <p class="hero-sub" data-reveal style="--d:.2s" data-spec="secondary">
+        Sainimal G E, engineer in Chennai. {MERGED_COUNT} patches merged upstream into pandas, jq and Microsoft
+        PyRIT — codebases I don't own. <b>Every claim on this page links to its proof.</b>
+      </p>
+      <div class="cta-row" data-reveal style="--d:.28s">
+        <a class="cta" href={`mailto:${SITE.email}`} data-magnetic>
+          file a report <span class="arr" aria-hidden="true">→</span>
+        </a>
+        <p class="cta-note">one email · no form · <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+    </div>
 
-  <a class="cta" href="#contact" data-hero-line data-magnetic>say hello</a>
-
-  <div class="hero-media">
-    <img
-      data-hero-poster
-      src="/images/h1a.webp"
-      alt="A rice-flour kolam freshly drawn on a dark wet-stone threshold at dawn; a straw broom rests at the left edge and a small brass oil lamp glows at the right."
-      fetchpriority="high"
-      loading="eager"
-      decoding="async"
-    />
-    <video
-      data-hero-video
-      class="hero-video"
-      muted
-      playsinline
-      preload="auto"
-      poster="/images/h1a.webp"
-      aria-hidden="true"
-      tabindex="-1"
-    >
-      <source src="/videos/h1.mp4" type="video/mp4" />
-    </video>
+    <div>
+      <IshiharaPlate />
+    </div>
   </div>
 
-  <!-- the threshold scene: slab + flour bowl + brass lamp + broom -->
-  <div class="hero-stage stage" aria-hidden="true">
-    <model-stage
-      data-spin="off"
-      data-label="the threshold · slab · bowl · lamp · broom"
-      data-models='[
-        {"src":"/models/20-threshold-stone-slab.glb","p":[0,0,0],"s":1.15},
-        {"src":"/models/19-kolam-flour-bowl.glb","p":[0.5,0.22,0.18],"s":0.26},
-        {"src":"/models/04-brass-oil-lamp.glb","p":[-0.6,0.22,-0.12],"s":0.4},
-        {"src":"/models/03-straw-broom.glb","p":[0.75,0.22,-0.2],"s":0.5,"r":[0,0.5,0.15]}
-      ]'
-    ></model-stage>
+  <div class="hero-controls" data-reveal style="--d:.34s">
+    <div class="hero-controls-row">
+      <span class="lens-label mono" id="lens-label">lens — view the page as</span>
+      <div class="lens-btns" role="radiogroup" aria-labelledby="lens-label" data-lens-group>
+        {LENSES.map((l, i) => (
+          <label class="lens-opt">
+            <input type="radio" name="lens" value={l.v} checked={i === 0} />
+            <span class="mono">{l.label}</span>
+          </label>
+        ))}
+      </div>
+    </div>
+    <p class="lens-ro mono" data-lens-ro>
+      no lens active — bare-eye view. body ink measured at <span class="num" data-ro-ink>···</span> on chart paper ·
+      fig. 01 figure/ground <span class="num" data-ro-plate>···</span> — the 22 rides on hue alone.
+    </p>
+    <p class="lens-note mono">
+      machado 2009 · an approximation, not a diagnosis · at rest the 22 rides hue alone — settled, it commits to ink · telemetry continues below ↓
+    </p>
   </div>
 
-  <p class="mono scroll-hint" aria-hidden="true">
-    <span>scroll the ledger</span>
-    <span class="bar"></span>
-  </p>
+  <div class="telemetry mono" data-reveal style="--d:.4s" role="group" aria-label="Live telemetry, measured in your browser">
+    <div class="ro">
+      <span class="ro-label">ist · chennai</span>
+      <span class="ro-val num" data-clock>--:--:--</span>
+    </div>
+    <div class="ro">
+      <span class="ro-label">fps · measured</span>
+      <span class="ro-val num" data-fps>—</span>
+    </div>
+    <div class="ro">
+      <span class="ro-label">viewport</span>
+      <span class="ro-val num" data-vp>—</span>
+    </div>
+    <div class="ro">
+      <span class="ro-label">device pixel ratio</span>
+      <span class="ro-val num" data-dpr>—</span>
+    </div>
+    <div class="ro">
+      <span class="ro-label">connection</span>
+      <span class="ro-val num" data-net>—</span>
+    </div>
+    <div class="ro">
+      <span class="ro-label">scroll depth</span>
+      <span class="ro-val num" data-scroll>0%</span>
+    </div>
+    <div class="ro">
+      <span class="ro-label">self-audit</span>
+      <span class="ro-val num v" data-audit-hero>booting…</span>
+    </div>
+  </div>
 </section>

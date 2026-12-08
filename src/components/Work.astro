@@ -1,130 +1,185 @@
 ---
-// Selected Work - four sticky-stacking case cards, each with its real
-// models in a 3D stage, its generated cover plate, and verifiable links.
-const cases = [
-  {
-    index: '01 / 04',
-    name: 'AccessAudit',
-    tag: '1st place · Blaze a Trail 3.0',
-    line: 'Scans any URL for WCAG 2.1/2.2 violations, simulates color blindness and low vision, and writes the fix.',
-    outcome: 'First place at Blaze a Trail 3.0. Built with React, TypeScript, Express, Playwright and MongoDB Atlas; AI fixes via Gemini 2.5 Flash.',
-    img: '/images/w1.webp',
-    imgAlt: 'A printed Ishihara color-vision test plate on a small lightbox at the edge of a study desk at dawn, a red filter gel slid halfway across it so the number dissolves at the boundary.',
-    coverTag: 'the ishihara plate · the flagship',
-    links: [
-      { label: 'repo', url: 'https://github.com/sainimal1ba-hue' },
-    ],
-    stage: 'the ishihara plate, physically: plate + filter gel + lightbox',
-    models: [
-      { src: '/models/08-ishihara-plate.glb', p: [0, 0.35, 0], s: 0.55 },
-      { src: '/models/09-color-filter-gel.glb', p: [0.25, 0.5, 0.55], s: 0.32, r: [0, 0.2, -0.25] },
-      { src: '/models/10-small-lightbox.glb', p: [-0.15, 0, -0.35], s: 0.45 },
-    ],
-  },
-  {
-    index: '02 / 04',
-    name: 'CecureUs',
-    tag: 'student internship · jun 2026 - present',
-    line: 'A React Native app with a local LLaMA answering in under 20 seconds, and WhatsApp notifications that lifted engagement 10%.',
-    outcome: 'Cross-platform React Native + TypeScript app — <b>50% dev-time cut</b> vs two native codebases. Locally hosted LLaMA assistant, <b>avg response under 20s</b>. WhatsApp Business API, <b>+10% engagement</b>.',
-    img: '/images/w3.webp',
-    imgAlt: 'An overhead documentary shot of a desk at night during the Chennai monsoon: a steel davara-tumbler of filter coffee with steam, a spiral notebook with hand-drawn columns, and a phone lighting up with a message.',
-    coverTag: 'the night desk, monsoon · production',
-    links: [
-      { label: 'internship', url: 'https://linkedin.com/in/sainimal-g-e-503345387' },
-    ],
-    stage: 'the app in production: smartphone + notebook + davara-tumbler',
-    models: [
-      { src: '/models/06-smartphone.glb', p: [0.2, 0.18, 0], s: 0.5, r: [0, 0.4, 0] },
-      { src: '/models/07-spiral-notebook.glb', p: [-0.1, 0, 0.35], s: 0.45, r: [0, -0.3, 0] },
-      { src: '/models/05-davara-tumbler-set.glb', p: [-0.6, 0, -0.2], s: 0.28 },
-    ],
-  },
-  {
-    index: '03 / 04',
-    name: 'Decision Engine CRM',
-    tag: 'finalist · Speedathon 26 at SRM',
-    line: 'A CRM that prices on its own, from what each customer actually does.',
-    outcome: 'AI-native CRM with an autonomous dynamic-pricing algorithm: purchase histories, wishlists and search patterns become personalized discounts in real time.',
-    img: '/images/w4.webp',
-    imgAlt: 'Overhead macro of a workbench: a rubber stamp coming down on a paper price tag, vermillion ink spreading into the paper fiber, handloom cloth beneath.',
-    coverTag: 'the price stamp · the decision',
-    links: [
-      { label: 'speedathon', url: 'https://linkedin.com/in/sainimal-g-e-503345387' },
-    ],
-    stage: 'the pricing decision, physically: price tag + fabric + rubber stamp',
-    models: [
-      { src: '/models/12-paper-price-tag.glb', p: [0, 0.12, 0], s: 0.6 },
-      { src: '/models/13-handloom-fabric.glb', p: [0, -0.02, 0], s: 0.62 },
-      { src: '/models/11-rubber-stamp.glb', p: [0.55, 0.25, 0.3], s: 0.38, r: [0, -0.5, 0] },
-    ],
-  },
-  {
-    index: '04 / 04',
-    name: 'CP Auto-Tracker',
-    tag: 'distributed systems · boring infrastructure',
-    line: 'One Apps Script library, distributed across accounts, tracking three judge platforms daily.',
-    outcome: 'Google Apps Script tracking LeetCode, Codeforces and AtCoder daily. A central library <b>distributed across client accounts</b> to bypass execution timeouts and API rate limits — manual entry eliminated for an entire cohort.',
-    img: '/images/w2.webp',
-    imgAlt: 'Three worn split-flap display boards on a dark wall with engraved plates reading LEETCODE, CODEFORCES and ATCODER, the center board frozen mid-flip between two ratings, tungsten light from above.',
-    coverTag: 'the split-flap boards · the tracker',
-    video: '/videos/w2.mp4',
-    videoPoster: '/images/w2.webp',
-    links: [
-      { label: 'repo', url: 'https://github.com/sainimal1ba-hue' },
-    ],
-    stage: 'the tracker as a mechanism: split-flap board + mechanical keyboard',
-    models: [
-      { src: '/models/01-split-flap-board.glb', p: [0, 0.15, 0], s: 0.5 },
-      { src: '/models/02-mechanical-keyboard.glb', p: [0, -0.1, 0.45], s: 0.45 },
-    ],
-  },
-];
+// Work — section B: four audit reports. Every fact from portfolio-facts.md;
+// report 01 carries the specimen (live contrast) + the reader (live focus
+// walk); report 02 carries the production metrics with one live counter.
+import { CASES } from '../data/cases';
+import { SITE } from '../data/site';
+
+const daysSince = (iso) => {
+  const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+  return d.toLocaleString('en-IN');
+};
 ---
 
-<section class="work" id="work" aria-label="Selected work">
-  <span class="mono">selected work · four cases, every claim linked</span>
-  <ul class="work-list" data-cards>
-    {
-      cases.map((c) => (
-        <li class="work-card">
-          <div class="meta">
-            <span class="mono index">{c.index}</span>
-            <h2 class="name">{c.name}</h2>
-            <span class="mono">{c.tag}</span>
-            <p class="one-liner">{c.line}</p>
-            <p class="outcome" set:html={c.outcome} />
-            <div class="case-links mono">
-              {c.links.map((l) => (
-                <a href={l.url} target="_blank" rel="noopener">
-                  {l.label} <span class="arrow">→</span>
-                </a>
-              ))}
+<section class="work" id="work" aria-label="Selected work, four audit reports">
+  <header class="sec-head" data-reveal>
+    <span class="sec-no mono">sec. B</span>
+    <h2>Selected work</h2>
+    <p class="sec-meta">four audit reports · problem, decisions, outcome · every claim linked</p>
+    <p class="sec-verify mono" data-verify="work">✓ live check — counting…</p>
+  </header>
+
+  {CASES.map((c, ri) => (
+    <article class="report" id={c.id} aria-labelledby={`${c.id}-h`}>
+      <header class="report-head" data-reveal>
+        <span class="report-no">report {c.no}/04</span>
+        <h3 id={`${c.id}-h`} data-reader-stop data-reader-say={`heading, level three — ${c.name}`}>{c.name}</h3>
+        <span class={`stamp ${c.verdictKind === 'win' ? 'stamp--fill' : ''}`}>{c.verdict}</span>
+      </header>
+
+      <p class="report-line" data-reveal style="--d:.06s">{c.line}</p>
+
+      <div class="report-body">
+        <div class="field" data-reveal style="--d:.1s">
+          <h4>problem</h4>
+          <p data-reader-stop data-reader-say="paragraph — the problem, as filed">{c.problem}</p>
+        </div>
+        <div class="field" data-reveal style="--d:.16s">
+          <h4>decisions</h4>
+          <ol class="decisions">
+            {c.decisions.map((d) => (
+              <li>
+                <span class="d-tag">{d.label}</span>
+                <p data-reader-stop data-reader-say={`paragraph — decision ${d.label}`}>{d.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="field" data-reveal style="--d:.22s">
+          <h4>outcome</h4>
+          <p>{c.outcome}</p>
+          <ul class="stack-row">
+            {c.stack.map((s) => (<li>{s}</li>))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="evidence mono" data-reveal style="--d:.1s">
+        {c.links.map((l) => (
+          <a href={l.url} target="_blank" rel="noopener" data-reader-stop data-reader-say={`link — ${l.label}`}>
+            {l.label} <span class="out" aria-hidden="true">↗</span>
+          </a>
+        ))}
+        {c.since && (
+          <span class="report-no" aria-label={`live counter: ${daysSince(c.since)} days since June 2026`}>
+            <span class="v num" data-since={c.since}>{daysSince(c.since)}</span> days in production
+          </span>
+        )}
+      </div>
+
+      {c.id === 'accessaudit' && (
+        <div class="panel reg" data-reveal style="--d:.12s">
+          <div class="panel-head">
+            <span class="panel-title">specimen — this page's own ink, measured live</span>
+            <span class="panel-sub mono">getcomputedstyle → wcag 2.2 math · in your browser, now</span>
+          </div>
+
+          <div class="specimen-rows" data-specimen>
+            <div class="spec-row" data-pair="body-ink">
+              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#191A17"></span><span class="sw b" style="background:#F2F0E9"></span></span>
+              <span class="spec-label">body text — ink on chart paper</span>
+              <span class="spec-ratio num" data-ratio>···</span>
+              <span class="spec-verdict num" data-verdict>···</span>
+            </div>
+            <div class="spec-row" data-pair="secondary">
+              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#474B43"></span><span class="sw b" style="background:#F2F0E9"></span></span>
+              <span class="spec-label">secondary text — steel on paper</span>
+              <span class="spec-ratio num" data-ratio>···</span>
+              <span class="spec-verdict num" data-verdict>···</span>
+            </div>
+            <div class="spec-row" data-pair="verdict">
+              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#9E3413"></span><span class="sw b" style="background:#F2F0E9"></span></span>
+              <span class="spec-label">verdict ink — vermillion on paper</span>
+              <span class="spec-ratio num" data-ratio>···</span>
+              <span class="spec-verdict num" data-verdict>···</span>
+            </div>
+            <div class="spec-row" data-pair="stamp">
+              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#F6F4EE"></span><span class="sw b" style="background:#9E3413"></span></span>
+              <span class="spec-label">stamp fill — paper on vermillion</span>
+              <span class="spec-ratio num" data-ratio>···</span>
+              <span class="spec-verdict num" data-verdict>···</span>
+            </div>
+            <div class="spec-row" data-pair="ledger">
+              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#F2F0E9"></span><span class="sw b" style="background:#191A17"></span></span>
+              <span class="spec-label">log text — paper on ink</span>
+              <span class="spec-ratio num" data-ratio>···</span>
+              <span class="spec-verdict num" data-verdict>···</span>
+            </div>
+            <div class="spec-row" data-pair="ledger-acc">
+              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#EE7A4E"></span><span class="sw b" style="background:#191A17"></span></span>
+              <span class="spec-label">log verdict — vermillion-on-ink</span>
+              <span class="spec-ratio num" data-ratio>···</span>
+              <span class="spec-verdict num" data-verdict>···</span>
+            </div>
+            <div class="spec-row" data-pair="ledger-sec">
+              <span class="spec-swatch" aria-hidden="true"><span class="sw a" style="background:#A6AA9C"></span><span class="sw b" style="background:#191A17"></span></span>
+              <span class="spec-label">log dates — steel-ink on ink</span>
+              <span class="spec-ratio num" data-ratio>···</span>
+              <span class="spec-verdict num" data-verdict>···</span>
             </div>
           </div>
-          <div class="cover">
-            {c.video ? (
-              <video
-                muted
-                playsinline
-                loop
-                preload="none"
-                poster={c.videoPoster}
-                aria-hidden="true"
-                data-case-video
-              >
-                <source src={c.video} type="video/mp4" />
-              </video>
-            ) : (
-              <img src={c.img} alt={c.imgAlt} loading="lazy" decoding="async" />
-            )}
-            <div class="stage">
-              <model-stage data-label={c.stage} data-models={JSON.stringify(c.models)} />
-            </div>
-            <span class="cover-tag">{c.coverTag}</span>
+
+          <p class="spec-foot mono" data-spec-foot>
+            ratios computed at load from this page's computed styles — never copied from a design file.
+            switch the lens in the hero: the panel recomputes every pair through the same matrix, and any pair
+            that fails through that lens says <b class="v">fail</b>, out loud. that recompute is accessaudit's core
+            check, performed by the portfolio on itself.
+          </p>
+        </div>
+      )}
+
+      {c.id === 'accessaudit' && (
+        <div class="panel reg reader" data-reveal style="--d:.18s">
+          <div class="panel-head">
+            <span class="panel-title">the reader — this report, as assistive tech receives it</span>
+            <span class="panel-sub mono">real focus() calls · real accessible names</span>
           </div>
-        </li>
-      ))
-    }
-  </ul>
+          <div class="reader-row">
+            <button class="reader-btn" type="button" data-reader-btn aria-pressed="false" data-cursor="read">
+              run the reader
+            </button>
+            <p class="reader-cap" data-reader-cap aria-live="polite">
+              <span class="sr">waiting — the walk moves real focus through this report and prints what a screen reader would announce.</span>
+            </p>
+          </div>
+          <p class="reader-note mono">
+            a simulation of the announcement, not a screen reader itself — the focus, the roles and the names are
+            real. stop anytime with esc or the button. this is how this report introduces itself to visitors who
+            don't look at it.
+          </p>
+        </div>
+      )}
+
+      {c.id === 'cecureus' && (
+        <div class="panel" data-reveal style="--d:.12s">
+          <div class="panel-head">
+            <span class="panel-title">production metrics — reported outcomes, sourced</span>
+            <span class="panel-sub mono">reported by the operator, not measured by this page · day counter: computed live</span>
+          </div>
+          <div class="metrics">
+            <div class="ro">
+              <span class="ro-label">dev time vs two native codebases · reported</span>
+              <span class="ro-val num">−50<span class="u">%</span></span>
+            </div>
+            <div class="ro">
+              <span class="ro-label">assistant avg response · reported</span>
+              <span class="ro-val num">&lt;20<span class="u">s</span></span>
+            </div>
+            <div class="ro">
+              <span class="ro-label">engagement · response rate · reported</span>
+              <span class="ro-val num">+10<span class="u">%</span></span>
+            </div>
+            <div class="ro">
+              <span class="ro-label">days since jun 2026 — measured live</span>
+              <span class="ro-val num v" data-since="2026-06-01">{daysSince('2026-06-01')}</span>
+            </div>
+          </div>
+          <p class="metrics-src mono">
+            sources — <a href="/resume.pdf">resume.pdf, dec 2026</a> · <a href="https://linkedin.com/in/sainimal-g-e-503345387" target="_blank" rel="noopener">linkedin record ↗</a>.
+            these three are internship outcomes as recorded in the resume; the day counter is the only figure this page computes itself.
+          </p>
+        </div>
+      )}
+    </article>
+  ))}
 </section>
