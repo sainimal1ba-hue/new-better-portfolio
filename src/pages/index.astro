@@ -1,16 +1,135 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Work from '../components/Work.astro';
-import Ledger from '../components/Ledger.astro';
-import Who from '../components/Who.astro';
-import Contact from '../components/Contact.astro';
----
+import { SITE } from '../data/site';
+import { MERGED, REVIEW, MERGED_COUNT, REVIEW_COUNT, SYNC_STAMP } from '../data/ledger';
 
+const CASES = [
+  {
+    idx: 'F1', name: 'AccessAudit', url: 'https://github.com/sainimal1ba-hue',
+    head: '1st place — Blaze a Trail 3.0',
+    body: 'AI-powered WCAG accessibility auditing platform. React, TypeScript, Express, Playwright, MongoDB Atlas; scans public URLs for WCAG 2.1/2.2 violations with axe-core, simulates real disabilities (color blindness, low vision), generates AI-powered code fixes with Gemini 2.5 Flash.',
+    facts: ['stack <b>react · ts · express · playwright</b>', 'audits <b>WCAG 2.1 / 2.2</b>', 'fix engine <b>gemini 2.5 flash</b>'],
+  },
+  {
+    idx: 'F2', name: 'CecureUs — internship', url: 'https://github.com/sainimal1ba-hue',
+    head: 'student intern, tamil nadu · jun 2026 →',
+    body: 'Cross-platform iOS/Android app in React Native + TypeScript — cut dev time 50% vs two native codebases. Locally hosted LLaMA model in the backend powering an AI support assistant, average response under 20 seconds. WhatsApp Business API integration for real-time notifications, +10% engagement/response rate.',
+    facts: ['cross-platform <b>react native + ts</b>', 'assistant <b>local llama, &lt;20s</b>', 'whatsapp api <b>+10% response</b>'],
+  },
+  {
+    idx: 'F3', name: 'Decision Engine CRM', url: 'https://github.com/sainimal1ba-hue',
+    head: 'finalist — speedathon \'26, srm institute',
+    body: 'AI-native CRM with an autonomous dynamic-pricing algorithm analyzing purchase histories, wishlists and search patterns; real-time personalized discount strategies.',
+    facts: ['pricing <b>autonomous, real-time</b>', 'signals <b>history · wishlist · search</b>', 'result <b>finalist</b>'],
+  },
+  {
+    idx: 'F4', name: 'CP Auto-Tracker', url: 'https://github.com/sainimal1ba-hue',
+    head: 'decentralized competitive-programming automation',
+    body: 'Google Apps Script architecture automating daily CP tracking across LeetCode, Codeforces and AtCoder; distributes a central library across client accounts to bypass execution timeouts and API rate limits; eliminated manual data entry for an engineering cohort.',
+    facts: ['platforms <b>leetcode · codeforces · atcoder</b>', 'trick <b>distributed library</b>', 'effect <b>zero manual entry</b>'],
+  },
+];
+---
 <Base>
-  <Hero />
-  <Work />
-  <Ledger />
-  <Who />
-  <Contact />
+  <!-- ================= HERO: the board is the interface ================= -->
+  <section class="hero" id="top" aria-label="Introduction">
+    <div class="hero-copy">
+      <h1>Saini&shy;mal<br />G E</h1>
+      <div class="sub">
+        <p>{SITE.claim}</p>
+        <a class="hero-cta" href={`mailto:${SITE.email}`}>hire the operator →</a>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <canvas id="board" role="img" aria-label="A mechanical keyboard rendered in code, continuously typing Sainimal's real pull-request record. The brass keys — work, ledger, who, mail, contact — are clickable navigation."></canvas>
+    </div>
+    <div class="tape-wrap">
+      <p class="tape-label mono" aria-hidden="true">the board is typing — real rows from the upstream ledger</p>
+      <p class="tape" data-tape role="log" aria-live="off"></p>
+      <nav class="keymap" aria-label="Board key map — the same destinations as the brass keycaps">
+        <span>brass keys on the board:</span>
+        <a href="#work">work</a>
+        <a href="#ledger">ledger</a>
+        <a href="#who">who</a>
+        <a href={`mailto:${SITE.email}`}>mail</a>
+        <a href="#contact">contact</a>
+        <span>· spacebar re-orients the board</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section class="block" id="work" aria-label="Selected work">
+    <div class="block-head">
+      <h2>Work</h2>
+      <p class="meta mono">four builds · hackathon-tested · users, not mockups</p>
+    </div>
+    {CASES.map((c) => (
+      <article class="case">
+        <p class="idx mono" aria-hidden="true">{c.idx}</p>
+        <div>
+          <h3><a href={c.url} target="_blank" rel="noopener">{c.name}</a></h3>
+          <p class="tag"><span class="v">{c.head}.</span> {c.body}</p>
+          <p class="facts mono" dangerouslySetInnerHTML={c.facts.map((f) => `<span>${f}</span>`).join('')} />
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <!-- ================= LEDGER ================= -->
+  <section class="block" id="ledger" aria-label="Upstream ledger">
+    <div class="block-head">
+      <h2>Upstream Ledger</h2>
+      <p class="meta mono">{MERGED_COUNT} merged · {REVIEW_COUNT} open · every row links to the record · {SYNC_STAMP}</p>
+    </div>
+    {[...MERGED, ...REVIEW].map((r) => (
+      <div class="ledger-row">
+        <span class="repo">{r.repo}{r.pr ? `#${r.pr}` : ''}</span>
+        <span class="title"><a href={r.url} target="_blank" rel="noopener">{r.title}</a></span>
+        <span class={`st ${r.status}`}>{r.status === 'merged' ? 'merged' : 'in review'}</span>
+        <span class="impact">{r.impact}</span>
+      </div>
+    ))}
+    <p class="ledger-note mono">ordered by reach, not date. an open PR is never badged as merged — review at large projects is reviewer-bandwidth-bound. practice PRs and forks excluded by design.</p>
+  </section>
+
+  <!-- ================= WHO ================= -->
+  <section class="block" id="who" aria-label="Who">
+    <div class="block-head">
+      <h2>Who</h2>
+      <p class="meta mono">operator file · first person</p>
+    </div>
+    <div class="who-grid">
+      <div>
+        <p>I'm <b>Sainimal G E</b>, a CS undergrad in Chennai (B.Tech, St. Joseph's Institute of Technology, expected 2029) who keeps ending up in other people's codebases — on purpose. I build <b>software that audits software</b>: AccessAudit scans real URLs for WCAG violations and proposes fixes, and it took 1st at Blaze a Trail 3.0.</p>
+        <p>At <b>CecureUs</b> I ship production React Native features, wired a locally hosted LLaMA into the backend for an AI support assistant answering in under 20 seconds, and connected WhatsApp Business API for real-time notifications. In parallel I run <b>CP Auto-Tracker</b>, a decentralized Apps Script system that tracks LeetCode, Codeforces and AtCoder daily for an entire cohort.</p>
+        <p>Upstream is the habit: <b>22 merged PRs</b> — correctness in pandas, parser fixes in wgsl-analyzer, soundness fixes under the Microsoft org in PyRIT — plus open work in ray, sherpa-onnx and gofr. I like the unglamorous middle of the stack where correctness lives.</p>
+      </div>
+      <div class="who-side">
+        <b>location</b> — chennai, tamil nadu, india<br />
+        <b>status</b> — {SITE.availability}<br />
+        <b>education</b> — b.tech cs, st. joseph's institute of technology, 2029<br />
+        <b>languages</b> — python · java · c · typescript<br />
+        <b>also</b> — react / react native · express · mongodb · playwright · axe-core · apps script · git<br />
+        <b>records</b> — <a href={SITE.github} target="_blank" rel="noopener">github</a> · <a href={SITE.linkedin} target="_blank" rel="noopener">linkedin</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="block contact-wrap" id="contact" aria-label="Contact">
+    <h2>The board is warm. So is the inbox.</h2>
+    <p class="mailline">
+      <a href={`mailto:${SITE.email}`}>{SITE.email} →</a>
+    </p>
+    <div class="contact-links">
+      <a href={SITE.github} target="_blank" rel="noopener">github / sainimal1ba-hue</a>
+      <a href={SITE.linkedin} target="_blank" rel="noopener">linkedin / sainimal-g-e</a>
+      <a href="#top">back to the board ↑</a>
+    </div>
+  </section>
 </Base>
+
+<script>
+  import '../scripts/board.ts';
+</script>
