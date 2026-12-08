@@ -49,6 +49,7 @@ if (canvas) {
   let desk: HTMLCanvasElement | null = null;
   let vign: HTMLCanvasElement | null = null;
   const grain = document.createElement('canvas');
+  const claimCv = document.createElement('canvas');
 
   // ---------- camera / physics state ----------
   let yaw = -0.62, pitch = 0.24, tYaw = -0.22, tPitch = 0.46;
@@ -111,7 +112,7 @@ if (canvas) {
       k.x = (k.col + k.u / 2) * u - (15 * u) / 2;
       k.y = (k.row + 0.5) * u - (rows * u) / 2;
     }
-    sprites(); deskLayer(); vignette();
+    sprites(); makeClaim(); deskLayer(); vignette();
   }
 
   // ---------- pre-rendered cap sprites ----------
@@ -335,21 +336,38 @@ if (canvas) {
     requestAnimationFrame(frame);
   }
 
-  function drawClaim() {
-    const tw = boardW * 0.98;
-    const yFar = (R.length * u) / 2 + casePad + u * 0.5, yNear = yFar + u * 1.45;
-    const TL = proj(-tw / 2, yFar, 0), TR = proj(tw / 2, yFar, 0), BL = proj(-tw / 2, yNear, 0);
-    if (TL.y < 8 || BL.y > H - 4) return;
-    const Ht = u * 1.45, fs = Ht * 0.52;
-    ctx.save();
-    ctx.transform((TR.x - TL.x) / tw, (TR.y - TL.y) / tw, (BL.x - TL.x) / Ht, (BL.y - TL.y) / Ht, TL.x, TL.y);
-    try { (ctx as any).letterSpacing = `${fs * 0.08}px`; } catch {}
-    ctx.font = `800 ${fs}px Archivo, sans-serif`;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  function makeClaim() {
+    const w = 1100, h = 132, ss = 2;
+    claimCv.width = w * ss; claimCv.height = h * ss;
+    const g = claimCv.getContext('2d')!; g.scale(ss, ss);
+    try { (g as any).letterSpacing = '6px'; } catch {}
+    g.font = '800 62px Archivo, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
     const t = 'I BUILD SOFTWARE THAT AUDITS SOFTWARE';
-    ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillText(t, tw / 2 + fs * 0.02, Ht * 0.8 + fs * 0.05); // engraved inset
-    ctx.fillStyle = 'rgba(238,225,197,0.95)'; ctx.fillText(t, tw / 2, Ht * 0.8);
-    try { (ctx as any).letterSpacing = '0px'; } catch {}
+    // engraved: dark inset below-left, warm raised ink above
+    g.fillStyle = 'rgba(0,0,0,0.85)'; g.fillText(t, w / 2 + 2, h / 2 + 3);
+    g.fillStyle = '#e8d8b6'; g.fillText(t, w / 2, h / 2);
+    try { (g as any).letterSpacing = '0px'; } catch {}
+  }
+  // texture-map the claim sprite into the desk plane in strips: the near edge
+  // is wider than the far edge — a real trapezoid, real perspective-set type.
+  function drawClaim() {
+    const tw = boardW * 1.16;
+    const yFar = (R.length * u) / 2 + casePad + u * 0.55, yNear = yFar + u * 1.6;
+    const TL = proj(-tw / 2, yFar, 0), TR = proj(tw / 2, yFar, 0);
+    const BL = proj(-tw / 2, yNear, 0), BR = proj(tw / 2, yNear, 0);
+    if (BL.y > H - 2 || TL.y < 4) return;
+    const w = claimCv.width, h = claimCv.height, N = 10, sh = h / N;
+    ctx.save();
+    for (let i = 0; i < N; i++) {
+      const t0 = i / N, t1 = (i + 1) / N;
+      const l0 = { x: TL.x + (BL.x - TL.x) * t0, y: TL.y + (BL.y - TL.y) * t0 };
+      const r0 = { x: TR.x + (BR.x - TR.x) * t0, y: TR.y + (BR.y - TR.y) * t0 };
+      const l1 = { x: TL.x + (BL.x - TL.x) * t1, y: TL.y + (BL.y - TL.y) * t1 };
+      ctx.transform((r0.x - l0.x) / w, (r0.y - l0.y) / w, (l1.x - l0.x) / sh, (l1.y - l0.y) / sh, l0.x, l0.y);
+      ctx.drawImage(claimCv, 0, i * sh, w, sh, 0, 0, w, sh);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
     ctx.restore();
   }
 
