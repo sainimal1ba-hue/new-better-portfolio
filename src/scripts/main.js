@@ -378,12 +378,21 @@ $$('[data-reveal],[data-rule]').forEach((el) => io.observe(el));
 // ---------------------------------------------------------------------------
 const lensGroups = $$('[data-lens-group]');
 function currentLens() {
-  const checked = document.querySelector('input[name="lens"]:checked');
-  const v = checked ? checked.value : 'none';
-  return v !== 'none' ? v : null;
+  for (const g of lensGroups) {
+    const c = g.querySelector('input:checked');
+    if (c) return c.value !== 'none' ? c.value : null;
+  }
+  return null;
 }
-function applyLensChoice() {
-  const lens = currentLens();
+function applyLensChoice(fromGroup) {
+  // keep every lens control (hero strip + persistent dock) in agreement
+  const v = fromGroup.querySelector('input:checked')?.value || 'none';
+  lensGroups.forEach((g) => {
+    if (g === fromGroup) return;
+    const r = g.querySelector(`input[value="${v}"]`);
+    if (r) r.checked = true;
+  });
+  const lens = v !== 'none' ? v : null;
   if (lens) document.documentElement.dataset.lens = lens;
   else delete document.documentElement.dataset.lens;
   const failing = measureSpecimen();
@@ -397,7 +406,7 @@ function applyLensChoice() {
     announce('lens off — bare-eye view restored');
   }
 }
-if (lensGroups.length) lensGroups.forEach((g) => g.addEventListener('change', applyLensChoice));
+lensGroups.forEach((g) => g.addEventListener("change", () => applyLensChoice(g)));
 
 // ---------------------------------------------------------------------------
 // 5. SPECIMEN — this page's own ink, measured from computed styles
