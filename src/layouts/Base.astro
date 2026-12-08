@@ -66,6 +66,25 @@ const {
       </div>
     </footer>
     <script>
+      // header: hides as you scroll down (content never fights it), returns on scroll up
+      (() => {
+        const nav = document.querySelector('.nav') as HTMLElement | null;
+        if (!nav) return;
+        let lastY = scrollY, ticking = false;
+        const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const upd = () => {
+          const y = scrollY;
+          if (rm || y < 90) nav.classList.remove('hidden');
+          else if (y > lastY + 6) nav.classList.add('hidden');
+          else if (y < lastY - 6) nav.classList.remove('hidden');
+          lastY = y; ticking = false;
+        };
+        addEventListener('scroll', () => {
+          if (!ticking) { ticking = true; requestAnimationFrame(upd); }
+        }, { passive: true });
+      })();
+    </script>
+    <script>
       // live IST clock — the one readout that never lies
       const clocks = document.querySelectorAll('[data-clock]');
       const tick = () => {

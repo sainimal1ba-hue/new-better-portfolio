@@ -91,9 +91,9 @@ const CASES = [
     </div>
     {[...[...MERGED].sort((a, b) => (MAJOR.has(b.repo.split('/')[0]) ? 1 : 0) - (MAJOR.has(a.repo.split('/')[0]) ? 1 : 0)), ...REVIEW].map((r) => (
       <div class={`ledger-row ${MAJOR.has(r.repo.split('/')[0]) ? 'major' : 'minor'}`}>
-        <span class="repo">{r.repo}{r.pr ? `#${r.pr}` : ''}</span>
-        <span class="title"><a href={r.url} target="_blank" rel="noopener">{r.title}</a></span>
-        <span class={`st ${r.status}`}>{r.status === 'merged' ? 'merged' : 'in review'}</span>
+        <span class={`tag ${r.status}`}>{r.status === 'merged' ? 'merged' : 'in review'}</span>
+        <span class="title"><a href={r.url} target="_blank" rel="noopener">{r.repo}{r.pr ? ` #${r.pr}` : ''} — {r.title}</a></span>
+        <span class="st">{r.date}</span>
         <span class="impact">{r.impact}</span>
       </div>
     ))}
@@ -106,19 +106,22 @@ const CASES = [
       <h2>Who</h2>
       <p class="meta mono">operator file · first person</p>
     </div>
-    <div class="who-grid">
+    <div class="who-plate">
+      <p class="who-head mono"><span class="pl-idx">operator file · f0</span><span>verified against portfolio-facts.md · dec 2026</span></p>
+      <div class="who-body">
       <div>
         <p>I'm <b>Sainimal G E</b>, a CS undergrad in Chennai (B.Tech, St. Joseph's Institute of Technology, expected 2029) who keeps ending up in other people's codebases — on purpose. I build <b>software that audits software</b>: AccessAudit scans real URLs for WCAG violations and proposes fixes, and it took 1st at Blaze a Trail 3.0.</p>
         <p>At <b>CecureUs</b> I ship production React Native features, wired a locally hosted LLaMA into the backend for an AI support assistant answering in under 20 seconds, and connected WhatsApp Business API for real-time notifications. In parallel I run <b>CP Auto-Tracker</b>, a decentralized Apps Script system that tracks LeetCode, Codeforces and AtCoder daily for an entire cohort.</p>
         <p>Upstream is the habit: <b>22 merged PRs</b> — correctness in pandas, parser fixes in wgsl-analyzer, soundness fixes under the Microsoft org in PyRIT — plus open work in ray, sherpa-onnx and gofr. I like the unglamorous middle of the stack where correctness lives.</p>
       </div>
-      <div class="who-side">
-        <b>location</b> — chennai, tamil nadu, india<br />
-        <b>status</b> — {SITE.availability}<br />
-        <b>education</b> — b.tech cs, st. joseph's institute of technology, 2029<br />
-        <b>languages</b> — python · java · c · typescript<br />
-        <b>also</b> — react / react native · express · mongodb · playwright · axe-core · apps script · git<br />
-        <b>records</b> — <a href={SITE.github} target="_blank" rel="noopener">github</a> · <a href={SITE.linkedin} target="_blank" rel="noopener">linkedin</a>
+      <dl class="who-spec">
+        <dt>station</dt><dd>chennai, tamil nadu, india · ist</dd>
+        <dt>status</dt><dd>{SITE.availability}</dd>
+        <dt>education</dt><dd>b.tech cs · st. joseph's institute of technology · 2029</dd>
+        <dt>languages</dt><dd>python · java · c · typescript</dd>
+        <dt>tooling</dt><dd>react / react native · express · mongodb · playwright · axe-core · apps script · git</dd>
+        <dt>records</dt><dd><a href={SITE.github} target="_blank" rel="noopener">github / sainimal1ba-hue</a> · <a href={SITE.linkedin} target="_blank" rel="noopener">linkedin</a></dd>
+      </dl>
       </div>
     </div>
   </section>
