@@ -6,13 +6,14 @@
    Green exists ONLY inside the Ishihara plate (fig. 01) — anywhere else it
    would be a mistake the audit would catch.
 
-   Palette (verified numerically by tools/verify-palette.mjs, WCAG 2.2 math):
+   Palette (verified numerically by tools/verify-palette.mjs, WCAG 2.2 math —
+   every text pairing ≥ 6:1, well past AA):
      paper  #F2F0E9  chart paper ................. ink-on-paper 15.33:1
      paper2 #E9E6DC  panel tint .................. ink-on-paper2 14.00:1
      ink    #191A17  pen ink
-     verm   #B23A16  stamp ink on paper .......... 5.25:1
-     steel  #54574E  secondary on paper .......... 6.46:1
-     vermI  #E2653A  stamp ink on ink ............ 5.12:1
+     verm   #9E3413  stamp ink on paper .......... 6.23:1
+     steel  #474B43  secondary on paper .......... 7.82:1
+     vermI  #EE7A4E  stamp ink on ink ............ 6.27:1
      steelI #A6AA9C  secondary on ink ............ 7.37:1
 
    Motion: ONE primary curve cubic-bezier(0.16,1,0.3,1) carried by 80%+ of
@@ -46,13 +47,14 @@
   --paper: #F2F0E9;
   --paper-2: #E9E6DC;
   --ink: #191A17;
-  --verm: #B23A16;
-  --steel: #54574E;
-  --verm-ink: #E2653A;
+  --verm: #9E3413;
+  --steel: #474B43;
+  --verm-ink: #EE7A4E;
   --steel-ink: #A6AA9C;
   --stamp-paper: #F6F4EE;
   --fig-red: #D07B5A;
   --fig-green: #879B50;
+  --nav-h: 57px;
 
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-body: 'Archivo', Helvetica, Arial, sans-serif;
@@ -327,6 +329,17 @@ a { color: inherit; }
 }
 .nav-links a:hover, .nav-links a:focus-visible { color: var(--ink); }
 .nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+/* active section: the link keeps its ink and carries a drawn tick + rule —
+   a measurement affordance, not a color swap */
+.nav-links a.active { color: var(--ink); }
+.nav-links a.active::before {
+  content: '●';
+  color: var(--verm);
+  font-size: 0.8em;
+  margin-right: 0.5em;
+  vertical-align: 1px;
+}
+.nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
 .nav-ro { display: flex; gap: 0.55rem; align-items: baseline; }
 .nav-ro .ro-val { font-size: 0.78rem; }
 
@@ -346,13 +359,13 @@ a { color: inherit; }
   left: 50%;
   transform: translateX(-50%) rotate(180deg);
   writing-mode: vertical-rl;
-  font-size: 0.55rem;
-  letter-spacing: 0.24em;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
   color: var(--steel);
   white-space: nowrap;
 }
 .rail-cap:first-child { top: 1rem; }
-.rail-cap:last-child { bottom: 1rem; color: var(--line-strong); }
+.rail-cap:last-child { bottom: 1rem; color: var(--steel); }
 .rail-ticks {
   position: absolute;
   inset: 4.2rem 0;
@@ -445,8 +458,8 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: clamp(0.9rem, 2vh, 1.5rem);
-  padding-top: calc(57px + clamp(0.9rem, 2.4vh, 1.8rem));
+  gap: clamp(0.6rem, 1.5vh, 1rem);
+  padding-top: calc(var(--nav-h, 57px) + clamp(0.6rem, 1.8vh, 1.3rem));
   padding-bottom: 0;
 }
 
@@ -477,7 +490,7 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
 }
 
 .wordmark {
-  font-size: clamp(3.1rem, 10.8vw, 9.4rem);
+  font-size: clamp(3rem, 9.4vw, 8.2rem);
   line-height: 0.92;
   letter-spacing: -0.015em;
   font-variation-settings: 'wght' 420, 'WONK' 1, 'opsz' 144;
@@ -495,9 +508,9 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
 .hero-main {
   display: grid;
   grid-template-columns: 1.02fr 0.92fr;
-  gap: clamp(2rem, 4.5vw, 5rem);
+  gap: clamp(1.6rem, 3.6vw, 4rem);
   align-items: start;
-  padding-top: clamp(0.4rem, 1.4vh, 1rem);
+  padding-top: clamp(0.2rem, 0.9vh, 0.7rem);
 }
 
 .claim {
@@ -506,7 +519,7 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   font-family: var(--font-display);
   font-variation-settings: 'wght' 360, 'opsz' 60;
   max-width: 26ch;
-  margin-top: clamp(0.7rem, 1.6vh, 1.2rem);
+  margin-top: clamp(0.4rem, 1.1vh, 0.8rem);
 }
 .claim em { font-style: normal; color: var(--verm); }
 
@@ -523,7 +536,7 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   align-items: center;
   gap: 1.4rem;
   flex-wrap: wrap;
-  margin-top: clamp(1.1rem, 2.6vh, 1.8rem);
+  margin-top: clamp(0.8rem, 1.9vh, 1.3rem);
 }
 
 .cta {
@@ -579,7 +592,7 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
 /* --- lens controls: a full-width instrument strip above the telemetry --- */
 .hero-controls {
   border-top: 1px solid var(--line);
-  padding-top: 0.85rem;
+  padding-top: 0.6rem;
 }
 .hero-controls-row {
   display: flex;
@@ -1289,6 +1302,26 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   display: none;
 }
 
+/* the scrim behind an expanded chip panel: the visitor opened the panel, the
+   page steps back. closes on click (outside-click), esc, or returning to hero */
+.dock-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  border: 0;
+  padding: 0;
+  background: rgba(25, 26, 23, 0.26);
+  cursor: pointer;
+}
+
+/* pointer-aware plate caption: the affordance names the pointer it serves */
+.plate-cap .coarse-only { display: none; }
+@media (hover: none) {
+  .plate-cap .fine-only { display: none; }
+  .plate-cap .coarse-only { display: inline; }
+  .plate-wrap { cursor: pointer; touch-action: manipulation; }
+}
+
 /* the lens chip — the hero strip's proxy. Appears bottom-right only while
    the hero strip (the one canonical control) is scrolled out of view, and
    stays COLLAPSED until clicked, so nothing ever parks over the page's
@@ -1450,11 +1483,27 @@ html[data-lens="achroma"] .lensable { filter: url(#lens-achroma); }
   .who-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  /* the header wraps to two clean rows: brand on its own line, the four
+     section links below with full 44px tap targets */
+  :root { --nav-h: 92px; }
+  .nav {
+    flex-wrap: wrap;
+    row-gap: 0.15rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.45rem;
+    align-items: flex-start;
+  }
+  .nav .brand { font-size: 0.68rem; flex-basis: 100%; white-space: nowrap; }
   .nav .nav-ro { display: none; }
-  .nav { gap: 0.8rem; }
-  .nav-links { gap: 0.75rem; }
-  .nav-links a { font-size: 0.6rem; letter-spacing: 0.1em; }
-  .nav .brand { font-size: 0.62rem; }
+  .nav-links { margin-left: 0; width: 100%; justify-content: space-between; gap: 0.4rem; }
+  .nav-links a {
+    font-size: 0.62rem;
+    letter-spacing: 0.09em;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.1em;
+  }
   .stamp { white-space: normal; max-width: 13ch; text-align: right; line-height: 1.8; }
   .report-head { grid-template-columns: 1fr; grid-template-areas: 'no' 'title' 'stamp'; }
   .report-head .stamp { justify-self: start; text-align: left; margin-top: 0.4rem; }
@@ -1489,7 +1538,7 @@ html[data-lens="achroma"] .lensable { filter: url(#lens-achroma); }
   .reg::before, .reg::after { display: none; }
 }
 @media (max-width: 480px) {
-  .nav-links a[href="#who"] { display: none; }
+  /* all four section links stay reachable — nothing is hidden for narrowness */
 }
 
 /* ==========================================================================

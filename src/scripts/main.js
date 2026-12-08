@@ -324,7 +324,18 @@ if (fpsEl) {
 // scroll depth + rail marker — one transform, on the shared ticker
 const railMarker = $('[data-rail-cursor]');
 const railRo = $('[data-rail-ro]');
+const navAnchors = $$('.nav-links a');
+const navSections = navAnchors
+  .map((a) => ({ a, el: $(a.getAttribute('href')) }))
+  .filter((x) => x.el);
+let navTops = [];
+function cacheNavTops() {
+  navTops = navSections.map((x) => x.el.getBoundingClientRect().top + scrollY);
+}
+cacheNavTops();
+addEventListener('resize', cacheNavTops, { passive: true });
 let lastScroll = -1;
+let lastActive = null;
 ticker.add(() => {
   const y = scrollY;
   if (y === lastScroll) return;
@@ -336,6 +347,15 @@ ticker.add(() => {
   if (railMarker && railMarker.parentElement) {
     const h = railMarker.parentElement.clientHeight;
     railMarker.style.transform = `translateY(${((pct / 100) * Math.max(0, h - 26)).toFixed(1)}px)`;
+  }
+  // active section: the last section whose top crosses 38% of the viewport.
+  // the link gains a drawn tick + rule (css) — never a color swap alone.
+  let active = null;
+  const probe = y + innerHeight * 0.38;
+  for (let i = 0; i < navTops.length; i++) if (navTops[i] <= probe) active = navSections[i].a;
+  if (active !== lastActive) {
+    navAnchors.forEach((a) => a.classList.toggle('active', a === active));
+    lastActive = active;
   }
 });
 
@@ -533,6 +553,8 @@ function setDockPanel(open) {
   dock.classList.toggle('open', open);
   dockChip.setAttribute('aria-expanded', String(open));
   dockPanel.hidden = !open;
+  const scrim = $('[data-dock-scrim]');
+  if (scrim) scrim.hidden = !open;
 }
 if (dockChip) {
   dockChip.addEventListener('click', () => setDockPanel(!dock.classList.contains('open')));
@@ -782,8 +804,15 @@ if (plate && !REDUCED) {
   );
   plateIO.observe(plate);
   if (wrap) {
-    wrap.addEventListener('pointerenter', () => (plateHover = true), { passive: true });
-    wrap.addEventListener('pointerleave', () => (plateHover = false), { passive: true });
+    if (FINE_POINTER) {
+      // fine pointers: hover settles, leave drifts back
+      wrap.addEventListener('pointerenter', () => (plateHover = true), { passive: true });
+      wrap.addEventListener('pointerleave', () => (plateHover = false), { passive: true });
+    } else {
+      // coarse pointers: tap toggles the settle — the signature moment must
+      // exist on phones, and the caption says "tap:" there
+      wrap.addEventListener('click', () => (plateHover = !plateHover), { passive: true });
+    }
   }
   ticker.add((t) => {
     if (!plateLive) return;

@@ -13,12 +13,12 @@ const t = (name, fg, bg, min = 4.5) =>
 
 // --- text pairings on paper ------------------------------------------------
 t('ink on paper', '#191A17', '#F2F0E9');
-t('vermillion text on paper (accent)', '#B23A16', '#F2F0E9');
-t('steel secondary on paper', '#54574E', '#F2F0E9');
+t('vermillion text on paper (accent)', '#9E3413', '#F2F0E9');
+t('steel secondary on paper', '#474B43', '#F2F0E9');
 t('paper text on ink (ledger)', '#F2F0E9', '#191A17');
-t('vermillion-on-ink (ledger accent)', '#E2653A', '#191A17');
+t('vermillion-on-ink (ledger accent)', '#EE7A4E', '#191A17');
 t('steel-on-ink (ledger secondary)', '#A6AA9C', '#191A17');
-t('stamp fill: paper on vermillion', '#F6F4EE', '#B23A16');
+t('stamp fill: paper on vermillion', '#F6F4EE', '#9E3413');
 t('boot ink on paper-2 panel', '#191A17', '#E9E6DC');
 
 console.log('== site palette (must all be >= 4.5) ==');

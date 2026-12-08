@@ -107,6 +107,10 @@ const {
          click expands the same options plus a live computed readout.
          Deliberately NOT lensable — the control must stay findable through
          the lens it applies. -->
+    <!-- the scrim behind an expanded lens panel: the page dims so the panel
+         is obviously modal-ish; click anywhere on it closes -->
+    <div class="dock-scrim" data-dock-scrim hidden></div>
+
     <aside class="lens-dock" data-lens-dock aria-label="Color-vision lens — persistent control">
       <button class="dock-chip mono" type="button" data-dock-chip aria-expanded="false" aria-controls="lens-dock-panel">
         <span class="dock-chip-dot" aria-hidden="true"></span>

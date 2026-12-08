@@ -43,13 +43,13 @@ const ticks = Array.from({ length: 53 }, (_, i) => tick(60 + i * 20.4)).join('')
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#F2F0E9"/>
   ${ticks}
-  <text x="60" y="150" font-family="monospace" font-size="15" letter-spacing="4" fill="#54574E">INSTRUMENT NO. 22 — A SELF-AUDITING PORTFOLIO</text>
-  <text x="54" y="330" font-family="Georgia, serif" font-size="150" fill="#191A17">SAINIMAL<tspan fill="#B23A16">.</tspan></text>
+  <text x="60" y="150" font-family="monospace" font-size="15" letter-spacing="4" fill="#474B43">INSTRUMENT NO. 22 — A SELF-AUDITING PORTFOLIO</text>
+  <text x="54" y="330" font-family="Georgia, serif" font-size="150" fill="#191A17">SAINIMAL<tspan fill="#9E3413">.</tspan></text>
   <text x="60" y="392" font-family="Georgia, serif" font-size="29" fill="#191A17">I build software that audits software.</text>
-  <text x="60" y="430" font-family="Georgia, serif" font-size="29" fill="#54574E">This page is running its own audit, live.</text>
+  <text x="60" y="430" font-family="Georgia, serif" font-size="29" fill="#474B43">This page is running its own audit, live.</text>
   <text x="60" y="487" font-family="monospace" font-size="17" fill="#191A17">22 patches merged upstream · every claim linked to its proof</text>
-  <text x="60" y="517" font-family="monospace" font-size="17" fill="#54574E">chennai · ist live · fps live · contrast measured, not claimed</text>
-  <text x="60" y="580" font-family="monospace" font-size="15" letter-spacing="3" fill="#B23A16">SELF-AUDIT 9/9 PASS — MEASURED IN YOUR BROWSER</text>
+  <text x="60" y="517" font-family="monospace" font-size="17" fill="#474B43">chennai · ist live · fps live · contrast measured, not claimed</text>
+  <text x="60" y="580" font-family="monospace" font-size="15" letter-spacing="3" fill="#9E3413">SELF-AUDIT 9/9 PASS — MEASURED IN YOUR BROWSER</text>
   ${dots.join('')}
 </svg>`;
 
