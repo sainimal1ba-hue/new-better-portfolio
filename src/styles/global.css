@@ -71,9 +71,10 @@ a { color: var(--ink); }
 }
 .hero-copy h1 {
   font-size: clamp(2.5rem, 5.4vw, 4.2rem); font-weight: 800; letter-spacing: -0.02em;
-  line-height: 0.95; text-transform: uppercase; white-space: nowrap;
+  line-height: 0.95; text-transform: uppercase;
 }
 .hero-copy h1 .ge {
+  white-space: nowrap;
   font-family: var(--font-mono); font-weight: 500;
   font-size: 0.42em; letter-spacing: 0.3em; color: var(--brass); margin-left: 0.4em;
 }

@@ -346,7 +346,7 @@ if (canvas) {
     const t = 'I BUILD SOFTWARE THAT AUDITS SOFTWARE';
     // engraved: dark inset below-left, warm raised ink above
     g.fillStyle = 'rgba(0,0,0,0.85)'; g.fillText(t, w / 2 + 2, h / 2 + 3);
-    g.fillStyle = '#e8d8b6'; g.fillText(t, w / 2, h / 2);
+    g.fillStyle = '#efe0c0'; g.fillText(t, w / 2, h / 2);
     try { (g as any).letterSpacing = '0px'; } catch {}
   }
   // the claim, texture-mapped onto the desk plane in strips (real trapezoid:
@@ -355,14 +355,14 @@ if (canvas) {
     const front = proj(0, (R.length * u) / 2 + casePad, 0);
     const tw = boardW * 1.18;
     const cph = Math.cos(pitch);
-    let midY = Math.min(front.y + u * 1.15, H - u * 0.72);
-    const yF = midY - u * 0.58 * cph, yN = midY + u * 0.58 * cph;
+    let midY = Math.min(front.y + u * 1.7, H - u * 0.62);
+    const yF = midY - u * 0.66 * cph, yN = midY + u * 0.66 * cph;
     const sk = Math.tan(yaw) * 0.42;
     const hwF = tw * 0.44, hwN = tw * 0.58;
     const TL = { x: cx - hwF - (yF - midY) * sk, y: yF }, TR = { x: cx + hwF - (yF - midY) * sk, y: yF };
     const BL = { x: cx - hwN - (yN - midY) * sk, y: yN }, BR = { x: cx + hwN - (yN - midY) * sk, y: yN };
     if (TL.y < 4 && BL.y < 4) return;
-    const w = claimCv.width, h = claimCv.height, N = 10, sh = h / N;
+    const w = claimCv.width, h = claimCv.height, N = 8, sh = h / N;
     ctx.save();
     for (let i = 0; i < N; i++) {
       const t0 = i / N, t1 = (i + 1) / N;
@@ -370,7 +370,7 @@ if (canvas) {
       const r0 = { x: TR.x + (BR.x - TR.x) * t0, y: TR.y + (BR.y - TR.y) * t0 };
       const l1 = { x: TL.x + (BL.x - TL.x) * t1, y: TL.y + (BL.y - TL.y) * t1 };
       ctx.transform((r0.x - l0.x) / w, (r0.y - l0.y) / w, (l1.x - l0.x) / sh, (l1.y - l0.y) / sh, l0.x, l0.y);
-      ctx.drawImage(claimCv, 0, i * sh, w, sh, 0, 0, w, sh);
+      ctx.drawImage(claimCv, 0, i * sh, w, sh + 1, 0, 0, w, sh + 0.5);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
     ctx.restore();
