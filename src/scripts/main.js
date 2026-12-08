@@ -326,8 +326,12 @@ const railMarker = $('[data-rail-cursor]');
 const railRo = $('[data-rail-ro]');
 const navAnchors = $$('.nav-links a');
 const navSections = navAnchors
-  .map((a) => ({ a, el: $(a.getAttribute('href')) }))
-  .filter((x) => x.el);
+  .map((a) => {
+    const id = a.getAttribute('href').replace(/^.*#/, '');
+    const el = id ? document.getElementById(id) : null;
+    return el ? { a, el } : null;
+  })
+  .filter(Boolean);
 let navTops = [];
 function cacheNavTops() {
   navTops = navSections.map((x) => x.el.getBoundingClientRect().top + scrollY);

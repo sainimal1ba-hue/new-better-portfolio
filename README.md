@@ -1,72 +1,81 @@
-# new-better-portfolio
+# Instrument No. 22 — the self-auditing portfolio of Sainimal G E
 
-The production portfolio of **Sainimal G E** — *the evidence portfolio*: every
-claim links to its proof. An AI product engineer in Chennai who ships products
-people use and sends fixes upstream into the software they run.
+A portfolio that runs its own audit, live, in the visitor's browser. Every
+number the page displays — contrast ratios, frame rate, clock, scroll depth,
+section counts — is measured at runtime on the page itself, never typed in.
+The concept won a four-way design war (independent jury score 86/100).
 
-> Design docs, research, and asset prompts live on the
-> **[`research` branch](https://github.com/sainimal1ba-hue/new-better-portfolio/tree/research)**
-> — DESIGN-PLAN, MODEL-MAP, both prompt files, and the seven-file research set.
-> This branch is the site only.
+## The signature features
 
-## What's here
+- **Live self-audit.** On load, the page runs nine real DOM/WCAG checks
+  (headings order, alt text, landmarks, focus styles, base ink contrast…)
+  and prints the results; every section head carries its own `✓ live check`
+  strip whose values are counted from the DOM at runtime.
+- **The color-vision lens.** A radio strip re-renders the whole page through
+  Machado et al. 2009 color-vision-deficiency matrices (SVG `feColorMatrix`),
+  the same simulation AccessAudit ships. While a lens is active, a live
+  readout reports what the matrix does **to this page** — body-ink ratio
+  through the lens, AA/AAA verdict, and the Ishihara plate's figure/ground
+  ratio — computed from `getComputedStyle`, so simulation and measurement
+  happen in one gesture. A collapsed chip bottom-right mirrors the control
+  when the hero strip scrolls away (never parked over content; Esc /
+  click-out / scrim closes it).
+- **Fig. 01 — the Ishihara plate.** An Ishihara-type plate drawn entirely in
+  code at build time (seeded, deterministic): coral dots form **22**, the
+  count of patches merged upstream. Eleven rings drift out of phase at rest
+  and settle on hover (fine pointers) or tap (coarse pointers); under the
+  protan/deutan lenses the number dissolves, because it rides on hue alone.
+- **The evidence ledger.** A night-register list of the upstream record —
+  merged and in-review rows in pandas, jq, Microsoft PyRIT and more — every
+  row linked to its pull request, with the pairings it renders in measured
+  live from computed styles.
+- **The reader.** A real `focus()` walk through report 01 with
+  screen-reader-style captions (roles and accessible names are real; the
+  announcement is simulated and says so).
 
-| Screen | What it is | Signature asset |
-|---|---|---|
-| Preloader | Real event-queue counter (fonts + poster + video), kolam line draws with actual progress, hard 2s cap | SVG kolam |
-| Hero | The threshold at dawn: kolam video behind the type (poster = LCP), live IST clock, status ticker | H1 video + 4-model 3D threshold scene |
-| Selected Work | Four sticky-stacking case cards: AccessAudit (1st place), CecureUs (production), Decision Engine (finalist), CP Auto-Tracker (systems) | W1–W4 plates + case 3D stages |
-| The Upstream Ledger | 10 merged PRs as a pinned, scrub-driven tape (desktop) / swipeable manifest (touch), plus 6 honest "under review" rows, live ticker | U1 sewing-table 3D backdrop |
-| Who | 150 words, four beats, "currently" module with live IST clock | — |
-| Contact | Giant Fraunces act, magnetic mailto, GitHub / LinkedIn / resume PDF | — |
-| 404 | `not found upstream` — an honest git-conflict diff block | — |
+## Honesty rules
+
+Reported outcomes (the CecureUs internship metrics) are labeled `· reported`
+and sourced to `resume.pdf` and LinkedIn; only values the page computes
+itself are presented as measured. Reported vs. measured is stated in place.
 
 ## Stack
 
-Astro 5 (static, vanilla TS islands) · GSAP + ScrollTrigger · Lenis ·
-three.js (lazy-loaded 3D island, Draco-compressed GLBs) · self-hosted subset
-fonts (Fraunces / Archivo / JetBrains Mono) · zero runtime CSS frameworks.
+- [Astro](https://astro.build) (static output, zero client framework)
+- One hand-written runtime (`src/scripts/main.js`) — one shared rAF ticker,
+  no dependencies; ~6.5 KB gzipped
+- Type: Fraunces (display), Archivo (body), JetBrains Mono (readouts)
+- No images, no canvas — everything drawn in SVG/CSS
+- Color engine (`src/lib/color.js`): WCAG 2.2 relative-luminance math +
+  lens matrices, shared by the browser runtime and the build-time verifier
 
 ## Run it
 
 ```sh
 npm install
-npm run dev      # http://localhost:4321
-npm run build    # static output in dist/
-npm run preview  # serve dist/
+npm run dev       # develop
+npm run build     # static build → dist/
+npm run preview   # serve dist/ locally
 ```
 
-Deploy: any static host (Netlify / Vercel / GitHub Pages) — build and serve `dist/`.
+Palette and plate verification:
 
-## Verified (December 2026)
-
-- **41/41 Playwright functional checks** — preloader gate ≤2s, tape pin + scrub,
-  card stack, cursor states, magnetic CTA, 3D stages, nav anchors, case video in view
-- **0 axe-core violations** (contrast ≥4.5:1, heading order, landmarks, alt text,
-  keyboard path, skip link)
-- **0 console errors, 0 failed requests** — desktop and mobile passes
-- No horizontal overflow at 375px; full reduced-motion policy (instant loader,
-  poster instead of video, static marquee)
-- Weights: core JS ~54KB gz, fonts 192KB, images ≤182KB each, hero video 724KB,
-  3D lane lazy (20 GLBs, 22MB total, loads per-stage near viewport)
-
-## Source map
-
-```
-src/
-  components/    Hero, Work, Ledger, Who, Contact, Preloader (Astro)
-  data/          ledger.ts — the evidence layer (PR records + links)
-                 site.ts   — identity + links (single source of truth)
-  scripts/       motion.js (the motion system), model-stage.js (3D island),
-                 preloader.js (load ritual), ticker.js (IST clock)
-  styles/        global.css (the identity: ink/paper/vermillion, all sections)
-public/
-  images/        generated plates (webp, optimized) + og image + grain tile
-  models/        20 Draco-compressed GLB objects (Chennai threshold artifacts)
-  videos/        h1 (kolam draw), w2 (split-flap), w1 (gel slide)
-  fonts/         Fraunces, Archivo, JetBrains Mono (subset woff2)
-  resume.pdf     dated mirror of the site, no photo
+```sh
+node tools/verify-palette.mjs   # every text pairing ≥ 6:1, plate hue-only
+node tools/gen-og.mjs           # regenerate public/og.svg
+python3 tools/shoot.py http://localhost:4333/   # screenshot + console-error sweep
 ```
 
-Before changing ledger content: re-verify PR states against the live GitHub
-record — the plan's rule is that stale numbers are worse than no numbers.
+## Verification summary (re-run before every hand-off)
+
+- `npm run build` clean; 0 console errors, 0 failed requests
+- No horizontal overflow at 375×812; boot curtain gone by ~2s
+- Every displayed contrast ratio recomputes under each active lens
+  (specimen panel + lens readout), and the instrument reports no failing
+  pair of its own page — bare-eye minimum 6.23:1
+- Keyboard: skip link, tab path through every section and both lens groups,
+  Esc closes the chip panel; focus outlines never removed
+- Reduced motion: static variant — boot, cursor and drift disabled; all
+  controls remain functional
+- Design docs: [`docs/CONCEPT.md`](docs/CONCEPT.md),
+  [`docs/SELF-AUDIT.md`](docs/SELF-AUDIT.md), [`docs/HANDOFF.md`](docs/HANDOFF.md)

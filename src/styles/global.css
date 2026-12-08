@@ -225,6 +225,7 @@ a { color: inherit; }
    BOOT — the entry ritual (9 real checks, hard 2.3s cap)
    ========================================================================== */
 
+.boot[hidden] { display: none; }
 .boot {
   position: fixed;
   inset: 0;
@@ -1533,7 +1534,7 @@ html[data-lens="achroma"] .lensable { filter: url(#lens-achroma); }
      name → fig. 01 → the words. */
   .hero-main > :first-child { order: 2; }
   .hero-main > :last-child { order: 1; }
-  .plate-fig { justify-self: start; width: min(84vw, 320px); margin-top: 0.2rem; }
+  .plate-fig { justify-self: start; width: min(78vw, 300px); margin-top: 0.2rem; }
   .lens-ro { font-size: 0.62rem; }
   .reg::before, .reg::after { display: none; }
 }
