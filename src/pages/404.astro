@@ -1,18 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
 ---
 
-<Base title="404 · not found upstream — Sainimal G E">
-  <main id="main" class="contact" style="min-height: 100svh; display: grid; align-content: center;">
-    <span class="mono">error · the diff is honest</span>
-    <h1 class="display" style="font-size: clamp(3.5rem, 12vw, 11rem)">404</h1>
-    <div
-      class="diff-block"
-      role="note"
-      set:text={'$ git push upstream your_url\nCONFLICT (content): merge failed in your_url\n\nhint: the page you asked for was never merged into this branch.\nhint: inspect the working tree, or return to the threshold.'}
-    ></div>
-    <p style="margin-top: 1.5rem">
-      <a class="cta" href="/">return home</a>
+<Base title="404 — rule not found · Sainimal G E" description="The check ran, the rule did not resolve. Return to the instrument.">
+  <section class="p404" aria-label="Page not found">
+    <p class="mono dim" data-reveal>instrument no. 22 — a self-auditing portfolio</p>
+    <h1 data-reveal style="--d:.06s">Rule<br />not found<em>.</em></h1>
+    <p class="checkline num" data-reveal style="--d:.12s">
+      <span>check · <span data-404-path>/this-page</span> resolves</span>
+      <span class="dim">···</span>
+      <span class="res">fail — 404</span>
     </p>
-  </main>
+    <div class="p404-links" data-reveal style="--d:.18s">
+      <a class="cta" href="/" data-magnetic>return to the instrument <span class="arr" aria-hidden="true">→</span></a>
+      <a class="cta" href={`mailto:${SITE.email}`} style="background:transparent;color:var(--ink)">
+        or file a report <span class="arr" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <p class="mono dim num" data-reveal style="--d:.24s">
+      you are at <span data-vp>—</span> · chennai ist <span data-clock>--:--:--</span> · the clock is live, the rule is not
+    </p>
+  </section>
 </Base>
