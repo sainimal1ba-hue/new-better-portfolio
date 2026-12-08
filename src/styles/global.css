@@ -9,7 +9,7 @@
   --panel: #1c1712;
   --line: #2e271d;
   --ink: #ede4d3;
-  --steel: #a39479;
+  --steel: #b3a489;
   --dim: #7a6d58;
   --brass: #d9a036;
   --brass-hi: #f2c66d;
@@ -75,11 +75,16 @@ a { color: var(--ink); }
 .hero-copy .sub { max-width: 34ch; color: var(--steel); font-size: 0.95rem; }
 .hero-copy a, .tape-wrap a { pointer-events: auto; }
 .hero-cta {
-  display: inline-block; margin-top: 0.7rem; text-decoration: none;
+  /* the CTA is a brass keycap: bright top, dark front wall */
+  display: inline-block; margin-top: 0.9rem; text-decoration: none;
   font-family: var(--font-mono); font-size: 0.8rem; color: #1a1206;
-  background: var(--brass); padding: 0.55rem 1rem; border: none;
+  background: linear-gradient(var(--brass-hi), var(--brass) 55%, #a87c24);
+  padding: 0.6rem 1.1rem 0.5rem; border: none; border-radius: 4px;
+  box-shadow: 0 3px 0 #5f470f, 0 5px 12px rgba(255, 176, 64, 0.18);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
 }
-.hero-cta:hover { background: var(--brass-hi); }
+.hero-cta:hover { filter: brightness(1.06); }
+.hero-cta:active { transform: translateY(3px); box-shadow: 0 0 0 #5f470f; }
 .tape-wrap {
   position: relative; z-index: 2;
   padding: 0 clamp(1rem, 4vw, 3rem) 1.1rem;
