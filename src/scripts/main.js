@@ -835,6 +835,17 @@ if (plate && !REDUCED) {
   ticker.add((t) => {
     if (!plateLive) return;
     mix += ((plateHover ? 0 : 1) - mix) * 0.055;
+    // the settle commits the figure dots to ink (css .settled) — the numeral
+    // must read at a glance, not be told by the caption. the readout
+    // recomputes on the flip so it always describes the pixels on screen.
+    const settled = plateHover && mix < 0.3;
+    if (settled !== plate.classList.contains('settled')) {
+      plate.classList.toggle('settled', settled);
+      // recompute now AND once the 0.4s fill transition lands — the readout
+      // must describe the settled pixels, not the mid-transition ones
+      lensReadout();
+      setTimeout(lensReadout, 480);
+    }
     let idle = mix < 0.002;
     for (let i = 0; i < ringEls.length; i++) {
       const a = Math.sin(t * 0.00032 + i * 1.9) * 1.35 * mix;

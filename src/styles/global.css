@@ -459,8 +459,8 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: clamp(0.6rem, 1.5vh, 1rem);
-  padding-top: calc(var(--nav-h, 57px) + clamp(0.6rem, 1.8vh, 1.3rem));
+  gap: clamp(0.5rem, 1.2vh, 0.85rem);
+  padding-top: calc(var(--nav-h, 57px) + clamp(0.5rem, 1.5vh, 1.1rem));
   padding-bottom: 0;
 }
 
@@ -472,7 +472,7 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   border-bottom: 1px solid var(--line);
 }
 .hero-status > * {
-  padding: 0.45rem 1.4rem 0.45rem 0;
+  padding: 0.4rem 1.4rem 0.4rem 0;
   margin-right: 1.4rem;
   border-right: 1px solid var(--line);
   display: flex;
@@ -491,7 +491,7 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
 }
 
 .wordmark {
-  font-size: clamp(3rem, 9.4vw, 8.2rem);
+  font-size: clamp(2.9rem, 9vw, 7.7rem);
   line-height: 0.92;
   letter-spacing: -0.015em;
   font-variation-settings: 'wght' 420, 'WONK' 1, 'opsz' 144;
@@ -511,7 +511,7 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   grid-template-columns: 1.02fr 0.92fr;
   gap: clamp(1.6rem, 3.6vw, 4rem);
   align-items: start;
-  padding-top: clamp(0.2rem, 0.9vh, 0.7rem);
+  padding-top: clamp(0.1rem, 0.7vh, 0.5rem);
 }
 
 .claim {
@@ -520,7 +520,7 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   font-family: var(--font-display);
   font-variation-settings: 'wght' 360, 'opsz' 60;
   max-width: 26ch;
-  margin-top: clamp(0.4rem, 1.1vh, 0.8rem);
+  margin-top: clamp(0.3rem, 1vh, 0.7rem);
 }
 .claim em { font-style: normal; color: var(--verm); }
 
@@ -537,7 +537,7 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   align-items: center;
   gap: 1.4rem;
   flex-wrap: wrap;
-  margin-top: clamp(0.8rem, 1.9vh, 1.3rem);
+  margin-top: clamp(0.7rem, 1.6vh, 1.1rem);
 }
 
 .cta {
@@ -576,10 +576,26 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
 }
 
 /* --- the plate figure --- */
-.plate-fig { justify-self: end; width: min(100%, 356px); }
+.plate-fig { justify-self: end; width: min(100%, 322px); }
 .plate-wrap { position: relative; }
 .plate { display: block; width: 100%; height: auto; }
 .plate-tick { stroke: var(--ink); stroke-width: 1; opacity: 0.34; }
+
+/* the settle: the numeral must READ, not be told. When the rings settle the
+   figure dots commit to pen ink and thicken ~16%; the ground dots recede to
+   a warm paper-gray. Still the same 624 code-drawn dots — the plate simply
+   switches from hue-only encoding (which red-green lenses dissolve) to
+   luminance encoding (which every eye and every lens reads). The lens
+   readout measures this live: settled + deutan = "the 22 holds" — true. */
+.plate circle { transition: fill 0.4s var(--ease); }
+.plate.settled .fd {
+  fill: var(--ink);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.16);
+  transition: fill 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.plate.settled .gd { fill: #CBC7B6; }
 .plate-cap {
   display: grid;
   gap: 0.45rem;
@@ -593,7 +609,7 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
 /* --- lens controls: a full-width instrument strip above the telemetry --- */
 .hero-controls {
   border-top: 1px solid var(--line);
-  padding-top: 0.6rem;
+  padding-top: 0.5rem;
 }
 .hero-controls-row {
   display: flex;
@@ -634,24 +650,26 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
 .lens-opt input:checked + span::before { content: '● '; color: var(--verm-ink); font-size: 0.8em; }
 .lens-opt input:focus-visible + span { outline: 2px solid var(--verm); outline-offset: 3px; }
 .lens-note {
-  margin-top: 0.55rem;
+  margin-top: 0.4rem;
   color: var(--steel);
   text-transform: none;
   letter-spacing: 0.04em;
   font-size: 0.65rem;
-  line-height: 1.7;
-  max-width: 110ch;
+  line-height: 1.6;
+  max-width: 200ch;
+  white-space: nowrap;
+  overflow-x: clip;
 }
 .lens-ro {
-  margin-top: 0.6rem;
-  padding: 0.55rem 0.75rem;
+  margin-top: 0.45rem;
+  padding: 0.45rem 0.7rem;
   border-left: 2px solid var(--verm);
   background: color-mix(in srgb, var(--ink) 4%, transparent);
   color: var(--ink);
   text-transform: none;
   letter-spacing: 0.045em;
   font-size: 0.66rem;
-  line-height: 1.8;
+  line-height: 1.6;
   max-width: 92ch;
 }
 .lens-ro .tick { color: var(--verm); font-weight: 600; margin-right: 0.35em; }

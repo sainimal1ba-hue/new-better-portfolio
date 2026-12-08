@@ -48,7 +48,7 @@ const inFigure = (x: number, y: number) => ALL_SEGS.some((s) => distToSeg(x, y, 
 // Dots are bucketed into RING_COUNT concentric rings — the runtime rotates
 // each ring a degree or two out of phase (a drift a baked image could never
 // do), and settles them all to true on hover so the 22 resolves harder.
-type Dot = { x: number; y: number; r: number; fill: string; probe?: string };
+type Dot = { x: number; y: number; r: number; fill: string; fig: boolean; probe?: string };
 const dots: Dot[] = [];
 const STEP = 15.5;
 const RING_COUNT = 11;
@@ -67,11 +67,12 @@ for (let gy = CY - R; gy <= CY + R; gy += STEP) {
     const pool = fig ? FIGURE : GROUND;
     // the first dot of each set is marked as a live probe — the runtime
     // measures its computed fill to report fig. 01's real figure/ground
-    // ratio, bare-eye and through every lens
+    // ratio, bare-eye and through every lens. every dot carries its set
+    // (fd/gd) so the settled state can commit the figure to ink.
     let probe: string | undefined;
     if (fig && !figProbeSet) { probe = 'fig'; figProbeSet = true; }
     if (!fig && !gndProbeSet) { probe = 'ground'; gndProbeSet = true; }
-    const dot = { x, y, r, fill: pool[Math.floor(rand() * pool.length)], probe };
+    const dot = { x, y, r, fill: pool[Math.floor(rand() * pool.length)], fig, probe };
     dots.push(dot);
     rings[Math.min(RING_COUNT - 1, Math.floor((d / R) * RING_COUNT))].push(dot);
   }
@@ -98,12 +99,12 @@ const f = (n: number) => n.toFixed(1);
       class="plate"
       viewBox="0 0 480 480"
       role="img"
-      aria-label="Ishihara-type test plate drawn in code: a field of olive dots with coral dots forming the number 22, the count of merged upstream pull requests. Through the protanopia or deuteranopia lens the number dissolves."
+      aria-label="Ishihara-type test plate drawn in code: 624 dots, coral dots forming the number 22 — the count of merged upstream pull requests. At rest the number dissolves through the protanopia or deuteranopia lens; settling the plate (hover or tap) darkens the figure dots so the 22 reads through every lens."
     >
       {ticks.map((t) => <line class="plate-tick" x1={f(t.x1)} y1={f(t.y1)} x2={f(t.x2)} y2={f(t.y2)} />)}
       {rings.map((rd) => (
         <g class="ring" data-ring>{rd.map((d) => (
-          <circle cx={f(d.x)} cy={f(d.y)} r={f(d.r)} fill={d.fill} data-fig-dot={d.probe === 'fig' ? '' : undefined} data-ground-dot={d.probe === 'ground' ? '' : undefined} />
+          <circle cx={f(d.x)} cy={f(d.y)} r={f(d.r)} fill={d.fill} class={d.fig ? 'fd' : 'gd'} data-fig-dot={d.probe === 'fig' ? '' : undefined} data-ground-dot={d.probe === 'ground' ? '' : undefined} />
         ))}</g>
       ))}
     </svg>
@@ -111,8 +112,8 @@ const f = (n: number) => n.toFixed(1);
   <figcaption class="plate-cap mono">
     <span class="plate-cap-line">
       <b class="fig-no">fig. 01</b> — ishihara-type plate, {dots.length} dots in 11 drifting rings, drawn in code.
-      <span class="fine-only">hover: the rings settle and the number resolves.</span>
-      <span class="coarse-only">tap: the rings settle and the number resolves.</span>
+      <span class="fine-only">hover: the rings settle and the figure commits to ink — the 22 resolves.</span>
+      <span class="coarse-only">tap: the rings settle and the figure commits to ink — the 22 resolves.</span>
       the number is <b class="v">22</b>: patches merged upstream.
     </span>
   </figcaption>
