@@ -93,7 +93,8 @@ a { color: var(--ink); }
 .hero-cta:active { transform: translateY(3px); box-shadow: 0 0 0 #5f470f; }
 .tape-wrap {
   position: relative; z-index: 2;
-  padding: 0 clamp(1rem, 4vw, 3rem) 1.1rem;
+  background: linear-gradient(rgba(19, 16, 9, 0), var(--bg) 42%);
+  padding: 1rem clamp(1rem, 4vw, 3rem) 1.1rem;
   display: flex; flex-direction: column; gap: 0.45rem;
 }
 .tape {

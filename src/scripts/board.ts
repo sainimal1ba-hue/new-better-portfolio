@@ -165,8 +165,9 @@ if (canvas) {
     g.fillStyle = rg; g.fillRect(0, 0, W, H);
     // basalt desk plane hint
     rg = g.createLinearGradient(0, H * 0.55, 0, H);
-    rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(4,3,2,0.8)');
+    rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(4,3,2,0.55)');
     g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    bakeClaim(g);
   }
   function vignette() {
     vign = document.createElement('canvas'); vign.width = Math.round(W * DPR); vign.height = Math.round(H * DPR);
@@ -323,9 +324,6 @@ if (canvas) {
       k.q = res.top;
     }
 
-    // the claim — maker's plate on the desk, in front of the board
-    drawClaim();
-
     ctx.drawImage(vign!, 0, 0, W, H);
     // film grain, jittered per frame
     ctx.globalAlpha = 0.05;
@@ -349,31 +347,33 @@ if (canvas) {
     g.fillStyle = '#efe0c0'; g.fillText(t, w / 2, h / 2);
     try { (g as any).letterSpacing = '0px'; } catch {}
   }
-  // the claim, texture-mapped onto the desk plane in strips (real trapezoid:
-  // near edge wider, yaw-skewed to match the board, guaranteed on-canvas).
-  function drawClaim() {
-    const front = proj(0, (R.length * u) / 2 + casePad, 0);
-    const tw = boardW * 1.18;
-    const cph = Math.cos(pitch);
-    let midY = Math.min(front.y + u * 1.7, H - u * 0.62);
-    const yF = midY - u * 0.66 * cph, yN = midY + u * 0.66 * cph;
-    const sk = Math.tan(yaw) * 0.42;
-    const hwF = tw * 0.44, hwN = tw * 0.58;
-    const TL = { x: cx - hwF - (yF - midY) * sk, y: yF }, TR = { x: cx + hwF - (yF - midY) * sk, y: yF };
-    const BL = { x: cx - hwN - (yN - midY) * sk, y: yN }, BR = { x: cx + hwN - (yN - midY) * sk, y: yN };
-    if (TL.y < 4 && BL.y < 4) return;
+  // the claim engraved into the desk: baked ONCE into the static desk layer —
+  // trapezoid strips (near edge wider, skewed with the board's rest yaw),
+  // zero per-frame cost, physically under the lamp's drifting pool.
+  function bakeClaim(g: CanvasRenderingContext2D) {
+    if (!claimCv.width) return;
+    const frontY = cy0 + ((R.length * u) / 2 + casePad + u * 0.4) * 0.86;
+    const hgt = Math.min(u * 1.12, Math.max(30, H - frontY - u * 0.3));
+    if (hgt < 26) return;
+    const top = Math.min(frontY, H - hgt - 6);
+    const tw = Math.min(boardW * 1.24, W * 0.96);
+    const hwF = tw * 0.43, hwN = tw * 0.52;
+    const yF = top, yN = top + hgt;
+    const sk = -0.09;
+    const TL = { x: cx - hwF, y: yF }, TR = { x: cx + hwF, y: yF };
+    const BL = { x: cx - hwN - hgt * sk, y: yN }, BR = { x: cx + hwN - hgt * sk, y: yN };
     const w = claimCv.width, h = claimCv.height, N = 8, sh = h / N;
-    ctx.save();
+    g.save();
     for (let i = 0; i < N; i++) {
       const t0 = i / N, t1 = (i + 1) / N;
       const l0 = { x: TL.x + (BL.x - TL.x) * t0, y: TL.y + (BL.y - TL.y) * t0 };
       const r0 = { x: TR.x + (BR.x - TR.x) * t0, y: TR.y + (BR.y - TR.y) * t0 };
       const l1 = { x: TL.x + (BL.x - TL.x) * t1, y: TL.y + (BL.y - TL.y) * t1 };
-      ctx.transform((r0.x - l0.x) / w, (r0.y - l0.y) / w, (l1.x - l0.x) / sh, (l1.y - l0.y) / sh, l0.x, l0.y);
-      ctx.drawImage(claimCv, 0, i * sh, w, sh + 1, 0, 0, w, sh + 0.5);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      g.transform((r0.x - l0.x) / w, (r0.y - l0.y) / w, (l1.x - l0.x) / sh, (l1.y - l0.y) / sh, l0.x, l0.y);
+      g.drawImage(claimCv, 0, i * sh, w, sh + 1, 0, 0, w, sh + 0.5);
+      g.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
-    ctx.restore();
+    g.restore();
   }
 
   function drawCase() {
@@ -498,7 +498,6 @@ if (canvas) {
     ctx.drawImage(desk!, 0, 0, W, H); drawClaim(); drawCase();
     const order = keys.slice().sort((a, b) => b.y - a.y);
     for (const k of order) { k.press = 0; paintKey(k, 0.7, 0); }
-    drawClaim();
     ctx.drawImage(vign!, 0, 0, W, H);
     if (tape) tape.textContent = SITE.claim;
   } else {
