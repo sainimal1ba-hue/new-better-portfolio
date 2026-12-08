@@ -49,14 +49,17 @@ if (canvas) {
   let desk: HTMLCanvasElement | null = null;
   let vign: HTMLCanvasElement | null = null;
   const grain = document.createElement('canvas');
-  const claimCv = document.createElement('canvas');
+  const lampCv = document.createElement('canvas');
+  const glowCv = document.createElement('canvas');
+  const grainLayer = document.createElement('canvas');
 
   // ---------- camera / physics state ----------
   let yaw = -0.62, pitch = 0.24, tYaw = -0.22, tPitch = 0.46;
   let mx = 0.5, my = 0.5, pmx = -1, pmy = -1, hoverKey: Key | null = null;
   let scrollPitch = 0, running = true, t0 = performance.now(), last = t0, fps = 60, fCount = 0, fSum = 0;
   let started = false, seatAll = reduced;
-  let lampX = 0, lampY = 0;
+  const sortBuf: Key[] = [];
+  let lampX = 0, lampY = 0, lastGrain = 0, grainOx = 0, grainOy = 0;
 
   function makeGrain() {
     grain.width = grain.height = 160;
@@ -112,7 +115,7 @@ if (canvas) {
       k.x = (k.col + k.u / 2) * u - (15 * u) / 2;
       k.y = (k.row + 0.5) * u - (rows * u) / 2;
     }
-    sprites(); makeClaim(); deskLayer(); vignette();
+    sprites(); deskLayer(); vignette();
   }
 
   // ---------- pre-rendered cap sprites ----------
@@ -167,8 +170,28 @@ if (canvas) {
     rg = g.createLinearGradient(0, H * 0.55, 0, H);
     rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(4,3,2,0.55)');
     g.fillStyle = rg; g.fillRect(0, 0, W, H);
-    bakeClaim(g);
+    bakeStaticLights();
   }
+  // pre-baked light sprites: the per-frame cost is two small blits
+  function bakeStaticLights() {
+    const L = 760;
+    lampCv.width = lampCv.height = L;
+    let g = lampCv.getContext('2d')!;
+    let rg = g.createRadialGradient(L / 2, L / 2, 12, L / 2, L / 2, L / 2);
+    rg.addColorStop(0, 'rgba(88,64,30,0.62)'); rg.addColorStop(0.42, 'rgba(54,40,19,0.3)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, L, L);
+    const G = 760;
+    glowCv.width = glowCv.height = G;
+    g = glowCv.getContext('2d')!;
+    rg = g.createRadialGradient(G / 2, G / 2, 8, G / 2, G / 2, G / 2);
+    rg.addColorStop(0, 'rgba(255,170,60,0.30)'); rg.addColorStop(0.55, 'rgba(255,160,50,0.1)'); rg.addColorStop(1, 'rgba(255,150,40,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, G, G);
+    // grain pre-tiled once to a full-screen layer — one blit per frame
+    grainLayer.width = Math.round(W) + 160; grainLayer.height = Math.round(H) + 160;
+    const gg = grainLayer.getContext('2d')!;
+    for (let x = 0; x < grainLayer.width; x += 160) for (let y = 0; y < grainLayer.height; y += 160) gg.drawImage(grain, x, y);
+  }
+
   function vignette() {
     vign = document.createElement('canvas'); vign.width = Math.round(W * DPR); vign.height = Math.round(H * DPR);
     const g = vign.getContext('2d')!; g.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -286,29 +309,26 @@ if (canvas) {
 
     ctx.drawImage(desk!, 0, 0, W, H);
 
-    // ELEVATION (b): the desk lamp — a warm key-light pool that drifts with
-    // the pointer. Only the painter's lane can move light like this.
+    // ELEVATION (b): the desk lamp — pre-baked pool sprite, lerped to the
+    // pointer. Per-frame cost: one blit.
     lampX += ((pmx >= 0 ? pmx : W * 0.34) - lampX) * 0.045;
     lampY += ((pmy >= 0 ? pmy : -H * 0.1) - lampY) * 0.045;
-    const lp = ctx.createRadialGradient(lampX, lampY, 18, lampX, lampY, Math.max(W, H) * 0.58);
-    lp.addColorStop(0, 'rgba(84,62,30,0.6)');
-    lp.addColorStop(0.45, 'rgba(52,38,18,0.3)');
-    lp.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = lp; ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(lampCv, lampX - 380, lampY - 380, 760, 760);
 
-    // brass underglow pooling on the desk (physical light)
-    const ug = ctx.createRadialGradient(cx, cy0 + boardD * 0.28 * scale, 10, cx, cy0 + boardD * 0.2 * scale, boardW * 0.62);
-    ug.addColorStop(0, `rgba(255,170,60,${0.10 + breath * 0.07})`);
-    ug.addColorStop(1, 'rgba(255,150,40,0)');
-    ctx.fillStyle = ug; ctx.fillRect(0, 0, W, H);
+    // brass underglow pooling on the desk: one sprite blit, breathing alpha
+    ctx.globalAlpha = 0.34 + breath * 0.2;
+    ctx.drawImage(glowCv, cx - boardW * 0.42, cy0 - boardW * 0.24, boardW * 0.84, boardW * 0.84);
+    ctx.globalAlpha = 1;
 
     // case plate cuboid
     drawCase();
 
     // keys sorted back-to-front (rotated depth: larger = farther = drawn first)
     const syw = Math.sin(yaw), cyw = Math.cos(yaw);
-    const order = keys.slice().sort((a, b) =>
-      (b.x * syw + b.y * cyw) - (a.x * syw + a.y * cyw));
+    const order = sortBuf;
+    order.length = 0;
+    for (const k of keys) order.push(k);
+    order.sort((a, b) => (b.x * syw + b.y * cyw) - (a.x * syw + a.y * cyw));
     for (const k of order) {
       // seat spring
       if (k.seat < 1) {
@@ -325,43 +345,13 @@ if (canvas) {
     }
 
     ctx.drawImage(vign!, 0, 0, W, H);
-    // film grain, jittered per frame
+    // film grain: one blit; jitter stepped at ~10fps
+    if (now - lastGrain > 100) { lastGrain = now; grainOx = -Math.random() * 160; grainOy = -Math.random() * 160; }
     ctx.globalAlpha = 0.05;
-    const gx = -Math.random() * 160 | 0, gy = -Math.random() * 160 | 0;
-    for (let x = gx; x < W; x += 160) for (let y = gy; y < H; y += 160) ctx.drawImage(grain, x, y);
+    ctx.drawImage(grainLayer, grainOx, grainOy);
     ctx.globalAlpha = 1;
 
     requestAnimationFrame(frame);
-  }
-
-  function makeClaim() {
-    const w = 1100, h = 132, ss = 2;
-    claimCv.width = w * ss; claimCv.height = h * ss;
-    const g = claimCv.getContext('2d')!; g.scale(ss, ss);
-    try { (g as any).letterSpacing = '6px'; } catch {}
-    g.font = '800 62px Archivo, sans-serif';
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    const t = 'I BUILD SOFTWARE THAT AUDITS SOFTWARE';
-    // engraved: dark inset below-left, warm raised ink above
-    g.fillStyle = 'rgba(0,0,0,0.85)'; g.fillText(t, w / 2 + 2, h / 2 + 3);
-    g.fillStyle = '#efe0c0'; g.fillText(t, w / 2, h / 2);
-    try { (g as any).letterSpacing = '0px'; } catch {}
-  }
-  // the claim engraved into the desk, baked ONCE into the static desk layer:
-  // a foreshortened, sheared plate — readable first, perspective-flavored.
-  function bakeClaim(g: CanvasRenderingContext2D) {
-    if (!claimCv.width) return;
-    const ar = 132 / 1100;
-    const tw = Math.min(boardW * 1.08, W * 0.92);
-    let ph = tw * ar * 0.8;                     // 20% vertical foreshortening
-    const frontY = cy0 + ((R.length * u) / 2 + casePad + u * 0.55) * 0.86;
-    let y = frontY;
-    if (H - y < ph + 14 || ph < 34) return;  // not enough clear desk: the tape carries the claim
-    g.save();
-    g.translate(cx, y + ph / 2);
-    g.transform(1, 0, -0.07, 1, 0, 0);          // shear with the board's rest yaw
-    g.drawImage(claimCv, -tw / 2, -ph / 2, tw, ph);
-    g.restore();
   }
 
   function drawCase() {
@@ -483,7 +473,7 @@ if (canvas) {
   if (reduced) {
     // static, fully readable board: seated keys, neutral angle, no loop
     tYaw = -0.12; tPitch = 0.5; yaw = tYaw; pitch = tPitch; scrollPitch = 0;
-    ctx.drawImage(desk!, 0, 0, W, H); drawClaim(); drawCase();
+    ctx.drawImage(desk!, 0, 0, W, H); drawCase();
     const order = keys.slice().sort((a, b) => b.y - a.y);
     for (const k of order) { k.press = 0; paintKey(k, 0.7, 0); }
     ctx.drawImage(vign!, 0, 0, W, H);
