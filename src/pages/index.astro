@@ -89,13 +89,24 @@ const CASES = [
       <h2>Upstream Ledger</h2>
       <p class="meta mono">{MERGED_COUNT} merged · {REVIEW_COUNT} open · every row links to the record · {SYNC_STAMP}</p>
     </div>
-    {[...[...MERGED].sort((a, b) => (MAJOR.has(b.repo.split('/')[0]) ? 1 : 0) - (MAJOR.has(a.repo.split('/')[0]) ? 1 : 0)), ...REVIEW].map((r) => (
-      <div class={`ledger-row ${MAJOR.has(r.repo.split('/')[0]) ? 'major' : 'minor'}`}>
-        <span class={`pr-tag ${r.status}`}>{r.status === 'merged' ? 'merged' : 'in review'}</span>
-        <span class="title"><a href={r.url} target="_blank" rel="noopener">{r.repo}{r.pr ? ` #${r.pr}` : ''} — {r.title}</a></span>
-        <span class="st">{r.date}</span>
-        <span class="impact">{r.impact}</span>
-      </div>
+    {[...MERGED, ...REVIEW].sort((a, b) => (MAJOR.has(b.repo.split('/')[0]) ? 1 : 0) - (MAJOR.has(a.repo.split('/')[0]) ? 1 : 0)).map((r) => (
+      MAJOR.has(r.repo.split('/')[0]) ? (
+        <a class="ev-plate" href={r.url} target="_blank" rel="noopener">
+          <p class="ev-meta mono">
+            <span class="ev-repo">{r.repo}{r.pr ? ` #${r.pr}` : ''}</span>
+            <span class={`pr-tag ${r.status} t-${r.type}`}>{r.status} · {r.type}</span>
+          </p>
+          <h3 class="ev-title">{r.title}</h3>
+          <p class="ev-impact mono">{r.impact} · {r.date}</p>
+        </a>
+      ) : (
+        <div class="ledger-row minor">
+          <span class={`pr-tag ${r.status} t-${r.type}`} title={`${r.status} · ${r.type}`}>{r.type}</span>
+          <span class="title"><a href={r.url} target="_blank" rel="noopener">{r.repo}{r.pr ? ` #${r.pr}` : ''} — {r.title}</a></span>
+          <span class="st">{r.status === 'merged' ? 'merged' : 'in review'} · {r.date}</span>
+          <span class="impact">{r.impact}</span>
+        </div>
+      )
     ))}
     <p class="ledger-note mono">ordered by reach, not date — marquee repos lead in brass, smaller projects follow. an open PR is never badged as merged — review at large projects is reviewer-bandwidth-bound. practice PRs and forks excluded by design.</p>
   </section>

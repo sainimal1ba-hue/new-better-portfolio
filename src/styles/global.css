@@ -10,7 +10,7 @@
   --line: #2e271d;
   --ink: #ede4d3;
   --steel: #b8a98c;   /* 8.6:1 on bg */
-  --dim: #96896d;      /* 5.6:1 on bg */
+  --dim: #a89b7f;      /* 6.9:1 on bg, 6.4:1 on plates */
   --brass: #d9a036;
   --brass-hi: #f2c66d;
   --font-body: 'Archivo', sans-serif;
@@ -72,6 +72,12 @@ a { color: var(--ink); }
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; }
+/* the lamp's pool reaches the top band — one static layer, connects header
+   zone and board into one lit scene (physical light, not UI glow) */
+.hero::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(54% 32% at 32% 14%, rgba(255, 178, 66, 0.075), rgba(255, 178, 66, 0.02) 55%, transparent 78%);
+}
 .hero-stage { position: relative; flex: 1; min-height: 420px; }
 #board { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
 .hero-copy {
@@ -95,7 +101,7 @@ a { color: var(--ink); }
   font-family: var(--font-mono); font-size: 0.8rem; color: #1a1206;
   background: linear-gradient(var(--brass-hi), var(--brass) 55%, #a87c24);
   padding: 0.6rem 1.1rem 0.5rem; border: none; border-radius: 4px;
-  box-shadow: 0 3px 0 #5f470f, 0 5px 12px rgba(255, 176, 64, 0.18);
+  box-shadow: 0 3px 0 #5f470f, 0 5px 12px rgba(255, 176, 64, 0.18), inset 0 1px 0 rgba(255, 244, 214, 0.5);
   transition: transform 0.06s ease, box-shadow 0.06s ease;
 }
 .hero-cta:hover { filter: brightness(1.06); }
@@ -174,6 +180,19 @@ section.block { border-top: 1px solid var(--line); padding: clamp(3rem, 7vh, 5re
 .ledger-row.minor .title a:hover { color: var(--brass-hi); }
 .ledger-row .title a { color: var(--ink); text-decoration: none; }
 .ledger-row .title a:hover { color: var(--brass-hi); text-decoration: underline; }
+/* the evidence wall: marquee records are engraved plates, the rest are
+   quiet tape rows. Tags encode TYPE by shape, STATUS by finish. */
+.ev-plate {
+  display: block; text-decoration: none; border: 1px solid var(--line);
+  background: linear-gradient(180deg, #1f1912, #151009);
+  padding: 0.95rem 1.25rem 1.05rem; margin: 0.7rem 0;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.06), 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+.ev-plate:hover, .ev-plate:focus-visible { border-color: #57431f; }
+.ev-meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.ev-repo { color: var(--brass); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; font-size: 0.68rem; }
+.ev-title { font-size: clamp(1rem, 2vw, 1.15rem); font-weight: 700; color: var(--ink); margin: 0.5rem 0 0.35rem; }
+.ev-impact { color: var(--steel); font-size: 0.72rem; }
 /* brass tags catching the underglow: merged = filled brass, review = outline */
 .pr-tag {
   display: inline-block; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600;
@@ -181,9 +200,16 @@ section.block { border-top: 1px solid var(--line); padding: clamp(3rem, 7vh, 5re
 }
 .pr-tag.merged { background: linear-gradient(180deg, var(--brass-hi), var(--brass) 60%, #a87c24); color: #241804; box-shadow: 0 1px 0 #5f470f; }
 .pr-tag.review { border: 1px solid var(--brass); color: var(--brass-hi); background: rgba(217, 160, 54, 0.06); }
+/* record type stamps: shape varies — fix square, docs pill, feat double-struck,
+   perf tilted like a hand stamp, api dashed */
+.pr-tag.t-fix { border-radius: 2px; }
+.pr-tag.t-docs { border-radius: 999px; }
+.pr-tag.t-feat { box-shadow: 0 1px 0 #5f470f, inset 0 0 0 1px rgba(255, 235, 190, 0.22); }
+.pr-tag.t-perf { transform: rotate(-3deg); }
+.pr-tag.t-api { border-radius: 2px; outline: 1px dashed #7d5c22; outline-offset: -4px; }
 .ledger-row .st { color: var(--steel); white-space: nowrap; }
 .ledger-row .st.merged { color: var(--brass); }
-.ledger-row .impact { grid-column: 2; color: var(--dim); font-size: 0.7rem; margin-top: 0.15rem; }
+.ledger-row .impact { grid-column: 2; color: var(--steel); font-size: 0.7rem; margin-top: 0.15rem; }
 @media (max-width: 700px) {
   .ledger-row { grid-template-columns: 1fr auto; }
   .ledger-row .repo { grid-column: 1 / -1; }
