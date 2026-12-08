@@ -29,3 +29,6 @@
 
 ## Build status
 `npm run build` clean (2 pages, JS 16.12 KB / 6.65 KB gz). Served on 4337, screenshots at 1440×900 (2s/6s) and 375×812 — 0 console errors, 0 failed requests, no 375px overflow. Vision jury pass done (two rounds, fixes applied: wordmark lockup, keycap CTA, contrast bump, mobile board margin).
+
+## Round 2 delta
+Fixed: anchor scroll-padding (header overlap site-wide); full contrast audit (--steel 8.6:1, --dim 5.6:1 on bg); section material moves (work = engraved service-manual plates w/ hand-drawn schematics, ledger = board underglow spill + brass-tagged majors leading, contact = lamp pulled close, who = spec sheet); ledger now truly "ordered by reach" (pandas/PyRIT/ray-class repos lead in brass, smaller real PRs follow quieter); faster opening (tilted board swing-in, quicker seat sweep, typer fires ~0.9s); elevation chosen: cursor-following desk lamp (per-frame warm pool lerped to the pointer) + ledger-enter cascade trigger. Claim experiments: engraved desk plate baked into the static layer (sheared, foreshortened) — shown only where desk space is clear; the tape + wordmark + availability carry it otherwise. fps 56-59 rest. 0 errors, no 375 overflow.
