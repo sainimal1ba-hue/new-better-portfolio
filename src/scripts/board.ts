@@ -98,8 +98,8 @@ if (canvas) {
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     const units = 15;
-    const m = W < 560 ? 14 : W < 900 ? 40 : 90;
-    u = Math.min((W - m * 2) / (units + 0.6), 64);
+    const m = W < 560 ? 10 : W < 900 ? 40 : 90;
+    u = Math.min((W - m * 2) / (W < 560 ? units + 1.9 : units + 0.6), 64);
     gap = Math.max(3, u * 0.14); capH = u * 0.56; travel = u * 0.36; casePad = u * 0.42;
     boardW = units * u + casePad * 2; boardD = R.length * u + casePad * 2;
     scale = 1; cx = W / 2; cy0 = H * (H < 520 ? 0.56 : 0.55);
