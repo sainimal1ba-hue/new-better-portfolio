@@ -46,7 +46,7 @@ if (canvas) {
     [{id:'q',label:'Q'},{id:'w',label:'W'},{id:'e',label:'E'},{id:'r',label:'R'},{id:'t',label:'T'},{id:'y',label:'Y'},{id:'u',label:'U'}],
     [{id:'a',label:'A'},{id:'s',label:'S'},{id:'d',label:'D'},{id:'f',label:'F'},{id:'g',label:'G'},{id:'h',label:'H'},{id:'j',label:'J'}],
     [{id:'space',label:'— hold the line —',w:7,action:'wave'}],
-    [{id:'work',label:'work',w:1.75,href:'#work',brass:true},{id:'ledger',label:'ledger',w:1.75,href:'#ledger',brass:true},{id:'who',label:'who',w:1.75,href:'#who',brass:true},{id:'mail',label:'mail',w:1.75,href:`mailto:${SITE.email}`,brass:true}],
+    [{id:'work',label:'work',w:1.55,href:'#work',brass:true},{id:'ledger',label:'log',w:1.9,href:'#ledger',brass:true},{id:'who',label:'who',w:1.55,href:'#who',brass:true},{id:'mail',label:'mail',w:2,href:`mailto:${SITE.email}`,brass:true}],
   ];
 
   // ---------- geometry ----------
@@ -155,7 +155,7 @@ if (canvas) {
       const lg = document.createElement('canvas');
       lg.width = cv.width; lg.height = cv.height;
       const l = lg.getContext('2d')!; l.scale(s, s);
-      const fs = k.u > 1.15 ? Math.max(10.5, u * 0.22) : Math.max(12, u * 0.30);
+      const fs = k.u > 1.15 ? Math.max(11.5, u * 0.24) : Math.max(12, u * 0.30);
       l.font = `${k.u > 1.15 ? 500 : 700} ${fs}px "JetBrains Mono", monospace`;
       l.textAlign = 'center'; l.textBaseline = 'middle';
       l.shadowColor = brass ? '#ffcf7a' : C.led; l.shadowBlur = fs * 0.5;
