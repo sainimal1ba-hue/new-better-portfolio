@@ -347,32 +347,21 @@ if (canvas) {
     g.fillStyle = '#efe0c0'; g.fillText(t, w / 2, h / 2);
     try { (g as any).letterSpacing = '0px'; } catch {}
   }
-  // the claim engraved into the desk: baked ONCE into the static desk layer —
-  // trapezoid strips (near edge wider, skewed with the board's rest yaw),
-  // zero per-frame cost, physically under the lamp's drifting pool.
+  // the claim engraved into the desk, baked ONCE into the static desk layer:
+  // a foreshortened, sheared plate — readable first, perspective-flavored.
   function bakeClaim(g: CanvasRenderingContext2D) {
     if (!claimCv.width) return;
-    const frontY = cy0 + ((R.length * u) / 2 + casePad + u * 0.4) * 0.86;
-    const hgt = Math.min(u * 1.12, Math.max(30, H - frontY - u * 0.3));
-    if (hgt < 26) return;
-    const top = Math.min(frontY, H - hgt - 6);
-    const tw = Math.min(boardW * 1.24, W * 0.96);
-    const hwF = tw * 0.43, hwN = tw * 0.52;
-    const yF = top, yN = top + hgt;
-    const sk = -0.09;
-    const TL = { x: cx - hwF, y: yF }, TR = { x: cx + hwF, y: yF };
-    const BL = { x: cx - hwN - hgt * sk, y: yN }, BR = { x: cx + hwN - hgt * sk, y: yN };
-    const w = claimCv.width, h = claimCv.height, N = 8, sh = h / N;
+    const ar = 132 / 1100;
+    const tw = Math.min(boardW * 1.08, W * 0.92);
+    let ph = tw * ar * 0.8;                     // 20% vertical foreshortening
+    const frontY = cy0 + ((R.length * u) / 2 + casePad + u * 0.55) * 0.86;
+    let y = frontY;
+    if (H - y < ph + 14) { y = Math.max(10, H * 0.07); ph = Math.min(ph, H * 0.2); } // top of desk on short stages
+    if (y + ph > H - 6) return;
     g.save();
-    for (let i = 0; i < N; i++) {
-      const t0 = i / N, t1 = (i + 1) / N;
-      const l0 = { x: TL.x + (BL.x - TL.x) * t0, y: TL.y + (BL.y - TL.y) * t0 };
-      const r0 = { x: TR.x + (BR.x - TR.x) * t0, y: TR.y + (BR.y - TR.y) * t0 };
-      const l1 = { x: TL.x + (BL.x - TL.x) * t1, y: TL.y + (BL.y - TL.y) * t1 };
-      g.transform((r0.x - l0.x) / w, (r0.y - l0.y) / w, (l1.x - l0.x) / sh, (l1.y - l0.y) / sh, l0.x, l0.y);
-      g.drawImage(claimCv, 0, i * sh, w, sh + 1, 0, 0, w, sh + 0.5);
-      g.setTransform(DPR, 0, 0, DPR, 0, 0);
-    }
+    g.translate(cx, y + ph / 2);
+    g.transform(1, 0, -0.07, 1, 0, 0);          // shear with the board's rest yaw
+    g.drawImage(claimCv, -tw / 2, -ph / 2, tw, ph);
     g.restore();
   }
 
