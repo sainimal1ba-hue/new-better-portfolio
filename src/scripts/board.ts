@@ -356,7 +356,12 @@ if (canvas) {
     let ph = tw * ar * 0.8;                     // 20% vertical foreshortening
     const frontY = cy0 + ((R.length * u) / 2 + casePad + u * 0.55) * 0.86;
     let y = frontY;
-    if (H - y < ph + 14) { y = Math.max(10, H * 0.07); ph = Math.min(ph, H * 0.2); } // top of desk on short stages
+    if (H - y < ph + 14) {  // not enough desk below: engrave it above the board
+      const boardTop = cy0 - ((R.length * u) / 2 + casePad) * 0.98;
+      y = 62;
+      ph = Math.min(ph, boardTop - y - 16);
+      if (ph < 22) return;
+    }
     if (y + ph > H - 6) return;
     g.save();
     g.translate(cx, y + ph / 2);
