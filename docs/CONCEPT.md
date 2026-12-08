@@ -1,43 +1,22 @@
-# CONCEPT.md — THE AUDITOR (instrument no. 22)
+# CONCEPT — "TUNGSTEN & BASALT" (lane G: canvas 2.5D)
 
-**Idea.** The portfolio as a printed calibration sheet that audits itself while
-you read it. Sainimal builds accessibility auditors (AccessAudit) and sends
-fixes upstream (22 merged PRs); so the site is built as the instrument it sells:
-a boot ritual of 9 real DOM/WCAG checks, a specimen panel computing this page's
-own contrast ratios live from `getComputedStyle`, a "reader" that walks real
-focus like assistive tech, and color-vision lenses (Machado 2009 matrices) that
-re-render the page and recompute every ratio through the lens.
+## One line
+A mechanical keyboard painted frame-by-frame on a 2D canvas with painter's-algorithm quads — it idles, breathes, reorients toward your cursor, and types Sainimal's real upstream PR record while its brass keys ARE the navigation.
 
-**The noun.** An Ishihara test plate crossed with a measurement instrument:
-624 code-drawn dots in 11 drifting rings resolve to "22" (the merged-PR count).
-Through the protan/deutan lens the number dissolves — bare-eye figure/ground is
-tuned to ~1.2:1, so hue alone carries the figure. Hover settles the rings and
-the 22 resolves harder; no baked image can do that.
+## Material story
+65% board on a machinist's desk at night: charcoal PBT caps with warm off-white legends, brass weight bar on the front edge, anodized graphite plate/case, amber LED legends pooling light on a basalt desk under one tungsten key light from upper-left. Film grain over everything.
 
-**Palette** (verified by tools/verify-palette.mjs, WCAG 2.2 math):
-- `#F2F0E9` chart paper / `#E9E6DC` panel tint — ink-on-paper 15.33:1
-- `#191A17` pen ink — also the night-register ground
-- `#B23A16` vermillion stamp ink on paper — 5.25:1 (accent; could only be this
-  project: the auditor's FAIL stamp)
-- `#54574E` steel secondary — 6.46:1
-- Inverted for the dark ledger: `#E2653A` vermillion-on-ink 5.12:1,
-  `#A6AA9C` steel-ink 7.37:1. Green exists ONLY inside the plate.
-- Reason: a calibration sheet is cream + ink + one stamp red. Every pair the
-  page uses is displayed live with its measured ratio (paper half in report 01,
-  ink half in the night register panel).
+## Why this identity
+The old cream-paper editorial look was rejected. The new world is **basalt near-black (#131009) + warm paper ink (#EDE4D3) + brass/amber (#D9A036)** — amber is the only accent and it is only ever *physical light* (LED legends, underglow pooling on the desk, the keycap CTA), never UI glow. Reason: the owner's actual substance is mechanical — switches, audits, upstream patches — so the site is lit like a workshop, not a SaaS landing page. Type: **Archivo** (variable 100–900) for display/UI — squarish, nameplate energy, zero editorial-serif residue; **JetBrains Mono** for all data, legends, the tape, ledger. Banned fonts untouched.
 
-**Motion system.** One primary curve `cubic-bezier(0.16,1,0.3,1)` on 80%+ of
-animated elements; exits `cubic-bezier(0.7,0,0.3,1)`. Entrances 0.4–0.7s with
-per-element `--d` delays; ledger rows audit in one by one at 0.045s stagger.
-Hovers 0.22–0.45s, transform/opacity only. Zero CSS keyframes; all loops are
-JS on one shared rAF ticker, paused offscreen via IntersectionObserver.
+## The keyboard system (all code, no WebGL)
+- **Painter's algorithm**: every key = 8 corners projected through yaw/pitch rotation with weak perspective (FOCAL divide). Keys sorted back-to-front by rotated depth; walls drawn only when camera-facing (signed-area winding test); top face drawn as an affine-mapped pre-rendered sprite.
+- **Pre-rendered sprites**: each keycap top (baked gradient sheen + bevel + LED legend) is rasterized once to an offscreen canvas at 4× supersample, so per-frame cost is 3 path fills + 2 affine drawImages per key (~75 keys ≈ 250 draw ops/frame). DPR capped at 1.5. Static desk / vignette layers pre-rendered once on resize.
+- **Lighting**: baked key light on cap tops; wall brightness = f(pitch, yaw) per face; brass underglow = radial gradient pooling under the board, breathing with the LEDs; tungsten pool + basalt vignette + jittered 160px film-grain tile.
+- **Physics**: per-key underdamped spring (k=900, exp damping) gives real switch travel, overshoot, settle — not a CSS bounce. Pointer magnetization: keys in a gaussian falloff lift, tilt and pull toward the cursor. Board reorients via lerped yaw/pitch + idle micro-motion (yaw sway, pitch bob, LED breathing).
+- **It types itself**: a human-rhythm engine (42–130ms per char, 5% stutters, post-space pauses) presses the real mapped keycaps and streams real rows from `src/data/ledger.ts` (10 merged + 3 review titles), the claim lines, and availability into the tape. Between takes the **signature transition** fires: keys cascade off the plate left-to-right in a sine wave while the board tumbles to a new orientation — keys changing direction, executed as one recurring ritual (also triggerable by clicking the spacebar).
+- **The board is the interface**: brass keycaps (work / ledger / who / mail / say hi) are hit-tested against their projected quads — pointer cursor, hot LED on hover, click navigates or opens the mailto. Spacebar re-orients the board. Real `<a>` fallbacks ship directly under the canvas (the keymap line) + fixed nav; nothing is canvas-only.
+- **Fallbacks & perf**: `prefers-reduced-motion` gets a fully-seated static painted board with the claim pre-filled in the tape; IntersectionObserver pauses the loop offscreen; one shared rAF ticker; resize is debounced; JS bundle ≈ 16 KB (6.7 KB gz) — far under the 180 KB budget.
 
-**Perf.** Zero dependencies, one 5.3KB-gzip JS module, SVG + CSS only (no
-canvas, no WebGL). Plate drift = 11 group transform writes per frame.
-Reduced motion: static plate, no boot curtain, checks still run.
-
-**Why only Sainimal.** Nobody else can ship this page: the lens is the actual
-feature of his actual product (AccessAudit), the plate's 22 is his actual
-merged-PR count, the ledger rows are his actual PRs, and the reader walk is
-his actual discipline. The site doesn't claim the auditor's thesis — it runs it,
-on itself, in front of you.
+## Why only Sainimal's site
+The centerpiece is literally the instrument of his craft: the board types his actual merged-PR titles, the brass keys route to his actual evidence, and the whole scene is lit like the desk where he patched pandas at 2am. No stock concept fits a keyboard-and-upstream story better.

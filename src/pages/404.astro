@@ -2,24 +2,19 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
 ---
-
-<Base title="404 — rule not found · Sainimal G E" description="The check ran, the rule did not resolve. Return to the instrument.">
+<Base title="404 — key not found · Sainimal G E" description="The keystroke registered but the route did not resolve. Return to the board.">
   <section class="p404" aria-label="Page not found">
-    <p class="mono dim" data-reveal>instrument no. 22 — a self-auditing portfolio</p>
-    <h1 data-reveal style="--d:.06s">Rule<br />not found<em>.</em></h1>
-    <p class="checkline num" data-reveal style="--d:.12s">
-      <span>check · <span data-404-path>/this-page</span> resolves</span>
+    <p class="mono dim">sainimal g e · the keyboard that ships itself</p>
+    <h1>Key<br />not found<span class="v">.</span></h1>
+    <p class="checkline num">
+      <span>route · <span data-404-path>/this-page</span> resolves</span>
       <span class="dim">···</span>
       <span class="res">fail — 404</span>
     </p>
-    <div class="p404-links" data-reveal style="--d:.18s">
-      <a class="cta" href="/" data-magnetic>return to the instrument <span class="arr" aria-hidden="true">→</span></a>
-      <a class="cta" href={`mailto:${SITE.email}`} style="background:transparent;color:var(--ink)">
-        or file a report <span class="arr" aria-hidden="true">→</span>
-      </a>
+    <div class="p404-links">
+      <a href="/">return to the board →</a>
+      <a href={`mailto:${SITE.email}`}>report a broken key →</a>
     </div>
-    <p class="mono dim num" data-reveal style="--d:.24s">
-      you are at <span data-vp>—</span> · chennai ist <span data-clock>--:--:--</span> · the clock is live, the rule is not
-    </p>
+    <p class="mono dim num" style="margin-top:2rem">the board keeps typing either way · chennai ist <span data-clock>--:--:--</span></p>
   </section>
 </Base>

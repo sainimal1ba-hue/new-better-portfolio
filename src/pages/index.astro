@@ -1,16 +1,156 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Work from '../components/Work.astro';
-import Ledger from '../components/Ledger.astro';
-import Who from '../components/Who.astro';
-import Contact from '../components/Contact.astro';
----
+import { SITE } from '../data/site';
+import { MERGED, REVIEW, MERGED_COUNT, REVIEW_COUNT, SYNC_STAMP } from '../data/ledger';
 
+const MAJOR = new Set(['pandas-dev', 'jqlang', 'microsoft', 'ray-project', 'python', 'dotnet', 'electron', 'k2-fsa', 'gofr-dev', 'opencode-ai', 'docling-project', 'wgsl-analyzer']);
+
+const CASES = [
+  {
+    idx: 'F1', name: 'AccessAudit', url: 'https://github.com/sainimal1ba-hue',
+    head: '1st place — Blaze a Trail 3.0',
+    body: 'AI-powered WCAG accessibility auditing platform. React, TypeScript, Express, Playwright, MongoDB Atlas; scans public URLs for WCAG 2.1/2.2 violations with axe-core, simulates real disabilities (color blindness, low vision), generates AI-powered code fixes with Gemini 2.5 Flash.',
+    facts: ['stack <b>react · ts · express · playwright</b>', 'audits <b>WCAG 2.1 / 2.2</b>', 'fix engine <b>gemini 2.5 flash</b>'],
+    schem: '<circle cx="42" cy="26" r="11"/><path d="M42 6v9M42 37v9M22 26h9M53 26h9M31 15l6 6M53 15l-6 6M31 37l6-6M53 37l-6-6"/>',
+  },
+  {
+    idx: 'F2', name: 'CecureUs — internship', url: 'https://github.com/sainimal1ba-hue',
+    head: 'student intern, tamil nadu · jun 2026 →',
+    body: 'Cross-platform iOS/Android app in React Native + TypeScript — cut dev time 50% vs two native codebases. Locally hosted LLaMA model in the backend powering an AI support assistant, average response under 20 seconds. WhatsApp Business API integration for real-time notifications, +10% engagement/response rate.',
+    facts: ['cross-platform <b>react native + ts</b>', 'assistant <b>local llama, &lt;20s</b>', 'whatsapp api <b>+10% response</b>'],
+    schem: '<rect x="52" y="10" width="22" height="34" rx="3"/><path d="M58 16h10M58 38h6"/><path d="M42 18c-7 5-7 13 0 18M32 12c-11 8-11 22 0 30"/>',
+  },
+  {
+    idx: 'F3', name: 'Decision Engine CRM', url: 'https://github.com/sainimal1ba-hue',
+    head: 'finalist — speedathon \'26, srm institute',
+    body: 'AI-native CRM with an autonomous dynamic-pricing algorithm analyzing purchase histories, wishlists and search patterns; real-time personalized discount strategies.',
+    facts: ['pricing <b>autonomous, real-time</b>', 'signals <b>history · wishlist · search</b>', 'result <b>finalist</b>'],
+    schem: '<circle cx="12" cy="12" r="4"/><circle cx="40" cy="9" r="4"/><circle cx="68" cy="18" r="4"/><circle cx="36" cy="40" r="4"/><path d="M16 13l20-3M44 10l20 7M65 21L39 38M32 38L15 15"/>',
+  },
+  {
+    idx: 'F4', name: 'CP Auto-Tracker', url: 'https://github.com/sainimal1ba-hue',
+    head: 'decentralized competitive-programming automation',
+    body: 'Google Apps Script architecture automating daily CP tracking across LeetCode, Codeforces and AtCoder; distributes a central library across client accounts to bypass execution timeouts and API rate limits; eliminated manual data entry for an engineering cohort.',
+    facts: ['platforms <b>leetcode · codeforces · atcoder</b>', 'trick <b>distributed library</b>', 'effect <b>zero manual entry</b>'],
+    schem: '<rect x="4" y="8" width="14" height="10"/><rect x="4" y="32" width="14" height="10"/><rect x="4" y="20" width="14" height="10"/><path d="M18 13h10M18 25h10M18 37h10M28 13v24M28 25h12"/><rect x="40" y="20" width="16" height="12"/>',
+  },
+];
+---
 <Base>
-  <Hero />
-  <Work />
-  <Ledger />
-  <Who />
-  <Contact />
+  <!-- ================= HERO: the board is the interface ================= -->
+  <section class="hero" id="top" aria-label="Introduction">
+    <div class="hero-copy">
+      <h1>Sainimal<span class="ge">G&nbsp;E</span></h1>
+      <div class="sub">
+        <p>{SITE.availability}.</p>
+        <noscript><p>{SITE.claim}</p></noscript>
+        <a class="hero-cta" href={`mailto:${SITE.email}`}>hire the operator →</a>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <canvas id="board" role="img" aria-label={`A mechanical keyboard rendered in code on a tungsten-lit desk. Engraved into the desk behind it: ${SITE.claim} The board continuously types Sainimal's real pull-request record. The brass keys — work, ledger, who, mail, contact — are clickable navigation.`}></canvas>
+    </div>
+    <div class="tape-wrap">
+      <p class="tape-label mono" aria-hidden="true">the board is typing — real rows from the upstream ledger</p>
+      <p class="tape" data-tape role="log" aria-live="off"></p>
+      <nav class="keymap" aria-label="Board key map — the same destinations as the brass keycaps">
+        <span>board keys →</span>
+        <a href="#work">work</a><a href="#ledger">ledger</a><a href="#who">who</a>
+        <a href={`mailto:${SITE.email}`}>mail</a><a href="#contact">contact</a>
+        <span>· spacebar re-orients the board</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section class="block" id="work" aria-label="Selected work">
+    <div class="block-head">
+      <h2>Work</h2>
+      <p class="meta mono">four builds · hackathon-tested · users, not mockups</p>
+    </div>
+    {CASES.map((c) => (
+      <article class="case-plate">
+        <p class="plate-head mono"><span class="pl-idx">service plate · {c.idx}</span><span>{c.head}</span></p>
+        <div class="plate-body">
+          <div class="case">
+            <h3><a href={c.url} target="_blank" rel="noopener">{c.name}</a></h3>
+            <p class="tag">{c.body}</p>
+            <p class="facts mono" dangerouslySetInnerHTML={c.facts.map((f) => `<span>${f}</span>`).join('')} />
+          </div>
+          <svg class="schem" viewBox="0 0 84 52" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" dangerouslySetInnerHTML={{ __html: c.schem }} />
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <!-- ================= LEDGER ================= -->
+  <section class="block" id="ledger" aria-label="Upstream ledger">
+    <div class="block-head">
+      <h2>Upstream Ledger</h2>
+      <p class="meta mono">{MERGED_COUNT} merged · {REVIEW_COUNT} open · every row links to the record · {SYNC_STAMP}</p>
+    </div>
+    {[...MERGED, ...REVIEW].sort((a, b) => (MAJOR.has(b.repo.split('/')[0]) ? 1 : 0) - (MAJOR.has(a.repo.split('/')[0]) ? 1 : 0)).map((r) => (
+      MAJOR.has(r.repo.split('/')[0]) ? (
+        <a class="ev-plate" href={r.url} target="_blank" rel="noopener">
+          <p class="ev-meta mono">
+            <span class="ev-repo">{r.repo}{r.pr ? ` #${r.pr}` : ''}</span>
+            <span class={`pr-tag ${r.status} t-${r.type}`}>{r.status} · {r.type}</span>
+          </p>
+          <h3 class="ev-title">{r.title}</h3>
+          <p class="ev-impact mono">{r.impact} · {r.date}</p>
+        </a>
+      ) : (
+        <div class="ledger-row minor">
+          <span class={`pr-tag ${r.status} t-${r.type}`} title={`${r.status} · ${r.type}`}>{r.type}</span>
+          <span class="title"><a href={r.url} target="_blank" rel="noopener">{r.repo}{r.pr ? ` #${r.pr}` : ''} — {r.title}</a></span>
+          <span class="st">{r.status === 'merged' ? 'merged' : 'in review'} · {r.date}</span>
+          <span class="impact">{r.impact}</span>
+        </div>
+      )
+    ))}
+    <p class="ledger-note mono">ordered by reach, not date — marquee repos lead in brass, smaller projects follow. an open PR is never badged as merged — review at large projects is reviewer-bandwidth-bound. practice PRs and forks excluded by design.</p>
+  </section>
+
+  <!-- ================= WHO ================= -->
+  <section class="block" id="who" aria-label="Who">
+    <div class="block-head">
+      <h2>Who</h2>
+      <p class="meta mono">operator file · first person</p>
+    </div>
+    <div class="who-plate">
+      <p class="who-head mono"><span class="pl-idx">operator file · f0</span><span>verified against portfolio-facts.md · dec 2026</span></p>
+      <div class="who-body">
+      <div>
+        <p>I'm <b>Sainimal G E</b>, a CS undergrad in Chennai (B.Tech, St. Joseph's Institute of Technology, expected 2029) who keeps ending up in other people's codebases — on purpose. I build <b>software that audits software</b>: AccessAudit scans real URLs for WCAG violations and proposes fixes, and it took 1st at Blaze a Trail 3.0.</p>
+        <p>At <b>CecureUs</b> I ship production React Native features, wired a locally hosted LLaMA into the backend for an AI support assistant answering in under 20 seconds, and connected WhatsApp Business API for real-time notifications. In parallel I run <b>CP Auto-Tracker</b>, a decentralized Apps Script system that tracks LeetCode, Codeforces and AtCoder daily for an entire cohort.</p>
+        <p>Upstream is the habit: <b>22 merged PRs</b> — correctness in pandas, parser fixes in wgsl-analyzer, soundness fixes under the Microsoft org in PyRIT — plus open work in ray, sherpa-onnx and gofr. I like the unglamorous middle of the stack where correctness lives.</p>
+      </div>
+      <dl class="who-spec">
+        <dt>station</dt><dd>chennai, tamil nadu, india · ist</dd>
+        <dt>status</dt><dd>{SITE.availability}</dd>
+        <dt>education</dt><dd>b.tech cs · st. joseph's institute of technology · 2029</dd>
+        <dt>languages</dt><dd>python · java · c · typescript</dd>
+        <dt>tooling</dt><dd>react / react native · express · mongodb · playwright · axe-core · apps script · git</dd>
+        <dt>records</dt><dd><a href={SITE.github} target="_blank" rel="noopener">github / sainimal1ba-hue</a> · <a href={SITE.linkedin} target="_blank" rel="noopener">linkedin</a></dd>
+      </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="block contact-wrap" id="contact" aria-label="Contact">
+    <h2>The board is warm. So is the inbox.</h2>
+    <p class="mailline">
+      <a href={`mailto:${SITE.email}`}>{SITE.email} →</a>
+    </p>
+    <div class="contact-links">
+      <a href={SITE.github} target="_blank" rel="noopener">github / sainimal1ba-hue</a>
+      <a href={SITE.linkedin} target="_blank" rel="noopener">linkedin / sainimal-g-e</a>
+      <a href="#top">back to the board ↑</a>
+    </div>
+  </section>
 </Base>
+
+<script>
+  import '../scripts/board.ts';
+</script>

@@ -2,18 +2,12 @@
 import '../styles/global.css';
 import { SITE } from '../data/site';
 
-interface Props {
-  title?: string;
-  description?: string;
-}
-
+interface Props { title?: string; description?: string }
 const {
-  title = 'Sainimal G E — the self-auditing portfolio',
-  description =
-    'Sainimal G E builds accessibility auditors and automation. This portfolio runs its own live self-audit: contrast ratios, WCAG checks and telemetry measured in your browser. 22 patches merged upstream, every claim linked.',
+  title = 'Sainimal G E — the keyboard that ships itself',
+  description = 'Sainimal G E builds software that audits software: accessibility auditing, AI products, automation, 22 patches merged upstream. The hero is a hand-coded mechanical keyboard that types his real PR record.',
 } = Astro.props;
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
@@ -23,146 +17,81 @@ const {
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/og.svg" />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#F2F0E9" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23F2F0E9'/%3E%3Ccircle cx='8' cy='8' r='6.4' fill='none' stroke='%23B23A16' stroke-width='1.4'/%3E%3Ccircle cx='8' cy='8' r='2.1' fill='%23191A17'/%3E%3C/svg%3E"
-    />
-    <link rel="preload" href="/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#131009" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23131009'/%3E%3Crect x='2' y='5' width='12' height='7' rx='1' fill='none' stroke='%23D9A036' stroke-width='1.4'/%3E%3Crect x='4' y='7' width='8' height='1.6' fill='%23D9A036'/%3E%3C/svg%3E" />
     <link rel="preload" href="/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin />
-    <noscript><style>.boot { display: none !important; } [data-fallback] { visibility: visible !important; }</style></noscript>
   </head>
-
   <body>
-    <a class="skip" href="#main">skip to the instrument</a>
-
-    <!-- the four lenses: feColorMatrix re-renders every pixel of the page.
-         Same matrices the live contrast recompute uses, so what you see and
-         what the specimen panel reports are the same pixels. -->
-    <svg class="lens-defs" width="0" height="0" aria-hidden="true" focusable="false">
-      <defs>
-        <filter id="lens-protan" color-interpolation-filters="sRGB"
-          ><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0 0.114503 0.786281 0.099216 0 0 -0.003882 -0.048116 1.051998 0 0 0 0 0 1 0" /></filter
-        >
-        <filter id="lens-deutan" color-interpolation-filters="sRGB"
-          ><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0 0.280085 0.672501 0.047413 0 0 -0.011820 0.042940 0.968881 0 0 0 0 0 1 0" /></filter
-        >
-        <filter id="lens-tritan" color-interpolation-filters="sRGB"
-          ><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0 -0.078411 0.930809 0.147602 0 0 0.004733 0.691367 0.303900 0 0 0 0 0 1 0" /></filter
-        >
-        <filter id="lens-achroma" color-interpolation-filters="sRGB"
-          ><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0" /></filter
-        >
-      </defs>
-    </svg>
-
-    <!-- boot: the entry ritual. nine real checks, a real count, a hard 2.3s cap. -->
-    <div class="boot" data-boot hidden>
-      <div class="boot-inner">
-        <p class="mono boot-head">
-          <span>instrument no. 22 — sainimal g e</span>
-          <span>entry ritual</span>
-        </p>
-        <p class="boot-title" role="doc-subtitle" aria-label="Self-audit">Self-audit</p>
-        <ol class="boot-list mono" data-boot-list aria-label="Live self-audit checks" aria-live="polite"></ol>
-        <div class="boot-foot mono">
-          <span data-boot-count>0/9</span>
-          <span class="boot-rule" data-boot-rule></span>
-          <span>no fake counter — the number is the real queue</span>
-        </div>
-      </div>
-    </div>
-
-    <header class="nav lensable" data-nav>
-      <a class="brand mono" href="/#top">sainimal<span class="v">·</span>self-audit</a>
+    <a class="skip" href="#main">skip to content</a>
+    <header class="nav">
+      <a class="brand" href="/#top">SAINIMAL<span class="v">·</span>KBD</a>
       <nav class="nav-links" aria-label="Primary">
-        <a class="mono" href="/#work">reports</a>
-        <a class="mono" href="/#ledger">ledger</a>
-        <a class="mono" href="/#who">operator</a>
-        <a class="mono" href="/#contact">contact</a>
+        <a href="#work">work</a>
+        <a href="#ledger">ledger</a>
+        <a href="#who">who</a>
+        <a href="#contact">contact</a>
       </nav>
       <p class="nav-ro mono" aria-label="Chennai local time">
-        <span class="ro-label">ist</span>
+        chennai · ist
         <span class="ro-val" data-clock>--:--:--</span>
       </p>
     </header>
-
-    <aside class="rail lensable" aria-hidden="true" data-rail>
-      <span class="rail-cap mono">audit depth</span>
-      <div class="rail-ticks">
-        <div class="rail-cursor" data-rail-cursor>
-          <span class="rail-marker"></span>
-          <span class="rail-ro mono num" data-rail-ro>0%</span>
-        </div>
-      </div>
-      <span class="rail-cap mono">0–100</span>
-    </aside>
-
-    <!-- the lens chip: the hero strip is the one canonical control; when it
-         scrolls out of view this small labeled chip appears bottom-right —
-         collapsed by default so it never sits over the page's content. One
-         click expands the same options plus a live computed readout.
-         Deliberately NOT lensable — the control must stay findable through
-         the lens it applies. -->
-    <!-- the scrim behind an expanded lens panel: the page dims so the panel
-         is obviously modal-ish; click anywhere on it closes -->
-    <div class="dock-scrim" data-dock-scrim hidden></div>
-
-    <aside class="lens-dock" data-lens-dock aria-label="Color-vision lens — persistent control">
-      <button class="dock-chip mono" type="button" data-dock-chip aria-expanded="false" aria-controls="lens-dock-panel">
-        <span class="dock-chip-dot" aria-hidden="true"></span>
-        lens · <span data-dock-state>trichromatic</span> <span class="caret" aria-hidden="true">▴</span>
-      </button>
-      <div class="lens-dock-panel" id="lens-dock-panel" hidden>
-        <p class="dock-cap mono" id="lens-dock-label">
-          lens — view this page as a color-blind visitor does. the same simulation
-          <a href="https://github.com/sainimal1ba-hue" target="_blank" rel="noopener">accessaudit</a> ships.
-        </p>
-        <div class="lens-btns" role="radiogroup" aria-labelledby="lens-dock-label" data-lens-group>
-          <label class="lens-opt"><input type="radio" name="lens-dock" value="none" checked /><span>trichromatic</span></label>
-          <label class="lens-opt"><input type="radio" name="lens-dock" value="protan" /><span>protanopia</span></label>
-          <label class="lens-opt"><input type="radio" name="lens-dock" value="deutan" /><span>deuteranopia</span></label>
-          <label class="lens-opt"><input type="radio" name="lens-dock" value="tritan" /><span>tritanopia</span></label>
-          <label class="lens-opt"><input type="radio" name="lens-dock" value="achroma" /><span>achromatopsia</span></label>
-        </div>
-        <p class="dock-readout mono" data-dock-readout>no lens active — bare-eye view.</p>
-      </div>
-    </aside>
-
-    <main id="main" class="lensable" tabindex="-1">
+    <main id="main">
       <slot />
     </main>
-
-    <footer class="colophon lensable">
-      <div class="colo-grid">
-        <div class="colo-clock">
-          <span class="ro-label mono">chennai · ist</span>
-          <span class="colo-time" data-clock>--:--:--</span>
-        </div>
-        <div class="colo-manifest mono" data-fallback>
-          <span>live readouts: <b class="v" data-ro-count>—</b> · faked numbers: <b class="v">0</b></span>
-          <span>self-audit: <b class="v" data-audit-ro>pending js</b></span>
-          <span class="dim">measured in your browser at <span data-audit-time>--:--:--</span></span>
-        </div>
-        <div class="colo-credit mono">
-          <span>design + code — sainimal g e, chennai</span>
-          <span>type — fraunces · archivo · jetbrains mono</span>
-          <span>lens — machado et al. 2009 · an approximation, not a diagnosis</span>
-          <span>no frameworks · no images · no canvas — svg, css, one raf loop</span>
-          <span class="dim">{SITE.version}</span>
-        </div>
+    <footer class="colophon">
+      <div>
+        <b>chennai · ist</b><br />
+        <span class="time" data-clock>--:--:--</span><br />
+        <span>engine <span data-fps>— fps</span></span>
+      </div>
+      <div>
+        <b>materials</b><br />
+        pbt caps · brass weight · anodized case<br />
+        canvas 2.5d — painter's algorithm, no webgl<br />
+        dpr cap 1.5 · one raf loop · paused offscreen
+      </div>
+      <div>
+        <b>type</b><br />
+        archivo — machine nameplate energy<br />
+        jetbrains mono — data, legends, the tape<br />
+        every visual drawn by code — no images
+      </div>
+      <div>
+        <b>design + code — sainimal g e</b><br />
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+        {SITE.version} · tungsten &amp; basalt
       </div>
     </footer>
-
-    <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-ring" aria-hidden="true"><span class="cursor-label"></span></div>
-    <p class="toast mono" data-toast role="status" aria-live="polite"></p>
-
     <script>
-      import '../scripts/main.js';
+      // header: hides as you scroll down (content never fights it), returns on scroll up
+      (() => {
+        const nav = document.querySelector('.nav') as HTMLElement | null;
+        if (!nav) return;
+        let lastY = scrollY, ticking = false;
+        const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const upd = () => {
+          const y = scrollY;
+          if (rm || y < 90) nav.classList.remove('hidden');
+          else if (y > lastY + 6) nav.classList.add('hidden');
+          else if (y < lastY - 6) nav.classList.remove('hidden');
+          lastY = y; ticking = false;
+        };
+        addEventListener('scroll', () => {
+          if (!ticking) { ticking = true; requestAnimationFrame(upd); }
+        }, { passive: true });
+      })();
+    </script>
+    <script>
+      // live IST clock — the one readout that never lies
+      const clocks = document.querySelectorAll('[data-clock]');
+      const tick = () => {
+        const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour12: false });
+        clocks.forEach((c) => (c.textContent = t + ' ist'));
+      };
+      tick(); setInterval(tick, 1000);
     </script>
   </body>
 </html>
