@@ -1,33 +1,49 @@
 # HANDOFF.md — if THE AUDITOR wins
 
-Round 2 shipped: ledger grid repaired (single-line dates, arrow integrated
-into the status cell), night register with live self-measured contrast,
-persistent lens dock (bidirectional sync with hero strip), drifting Ishihara
-plate (11 rings, hover resolves), labeled audit-depth rail, visible mailto
-destination. Build clean, 5.3KB gzip JS, zero console errors, no 375px
-overflow, reduced-motion verified.
+Round 3 shipped (final elimination round):
 
-## Still needs doing (round 3)
+- **Lens dock → collapsible chip.** The hero strip is the one canonical
+  control. A small chip (`lens · <state> ▴`) appears bottom-right only while
+  the hero strip is out of view (IntersectionObserver on `.hero-controls`),
+  collapsed by default — nothing parks over content. Click expands options +
+  a live readout; Esc / outside-click / returning to the hero closes it. The
+  chip is first in DOM order (with `flex-direction: column-reverse` painting
+  the panel above it) so tab order is chip → panel → radios. Vermillion dot
+  on the chip when a lens is active.
+- **Live lens readout (the elevation beat).** `[data-lens-ro]` in the hero +
+  `[data-dock-readout]` in the chip panel print, per lens: what the matrix
+  does (static descriptor), body-ink ratio through the lens vs bare-eye with
+  AA/AAA verdict, and fig. 01's figure/ground ratio measured from two probe
+  dots (`[data-fig-dot]`, `[data-ground-dot]` marked at build time in
+  IshiharaPlate.astro) — all computed from `getComputedStyle` at runtime.
+- **Metrics provenance.** CecureUs figures labeled `· reported`, sourced to
+  resume.pdf + LinkedIn, with an explicit note that only the day counter is
+  computed by the page.
+- **Mobile hero rebuilt.** Spec-list status rows (label column + value
+  column), plate-first stack at ≤640px, plate `min(84vw, 320px)`, boot hide
+  700→380ms so the page is fully readable by ~2s.
+- **Section verification strips.** `✓ live check` line under each section
+  head (`data-verify`), values counted from the DOM at runtime (reports,
+  proof links, merged/review rows, email-copy counter re-stamped on copy via
+  the `audit:copied` event).
 
-1. **Hero density at 1440×900** — status strip + wordmark + claim/plate + lens
-   strip + telemetry is one line too tall; telemetry starts below the fold.
-   Consider folding the lens strip into the telemetry row (one instrument
-   strip) on desktop, keeping the dock as the persistent control.
-2. **Lens dock on short viewports** — at heights < ~760px the dock can cover
-   the colophon's last lines; clamp with `bottom: max(1.1rem, env(safe-area…))`
-   or collapse to a single "lens" button that expands.
-3. **Nav active-section state** — the rail tracks depth but the nav links don't
-   mark the current section; add an IntersectionObserver-driven marker.
-4. **Reader walk is scoped to report 01** — extend `[data-reader-stop]` walks
-   to the ledger (rows announce repo + title + status) for a full-page walk.
-5. **Plate hover affordance on touch** — the rings only settle on pointer
-   hover; on touch, settle while the plate is centered in the viewport (IO
-   threshold ~0.6) so mobile visitors see the resolve.
-6. **Lens + toast interplay** — the toast is outside `.lensable` (correct), but
-   its border stays vermillion under every lens; consider recomputing the toast
-   ink through the active matrix for consistency.
-7. **og.svg** — currently a static route; regenerate to include the plate and
-   the live-ratio stamp for better link cards.
-8. **Perf headroom** — 5.3KB gzip JS is far under budget; if round 3 adds
-   anything, prefer CSS. Animated-element census is currently well under the
-   40–60 budget (plate rings count as 11).
+State at handoff: build clean, 6.4KB gzip JS, 60fps, zero console errors,
+no 375px overflow, reduced-motion verified (chip functional, transitions
+off), keyboard path through both lens groups verified, every displayed
+contrast number recomputes under an active lens (re-verified this round).
+
+## Still worth doing (round 4, if there is one)
+
+1. **Hero density at 1440×900** — telemetry still starts at the fold; fold
+   the lens strip into the telemetry row on desktop.
+2. **Nav active-section state** — the rail tracks depth but nav links don't
+   mark the current section; IntersectionObserver-driven marker.
+3. **Reader walk scope** — still report 01 only; extend `[data-reader-stop]`
+   to the ledger rows for a full-page walk.
+4. **Touch plate settle** — rings settle on pointer hover/tap; an in-viewport
+   IO settle (~0.6 threshold) would resolve the 22 for mobile scrollers.
+5. **Toast ink under lens** — toast stays unfiltered (outside `.lensable` by
+   design); recompute its border through the matrix for consistency.
+6. **og.svg** — regenerate with the plate + live-ratio stamp.
+7. **Perf headroom** — 6.4KB gzip JS; prefer CSS for anything new. Animated
+   census well under budget (plate rings = 11).

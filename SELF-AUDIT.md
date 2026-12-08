@@ -1,56 +1,71 @@
-# SELF-AUDIT.md — THE AUDITOR, round 2
+# SELF-AUDIT.md — THE AUDITOR, round 3 (final elimination round)
 
-## Anti-slop checklist (research/01 §5) — honest pass
+## What round 3 changed (all verified in a real browser, port 4333)
 
-- Pill badge above centered hero — **no** (hero is a left-aligned instrument strip).
-- Gradient orb / "Get Started" — **no**.
-- Indigo/violet, cream-and-amber, neon-on-dark, cyan/violet glow — **no**; one
-  committed palette: chart paper + pen ink + vermillion stamp, green only
-  inside the Ishihara plate.
-- Three equal icon-topped cards / bento / 01-02-03 steps — **no** (four reports
-  are asymmetric editorial rows; decisions are real diffs of judgment, not steps).
-- Identical fade-up on everything — **no**: entrances are one curve but with
-  varied choreography (per-character wordmark, per-ring plate drift, per-row
-  ledger audit-in at 0.045s, rules that draw via scaleX).
-- All-caps micro-label above every heading — **no**; mono labels are
-  readout-style (instr./avail./base.) with measured values, not decoration.
-- Lucide-five icons / emoji / fake terminal — **no**; the only "icons" are
-  arrows, tick rulers, reg marks — all drawn in CSS/SVG. No fake code: boot
-  checks are real checks that really run.
-- rounded-2xl everywhere / glass blur / colored left-border cards — **no**;
-  panels are square instrument plates with reg marks and hairline rules.
-- Unverifiable stats / logo walls / testimonial strangers — **no**; every
-  number is dated and sourced (ledger synced Dec 2026; star counts in impact
-  lines; the day counter is computed live).
-- Banned words — **none**.
+1. **The lens dock can no longer damage the page.** The always-open panel is
+   gone. The hero strip is the one canonical lens control; when it scrolls out
+   of view a small labeled chip (`lens · trichromatic ▴`, ~180×36px) fades in
+   bottom-right, collapsed. One click expands the full options + a live
+   readout; Esc, outside-click, or scrolling back to the hero closes it. At
+   1440×900 no readable content sits under the passive state at any scroll
+   depth (verified across full-page scroll shots + vision critique: "elegant,
+   matches the system, no overlap").
+2. **One canonical control, referenced everywhere.** Hero strip = the lens;
+   the chip is its proxy (only visible while the strip is away, auto-closes
+   when the strip returns). Both radio groups stay bidirectionally synced;
+   keyboard path verified: chip → panel link → radios → Arrow keys → hero
+   group syncs.
+3. **Headline metrics now carry provenance.** The three CecureUs figures are
+   labeled `· reported`, the panel is retitled "reported outcomes, sourced",
+   and a source line links resume.pdf + the LinkedIn record, stating plainly
+   that the day counter is the only figure the page computes itself. The
+   "every claim links to its proof" promise now holds.
+4. **Mobile hero rebuilt.** Metadata is a two-column spec list (label column +
+   value column, hairline rules) — no orphaned indents or mid-word breaks
+   (vision-verified). The plate now comes first on phones (a figure cut by the
+   fold reads as an error; running text reads as scrolling); plate fully
+   in-frame at 375×812 at 2s and 6s; no horizontal overflow; boot curtain is
+   gone by ~1.7s (hide timeout 700→380ms).
+5. **The live self-audit is more central.** Every section now carries its own
+   verification strip — `✓ live check` lines whose values (report counts,
+   proof-link counts, merged/review counts, copy counter) are counted from the
+   DOM at runtime and stamped with the live IST time. Nothing typed in.
 
-## The irony check (the concept's own bar)
+## The elevation beat: simulation + measurement in one gesture
 
-Every text pairing on the page was measured in a real browser via
-`getComputedStyle` + WCAG 2.2 math, bare-eye AND through each lens:
+When a lens is active, a live readout (hero strip, mirrored in the chip
+panel) reports what the simulator is doing and what it does to THIS page —
+computed for real from computed styles through the active Machado matrix:
+"deuteranopia lens active — reds compress toward yellows · body ink 15.36:1
+through the lens (bare-eye 15.33:1), still aaa · fig. 01 figure/ground 1.01:1
+— the 22 dissolves." The plate's figure/ground pair is measured from two
+marked probe dots in the SVG itself. This is literally the owner's product —
+AccessAudit — performed by the portfolio on itself. Every specimen ratio on
+the page still recomputes under each lens (re-verified).
 
-- paper half: 15.33 / 6.46 / 5.25 / 5.44 — all ≥ AA (most AAA)
-- night register: 15.33 / 7.37 / 5.12 — all ≥ AA
-- the values are displayed live on the page itself (report 01 specimen +
-  the night register panel inside the dark ledger), and recompute through
-  whichever lens is active.
+## Anti-slop checklist (research/01 §5) — unchanged, still passing
 
-## Self-scores (Awwwards rubric)
+- No pill-badge hero, no gradients/orbs, no indigo/violet/neon, no three
+  equal cards, no identical fade-ups, no icon soup, no rounded glass, no
+  unverifiable stats, no banned words. One committed instrument palette.
 
-- **Design 34/40** — a committed print-instrument language carried through both
-  grounds (hairlines, reg marks, tick rulers, tabular numerals, stamps);
-  deducting for hero density at 1440×900 and typographic scale jumps on mid-size
-  screens.
-- **Usability 27/30** — semantic landmarks, skip link, keyboard path through
-  every section incl. both lens controls, focus states never removed, visible
-  CTA destination, persistent lens dock, reduced-motion variant; deducting for
-  no visible nav active-state and the dock overlapping the colophon on short
-  viewports.
-- **Creativity 18/20** — the lens + live self-measurement is a genuine signature
-  moment only this owner could ship; the drifting Ishihara plate proves its
-  code-drawn nature; deducting because the reader walk is scoped to one report.
-- **Content 9/10** — 100% real, sourced, dated; every ledger row links out;
-  merged vs review honestly labeled; deducting for a thin "who" section and
-  the 404 being minimal.
+## Self-scores (Awwwards rubric — honest)
 
-**Total 88/100.** Honest gaps listed in HANDOFF.md.
+- **Design 34/40** — the register holds; the chip reads as part of the
+  instrument language (vision juror: "elegant — matches the audit/report
+  system"). Deducting for hero density at 1440×900 (telemetry still starts at
+  the fold) and the rotated rail label's legibility.
+- **Usability 29/30** — keyboard path through both lens groups verified
+  end-to-end; Esc/outside-click close; reduced-motion variant keeps the chip
+  fully functional with transitions off; no overlap at any scroll depth.
+  Deducting for no nav active-section state and touch plate-settle relying on
+  tap (pointerenter) rather than an in-viewport settle.
+- **Creativity 19/20** — the lens readout closes the loop (simulate +
+  measure in one gesture); per-section live verification strips extend the
+  self-audit from a boot moment to a whole-page behavior. Deducting because
+  the reader walk remains scoped to report 01.
+- **Content 10/10** — 100% real, sourced, dated; reported vs measured now
+  explicitly labeled on every figure.
+
+**Total 92/100 by this rubric.** Honest gaps and next actions live in
+HANDOFF.md.
