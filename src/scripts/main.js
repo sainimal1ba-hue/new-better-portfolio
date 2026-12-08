@@ -322,7 +322,7 @@ if (fpsEl) {
 }
 
 // scroll depth + rail marker — one transform, on the shared ticker
-const railMarker = $('[data-rail-marker]');
+const railMarker = $('[data-rail-cursor]');
 const railRo = $('[data-rail-ro]');
 let lastScroll = -1;
 ticker.add(() => {
@@ -335,7 +335,7 @@ ticker.add(() => {
   if (railRo) railRo.textContent = `${Math.round(pct)}%`;
   if (railMarker && railMarker.parentElement) {
     const h = railMarker.parentElement.clientHeight;
-    railMarker.style.transform = `translateY(${((pct / 100) * (h - 4)).toFixed(1)}px)`;
+    railMarker.style.transform = `translateY(${((pct / 100) * Math.max(0, h - 26)).toFixed(1)}px)`;
   }
 });
 
@@ -376,9 +376,9 @@ $$('[data-reveal],[data-rule]').forEach((el) => io.observe(el));
 // 4. THE LENS — the signature moment. feColorMatrix re-renders the whole
 // page; the specimen panel recomputes every pair through the same matrix.
 // ---------------------------------------------------------------------------
-const lensGroup = $('[data-lens-group]');
+const lensGroups = $$('[data-lens-group]');
 function currentLens() {
-  const checked = lensGroup ? lensGroup.querySelector('input:checked') : null;
+  const checked = document.querySelector('input[name="lens"]:checked');
   const v = checked ? checked.value : 'none';
   return v !== 'none' ? v : null;
 }
@@ -397,7 +397,7 @@ function applyLensChoice() {
     announce('lens off — bare-eye view restored');
   }
 }
-if (lensGroup) lensGroup.addEventListener('change', applyLensChoice);
+if (lensGroups.length) lensGroups.forEach((g) => g.addEventListener('change', applyLensChoice));
 
 // ---------------------------------------------------------------------------
 // 5. SPECIMEN — this page's own ink, measured from computed styles
@@ -409,6 +409,7 @@ const PROBES = {
   stamp: '.stamp--fill',
   ledger: '.log-row',
   'ledger-acc': '.log-row .l-repo',
+  'ledger-sec': '.log-row .l-date',
 };
 
 function measureSpecimen() {
@@ -595,6 +596,42 @@ $$('[data-copy]').forEach((btn) => {
     announce(ok ? 'email copied to clipboard' : `copy failed — the address is ${text}`);
   });
 });
+
+// ---------------------------------------------------------------------------
+// 10. PLATE DRIFT — fig. 01 is code, so it moves like code: 11 rings rotate a
+// degree or two out of phase at rest (figure/ground drift), and settle to
+// true on hover so the 22 resolves. Paused offscreen, static under reduced
+// motion. Ten transform writes on the shared ticker — no per-dot work.
+// ---------------------------------------------------------------------------
+const plate = $('.plate');
+if (plate && !REDUCED) {
+  const ringEls = $$('.ring', plate);
+  const wrap = plate.closest('.plate-wrap');
+  let plateLive = false;
+  let plateHover = false;
+  let mix = 1;
+  const plateIO = new IntersectionObserver(
+    (entries) => {
+      plateLive = entries[entries.length - 1].isIntersecting;
+    },
+    { threshold: 0.05 }
+  );
+  plateIO.observe(plate);
+  if (wrap) {
+    wrap.addEventListener('pointerenter', () => (plateHover = true), { passive: true });
+    wrap.addEventListener('pointerleave', () => (plateHover = false), { passive: true });
+  }
+  ticker.add((t) => {
+    if (!plateLive) return;
+    mix += ((plateHover ? 0 : 1) - mix) * 0.055;
+    let idle = mix < 0.002;
+    for (let i = 0; i < ringEls.length; i++) {
+      const a = Math.sin(t * 0.00032 + i * 1.9) * 1.35 * mix;
+      if (a === 0 && idle) continue;
+      ringEls[i].setAttribute('transform', `rotate(${a.toFixed(3)} 240 240)`);
+    }
+  });
+}
 
 // ---------------------------------------------------------------------------
 // go

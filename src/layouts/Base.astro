@@ -91,10 +91,32 @@ const {
     </header>
 
     <aside class="rail lensable" aria-hidden="true" data-rail>
+      <span class="rail-cap mono">audit depth</span>
       <div class="rail-ticks">
-        <span class="rail-marker" data-rail-marker></span>
+        <div class="rail-cursor" data-rail-cursor>
+          <span class="rail-marker"></span>
+          <span class="rail-ro mono num" data-rail-ro>0%</span>
+        </div>
       </div>
-      <span class="rail-ro mono" data-rail-ro>0%</span>
+      <span class="rail-cap mono">0–100</span>
+    </aside>
+
+    <!-- the lens dock: the signature control, persistent and reachable from
+         any scroll position. Shares the radio group with the hero strip, so
+         the two stay in sync. Deliberately NOT lensable — the control must
+         stay findable through the lens it applies. -->
+    <aside class="lens-dock mono" data-lens-dock aria-label="Color-vision lens — persistent control">
+      <p class="dock-cap" id="lens-dock-label">
+        lens — view this page as a color-blind visitor does. the same simulation
+        <a href="https://github.com/sainimal1ba-hue" target="_blank" rel="noopener">accessaudit</a> ships.
+      </p>
+      <div class="lens-btns" role="radiogroup" aria-labelledby="lens-dock-label" data-lens-group>
+        <label class="lens-opt"><input type="radio" name="lens" value="none" checked /><span>trichromatic</span></label>
+        <label class="lens-opt"><input type="radio" name="lens" value="protan" /><span>protanopia</span></label>
+        <label class="lens-opt"><input type="radio" name="lens" value="deutan" /><span>deuteranopia</span></label>
+        <label class="lens-opt"><input type="radio" name="lens" value="tritan" /><span>tritanopia</span></label>
+        <label class="lens-opt"><input type="radio" name="lens" value="achroma" /><span>achromatopsia</span></label>
+      </div>
     </aside>
 
     <main id="main" class="lensable" tabindex="-1">

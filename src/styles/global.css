@@ -142,7 +142,7 @@ a { color: inherit; }
 .stamp--ok { color: var(--ink); border-color: var(--ink); transform: rotate(0.8deg); }
 .stamp--fail { color: var(--verm); }
 
-/* measurement ruler: fine ticks + longer marks every 5th */
+/* measurement ruler: fine ticks + longer marks every 5th (inverted for ink ground) */
 .ticks-x {
   height: 12px;
   background-image:
@@ -151,6 +151,11 @@ a { color: inherit; }
   background-size: 100% 6px, 100% 12px;
   background-repeat: repeat-x;
   background-position: left bottom;
+}
+.ticks-x--inv {
+  background-image:
+    repeating-linear-gradient(to right, var(--line-inv) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(to right, var(--line-inv-strong) 0 1px, transparent 1px 55px);
 }
 
 /* registration / crop marks around an instrument panel */
@@ -325,7 +330,8 @@ a { color: inherit; }
 .nav-ro { display: flex; gap: 0.55rem; align-items: baseline; }
 .nav-ro .ro-val { font-size: 0.78rem; }
 
-/* the left rail: a scroll ruler, desktop only, decorative */
+/* the left rail: a labeled scroll ruler — "audit depth". Desktop only. The
+   verm cursor carries the live percentage as it tracks scroll. */
 .rail {
   position: fixed;
   top: 57px; bottom: 0; left: 0;
@@ -335,21 +341,36 @@ a { color: inherit; }
   border-right: 1px solid var(--line);
   background: var(--paper);
 }
+.rail-cap {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-size: 0.55rem;
+  letter-spacing: 0.24em;
+  color: var(--steel);
+  white-space: nowrap;
+}
+.rail-cap:first-child { top: 1rem; }
+.rail-cap:last-child { bottom: 1rem; color: var(--line-strong); }
 .rail-ticks {
   position: absolute;
-  inset: 0 0 0 0;
+  inset: 4.2rem 0;
   background-image:
     repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 5.5%),
     repeating-linear-gradient(to bottom, var(--line-strong) 0 1px, transparent 1px 27.5%);
 }
-.rail-marker {
+.rail-cursor {
   position: absolute;
   left: 0; top: 0;
   width: 100%;
+  will-change: transform;
+}
+.rail-marker {
+  display: block;
+  width: 100%;
   height: 2px;
   background: var(--verm);
-  transform: translateY(0);
-  will-change: transform;
 }
 .rail-marker::after {
   content: '';
@@ -359,15 +380,16 @@ a { color: inherit; }
   background: var(--verm);
   transform: rotate(45deg);
 }
-.rail-ro {
+.rail-cursor .rail-ro {
   position: absolute;
-  bottom: 0.7rem; left: 50%;
-  transform: translateX(-50%) rotate(180deg);
-  writing-mode: vertical-rl;
-  font-size: 0.58rem;
-  letter-spacing: 0.22em;
-  color: var(--steel);
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  color: var(--verm);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 @media (min-width: 1100px) {
   .rail { display: block; }
@@ -529,8 +551,14 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--steel);
-  max-width: 22ch;
+  max-width: 26ch;
   line-height: 1.8;
+}
+.cta-note a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--verm);
+  padding-bottom: 1px;
 }
 
 /* --- the plate figure --- */
@@ -873,7 +901,9 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
 .ledger {
   background: var(--ink);
   color: var(--paper);
+  padding-top: 0;
 }
+.ledger .ticks-x--inv { margin-bottom: clamp(3.8rem, 9vh, 6.5rem); }
 .ledger .sec-head { border-top-color: var(--line-inv-strong); }
 .ledger .sec-no { color: var(--verm-ink); }
 .ledger .sec-meta { color: var(--steel-ink); }
@@ -895,18 +925,25 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
 .log-rows { display: grid; }
 .log-row {
   display: grid;
-  grid-template-columns: 6ch 15ch 4.5ch 1fr auto;
+  grid-template-columns: 9.5ch 15ch 4.5ch 1fr auto;
   gap: clamp(0.7rem, 2vw, 1.8rem);
   align-items: baseline;
   padding: 0.8rem 0.6rem;
   border-top: 1px solid var(--line-inv);
   text-decoration: none;
   color: var(--paper);
-  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
+  /* entrance (delayed by --d for the audit-in stagger) + hover, one rule;
+     the delay is dropped once the row has audited in */
+  transition:
+    opacity 0.62s var(--ease),
+    transform 0.45s var(--ease),
+    background-color 0.45s var(--ease);
+  transition-delay: var(--d, 0s);
 }
+.log-row.in { transition-delay: 0s; }
 .log-row:hover, .log-row:focus-visible {
   transform: translateX(6px);
-  background: color-mix(in srgb, var(--paper) 5%, transparent);
+  background: color-mix(in srgb, var(--paper) 6%, transparent);
 }
 .log-row .l-date, .log-row .l-type {
   font-family: var(--font-mono);
@@ -914,6 +951,7 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   color: var(--steel-ink);
   letter-spacing: 0.08em;
 }
+.log-row .l-date { white-space: nowrap; }
 .log-row .l-repo {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -933,11 +971,18 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   padding: 0.3em 0.6em;
   white-space: nowrap;
   justify-self: end;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5em;
 }
 .log-row .l-status.merged { color: var(--verm-ink); }
 .log-row .l-status.review { color: var(--steel-ink); }
-.log-row .l-out { color: var(--verm-ink); font-family: var(--font-mono); justify-self: end; transition: transform 0.25s var(--ease); }
-.log-row:hover .l-out { transform: translate(3px, -3px); }
+.log-row .l-out {
+  color: var(--verm-ink);
+  font-family: var(--font-mono);
+  transition: transform 0.25s var(--ease);
+}
+.log-row:hover .l-out { transform: translate(2px, -2px); }
 
 .log-foot {
   display: flex;
@@ -960,8 +1005,39 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
 .log-foot a:hover { transform: translateY(-2px); }
 .ledger :focus-visible { outline-color: var(--verm-ink); }
 
+/* the night register audits itself: a specimen panel on ink ground,
+   same rules as the paper panels — only the ground is inverted */
+.panel--night {
+  background: transparent;
+  border-color: var(--line-inv-strong);
+  margin-bottom: clamp(2.6rem, 7vh, 4.5rem);
+}
+.panel--night .reg::before,
+.panel--night.reg::before {
+  background:
+    linear-gradient(var(--paper), var(--paper)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--paper), var(--paper)) 0 0 / 1px 100% no-repeat;
+}
+.panel--night.reg::after {
+  background:
+    linear-gradient(var(--paper), var(--paper)) 100% 100% / 100% 1px no-repeat,
+    linear-gradient(var(--paper), var(--paper)) 100% 100% / 1px 100% no-repeat;
+}
+.panel--night .panel-head { border-bottom-color: var(--line-inv-strong); }
+.panel--night .panel-title { color: var(--paper); }
+.panel--night .panel-sub { color: var(--steel-ink); }
+.panel--night .spec-row { border-bottom-color: var(--line-inv); }
+.panel--night .spec-label,
+.panel--night .spec-ratio { color: var(--paper); }
+.panel--night .spec-swatch .sw { border-color: var(--line-inv-strong); }
+.panel--night .spec-verdict.aa { color: var(--paper); }
+.panel--night .spec-verdict.aaa { color: var(--verm-ink); }
+.panel--night .spec-verdict.fail { color: var(--verm-ink); background: color-mix(in srgb, var(--verm-ink) 16%, transparent); }
+.panel--night .spec-foot { color: var(--steel-ink); }
+.panel--night .spec-foot .v { color: var(--verm-ink); }
+
 @media (max-width: 760px) {
-  .log-row { grid-template-columns: 6ch 1fr auto; grid-template-areas: 'date repo status' 'date title title'; row-gap: 0.35rem; }
+  .log-row { grid-template-columns: 9.5ch 1fr auto; grid-template-areas: 'date repo status' 'date title title'; row-gap: 0.35rem; }
   .log-row .l-type { display: none; }
   .log-row .l-date { grid-area: date; }
   .log-row .l-repo { grid-area: repo; }
@@ -1169,6 +1245,37 @@ section { padding: clamp(3.8rem, 9vh, 6.5rem) var(--pad-x); position: relative; 
   z-index: 250;
   pointer-events: none;
   display: none;
+}
+
+/* the lens dock — the signature control, persistent. Cream instrument panel,
+   bottom-right, desktop pointers only; the hero strip stays for touch. */
+.lens-dock {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 150;
+  width: min(21rem, calc(100vw - 2.2rem));
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--verm);
+  padding: 0.9rem 1rem 1rem;
+  display: none;
+  box-shadow: 0 1px 0 var(--line-strong), 6px 6px 0 color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.dock-cap {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--ink);
+  line-height: 1.75;
+  margin-bottom: 0.7rem;
+}
+.dock-cap a { color: var(--verm); }
+.lens-dock .lens-btns { gap: 0.35rem; }
+.lens-dock .lens-opt span { font-size: 0.58rem; padding: 0.45em 0.7em; }
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
+  .lens-dock { display: block; }
 }
 @media (hover: hover) and (pointer: fine) {
   .cursor-dot, .cursor-ring { display: block; }
