@@ -3,30 +3,36 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
 import { MERGED, REVIEW, MERGED_COUNT, REVIEW_COUNT, SYNC_STAMP } from '../data/ledger';
 
+const MAJOR = new Set(['pandas-dev', 'jqlang', 'microsoft', 'ray-project', 'python', 'dotnet', 'electron', 'k2-fsa', 'gofr-dev', 'opencode-ai', 'docling-project', 'wgsl-analyzer']);
+
 const CASES = [
   {
     idx: 'F1', name: 'AccessAudit', url: 'https://github.com/sainimal1ba-hue',
     head: '1st place — Blaze a Trail 3.0',
     body: 'AI-powered WCAG accessibility auditing platform. React, TypeScript, Express, Playwright, MongoDB Atlas; scans public URLs for WCAG 2.1/2.2 violations with axe-core, simulates real disabilities (color blindness, low vision), generates AI-powered code fixes with Gemini 2.5 Flash.',
     facts: ['stack <b>react · ts · express · playwright</b>', 'audits <b>WCAG 2.1 / 2.2</b>', 'fix engine <b>gemini 2.5 flash</b>'],
+    schem: '<circle cx="42" cy="26" r="11"/><path d="M42 6v9M42 37v9M22 26h9M53 26h9M31 15l6 6M53 15l-6 6M31 37l6-6M53 37l-6-6"/>',
   },
   {
     idx: 'F2', name: 'CecureUs — internship', url: 'https://github.com/sainimal1ba-hue',
     head: 'student intern, tamil nadu · jun 2026 →',
     body: 'Cross-platform iOS/Android app in React Native + TypeScript — cut dev time 50% vs two native codebases. Locally hosted LLaMA model in the backend powering an AI support assistant, average response under 20 seconds. WhatsApp Business API integration for real-time notifications, +10% engagement/response rate.',
     facts: ['cross-platform <b>react native + ts</b>', 'assistant <b>local llama, &lt;20s</b>', 'whatsapp api <b>+10% response</b>'],
+    schem: '<rect x="52" y="10" width="22" height="34" rx="3"/><path d="M58 16h10M58 38h6"/><path d="M42 18c-7 5-7 13 0 18M32 12c-11 8-11 22 0 30"/>',
   },
   {
     idx: 'F3', name: 'Decision Engine CRM', url: 'https://github.com/sainimal1ba-hue',
     head: 'finalist — speedathon \'26, srm institute',
     body: 'AI-native CRM with an autonomous dynamic-pricing algorithm analyzing purchase histories, wishlists and search patterns; real-time personalized discount strategies.',
     facts: ['pricing <b>autonomous, real-time</b>', 'signals <b>history · wishlist · search</b>', 'result <b>finalist</b>'],
+    schem: '<circle cx="12" cy="12" r="4"/><circle cx="40" cy="9" r="4"/><circle cx="68" cy="18" r="4"/><circle cx="36" cy="40" r="4"/><path d="M16 13l20-3M44 10l20 7M65 21L39 38M32 38L15 15"/>',
   },
   {
     idx: 'F4', name: 'CP Auto-Tracker', url: 'https://github.com/sainimal1ba-hue',
     head: 'decentralized competitive-programming automation',
     body: 'Google Apps Script architecture automating daily CP tracking across LeetCode, Codeforces and AtCoder; distributes a central library across client accounts to bypass execution timeouts and API rate limits; eliminated manual data entry for an engineering cohort.',
     facts: ['platforms <b>leetcode · codeforces · atcoder</b>', 'trick <b>distributed library</b>', 'effect <b>zero manual entry</b>'],
+    schem: '<rect x="4" y="8" width="14" height="10"/><rect x="4" y="32" width="14" height="10"/><rect x="4" y="20" width="14" height="10"/><path d="M18 13h10M18 25h10M18 37h10M28 13v24M28 25h12"/><rect x="40" y="20" width="16" height="12"/>',
   },
 ];
 ---
@@ -36,12 +42,13 @@ const CASES = [
     <div class="hero-copy">
       <h1>Sainimal<span class="ge">G&nbsp;E</span></h1>
       <div class="sub">
-        <p>{SITE.claim}</p>
+        <p>{SITE.availability}.</p>
+        <noscript><p>{SITE.claim}</p></noscript>
         <a class="hero-cta" href={`mailto:${SITE.email}`}>hire the operator →</a>
       </div>
     </div>
     <div class="hero-stage">
-      <canvas id="board" role="img" aria-label="A mechanical keyboard rendered in code, continuously typing Sainimal's real pull-request record. The brass keys — work, ledger, who, mail, contact — are clickable navigation."></canvas>
+      <canvas id="board" role="img" aria-label={`A mechanical keyboard rendered in code on a tungsten-lit desk. Engraved into the desk behind it: ${SITE.claim} The board continuously types Sainimal's real pull-request record. The brass keys — work, ledger, who, mail, contact — are clickable navigation.`}></canvas>
     </div>
     <div class="tape-wrap">
       <p class="tape-label mono" aria-hidden="true">the board is typing — real rows from the upstream ledger</p>
@@ -62,12 +69,15 @@ const CASES = [
       <p class="meta mono">four builds · hackathon-tested · users, not mockups</p>
     </div>
     {CASES.map((c) => (
-      <article class="case">
-        <p class="idx mono" aria-hidden="true">{c.idx}</p>
-        <div>
-          <h3><a href={c.url} target="_blank" rel="noopener">{c.name}</a></h3>
-          <p class="tag"><span class="v">{c.head}.</span> {c.body}</p>
-          <p class="facts mono" dangerouslySetInnerHTML={c.facts.map((f) => `<span>${f}</span>`).join('')} />
+      <article class="case-plate">
+        <p class="plate-head mono"><span class="pl-idx">service plate · {c.idx}</span><span>{c.head}</span></p>
+        <div class="plate-body">
+          <div class="case">
+            <h3><a href={c.url} target="_blank" rel="noopener">{c.name}</a></h3>
+            <p class="tag">{c.body}</p>
+            <p class="facts mono" dangerouslySetInnerHTML={c.facts.map((f) => `<span>${f}</span>`).join('')} />
+          </div>
+          <svg class="schem" viewBox="0 0 84 52" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" dangerouslySetInnerHTML={{ __html: c.schem }} />
         </div>
       </article>
     ))}
@@ -79,15 +89,15 @@ const CASES = [
       <h2>Upstream Ledger</h2>
       <p class="meta mono">{MERGED_COUNT} merged · {REVIEW_COUNT} open · every row links to the record · {SYNC_STAMP}</p>
     </div>
-    {[...MERGED, ...REVIEW].map((r) => (
-      <div class="ledger-row">
+    {[...MERGED].sort((a, b) => (MAJOR.has(b.repo.split('/')[0]) ? 1 : 0) - (MAJOR.has(a.repo.split('/')[0]) ? 1 : 0)), ...REVIEW].map((r) => (
+      <div class={`ledger-row ${MAJOR.has(r.repo.split('/')[0]) ? 'major' : 'minor'}`}>
         <span class="repo">{r.repo}{r.pr ? `#${r.pr}` : ''}</span>
         <span class="title"><a href={r.url} target="_blank" rel="noopener">{r.title}</a></span>
         <span class={`st ${r.status}`}>{r.status === 'merged' ? 'merged' : 'in review'}</span>
         <span class="impact">{r.impact}</span>
       </div>
     ))}
-    <p class="ledger-note mono">ordered by reach, not date. an open PR is never badged as merged — review at large projects is reviewer-bandwidth-bound. practice PRs and forks excluded by design.</p>
+    <p class="ledger-note mono">ordered by reach, not date — marquee repos lead in brass, smaller projects follow. an open PR is never badged as merged — review at large projects is reviewer-bandwidth-bound. practice PRs and forks excluded by design.</p>
   </section>
 
   <!-- ================= WHO ================= -->

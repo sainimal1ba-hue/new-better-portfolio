@@ -51,10 +51,11 @@ if (canvas) {
   const grain = document.createElement('canvas');
 
   // ---------- camera / physics state ----------
-  let yaw = -0.22, pitch = 0.46, tYaw = -0.22, tPitch = 0.46;
+  let yaw = -0.62, pitch = 0.24, tYaw = -0.22, tPitch = 0.46;
   let mx = 0.5, my = 0.5, pmx = -1, pmy = -1, hoverKey: Key | null = null;
   let scrollPitch = 0, running = true, t0 = performance.now(), last = t0, fps = 60, fCount = 0, fSum = 0;
   let started = false, seatAll = reduced;
+  let lampX = 0, lampY = 0;
 
   function makeGrain() {
     grain.width = grain.height = 160;
@@ -80,7 +81,7 @@ if (canvas) {
           x: 0, y: 0, sprite: null, legend: null,
           press: 0, vel: 0, target: 0, pressUntil: 0,
           lift: 0, seat: seatAll ? 1 : 0, seatVel: 0,
-          seatDelay: (R[0].length - col) * 26 + r * 90 + Math.random() * 60,
+          seatDelay: (R[0].length - col) * 13 + r * 46 + Math.random() * 40,
           waveAt: -1, q: [{x:0,y:0},{x:0,y:0},{x:0,y:0},{x:0,y:0}],
         };
         col += wu;
@@ -103,6 +104,7 @@ if (canvas) {
     gap = Math.max(3, u * 0.14); capH = u * 0.56; travel = u * 0.36; casePad = u * 0.42;
     boardW = units * u + casePad * 2; boardD = R.length * u + casePad * 2;
     scale = 1; cx = W / 2; cy0 = H * (H < 520 ? 0.56 : 0.55);
+    lampX = W * 0.34; lampY = -H * 0.1;
     // key centers
     const rows = R.length;
     for (const k of keys) {
@@ -282,6 +284,19 @@ if (canvas) {
 
     ctx.drawImage(desk!, 0, 0, W, H);
 
+    // ELEVATION (b): the desk lamp — a warm key-light pool that drifts with
+    // the pointer. Only the painter's lane can move light like this.
+    lampX += ((pmx >= 0 ? pmx : W * 0.34) - lampX) * 0.045;
+    lampY += ((pmy >= 0 ? pmy : -H * 0.1) - lampY) * 0.045;
+    const lp = ctx.createRadialGradient(lampX, lampY, 18, lampX, lampY, Math.max(W, H) * 0.58);
+    lp.addColorStop(0, 'rgba(84,62,30,0.6)');
+    lp.addColorStop(0.45, 'rgba(52,38,18,0.3)');
+    lp.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = lp; ctx.fillRect(0, 0, W, H);
+
+    // the claim, engraved into the desk surface behind the board
+    drawClaim();
+
     // brass underglow pooling on the desk (physical light)
     const ug = ctx.createRadialGradient(cx, cy0 + boardD * 0.28 * scale, 10, cx, cy0 + boardD * 0.2 * scale, boardW * 0.62);
     ug.addColorStop(0, `rgba(255,170,60,${0.10 + breath * 0.07})`);
@@ -298,8 +313,8 @@ if (canvas) {
     for (const k of order) {
       // seat spring
       if (k.seat < 1) {
-        k.seatVel += (1 - k.seat) * 260 * dt; k.seatVel *= 0.86; k.seat += k.seatVel * dt;
-        if (k.seat > 0.995 && k.seatVel < 0.4) { k.seat = 1; if (!started && keys.every(q => q.seat >= 1)) { started = true; setTimeout(() => typer.start(), 350); } }
+        k.seatVel += (1 - k.seat) * 460 * dt; k.seatVel *= 0.84; k.seat += k.seatVel * dt;
+        if (k.seat > 0.995 && k.seatVel < 0.4) { k.seat = 1; if (!started && keys.every(q => q.seat >= 1)) { started = true; setTimeout(() => typer.start(), 180); } }
       }
       // press spring (underdamped: overshoot + settle)
       const tg = k.target;
@@ -318,6 +333,24 @@ if (canvas) {
     ctx.globalAlpha = 1;
 
     requestAnimationFrame(frame);
+  }
+
+  function drawClaim() {
+    const tw = boardW * 1.04;
+    const yFar = -(R.length * u) / 2 - casePad - u * 2.55, yNear = yFar + u * 2.05;
+    const TL = proj(-tw / 2, yFar, 0), TR = proj(tw / 2, yFar, 0), BL = proj(-tw / 2, yNear, 0);
+    if (TL.y < 8 || TR.y > H) return;
+    const Ht = u * 2.0, fs = Ht * 0.5;
+    ctx.save();
+    ctx.transform((TR.x - TL.x) / tw, (TR.y - TL.y) / tw, (BL.x - TL.x) / Ht, (BL.y - TL.y) / Ht, TL.x, TL.y);
+    try { (ctx as any).letterSpacing = `${fs * 0.08}px`; } catch {}
+    ctx.font = `800 ${fs}px Archivo, sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    const t = 'I BUILD SOFTWARE THAT AUDITS SOFTWARE';
+    ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillText(t, tw / 2 + fs * 0.02, Ht * 0.8 + fs * 0.05); // engraved inset
+    ctx.fillStyle = 'rgba(216,201,172,0.82)'; ctx.fillText(t, tw / 2, Ht * 0.8);
+    try { (ctx as any).letterSpacing = '0px'; } catch {}
+    ctx.restore();
   }
 
   function drawCase() {
@@ -409,7 +442,7 @@ if (canvas) {
   ];
   const typer = {
     pi: 0, ci: 0, nextAt: 0, line: '',
-    start() { this.nextAt = performance.now() + 400; this.tick(); },
+    start() { this.nextAt = performance.now() + 120; this.tick(); },
     tick() {
       if (reduced) return;
       const now = performance.now();
@@ -439,7 +472,7 @@ if (canvas) {
   if (reduced) {
     // static, fully readable board: seated keys, neutral angle, no loop
     tYaw = -0.12; tPitch = 0.5; yaw = tYaw; pitch = tPitch; scrollPitch = 0;
-    ctx.drawImage(desk!, 0, 0, W, H); drawCase();
+    ctx.drawImage(desk!, 0, 0, W, H); drawClaim(); drawCase();
     const order = keys.slice().sort((a, b) => b.y - a.y);
     for (const k of order) { k.press = 0; paintKey(k, 0.7, 0); }
     ctx.drawImage(vign!, 0, 0, W, H);
@@ -457,6 +490,17 @@ if (canvas) {
     else if (vis && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
   }, { threshold: 0.05 }).observe(canvas);
   addEventListener('scroll', () => { scrollPitch = Math.min(0.22, scrollY * 0.00035); }, { passive: true });
+
+  // entering the ledger: the board cascades — the wave travels with you
+  const ledgerEl = document.getElementById('ledger');
+  if (ledgerEl && !reduced) {
+    let wasIn = false;
+    new IntersectionObserver((en) => {
+      const v = en[0].isIntersecting;
+      if (v && !wasIn) wave();
+      wasIn = v;
+    }, { threshold: 0.25 }).observe(ledgerEl);
+  }
 
   function fpsEl() {
     const el = document.querySelector('[data-fps]');
