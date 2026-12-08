@@ -64,7 +64,7 @@ a { color: var(--ink); }
 .nav-ro .ro-val { color: var(--ink); display: block; }
 @media (max-width: 640px) { .nav-ro { display: none; } }
 @media (max-width: 520px) {
-  .nav { gap: 0.7rem; padding: 0.7rem 0.9rem; }
+  .nav { gap: 0.7rem; padding: 0.85rem 0.9rem; background: linear-gradient(rgba(19,16,9,0.97), rgba(19,16,9,0.8) 60%, rgba(19,16,9,0)); }
   .brand { font-size: 0.78rem; letter-spacing: 0.1em; }
   .nav-links { gap: 0.75rem; }
   .nav-links a { font-size: 0.7rem; }
