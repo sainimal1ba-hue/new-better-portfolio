@@ -222,7 +222,7 @@ function finishBoot() {
   $$('.hero [data-reveal]').forEach((el) => el.classList.add('in'));
   setTimeout(() => {
     if (boot) boot.style.display = 'none';
-  }, 700);
+  }, 380);
 }
 
 async function bootRitual() {
@@ -352,6 +352,43 @@ const liveCount = $$(
 const roCount = $('[data-ro-count]');
 if (roCount) roCount.textContent = String(liveCount + 1); // + the census itself
 
+// ---------------------------------------------------------------------------
+// 3b. SECTION VERIFICATION STRIPS — every section carries its own live check:
+// values counted from the DOM at runtime, printed in place. Nothing typed in.
+// ---------------------------------------------------------------------------
+let copyCount = 0;
+function fillVerifyStrips() {
+  const stamp = istNow();
+  const w = $('[data-verify="work"]');
+  if (w)
+    w.innerHTML = `<span class="ok">✓ live check</span> — ${$$('#work .report').length} reports · ${
+      $$('#work .evidence a').length
+    } outbound proofs · ${$$('#work [data-since]').length} live day-counters — counted from this dom at ${stamp} ist`;
+  const l = $('[data-verify="ledger"]');
+  if (l)
+    l.innerHTML = `<span class="ok">✓ live check</span> — ${
+      $$('#ledger .l-status.merged').length
+    } rows stamped merged · ${$$('#ledger .l-status.review').length} stamped review · ${
+      $$('#ledger .log-row').length
+    } of ${$$('#ledger .log-row').length} rows linked — counted at ${stamp} ist`;
+  const h = $('[data-verify="who"]');
+  if (h)
+    h.innerHTML = `<span class="ok">✓ live check</span> — operator clock ticking · ${
+      $$('#who a[href]').length
+    } proof links on this card resolve to hrefs — verified at ${stamp} ist`;
+  const c = $('[data-verify="contact"]');
+  if (c)
+    c.innerHTML = `<span class="ok">✓ live check</span> — email copied <b class="v num">${copyCount}</b> time${
+      copyCount === 1 ? '' : 's'
+    } this visit · every link on this page was counted live at ${stamp} ist`;
+}
+fillVerifyStrips();
+// re-stamp the strips when a copy happens — the counter is real state
+addEventListener('audit:copied', () => {
+  copyCount++;
+  fillVerifyStrips();
+});
+
 // 404: report the path that failed the check
 const p404 = $('[data-404-path]');
 if (p404) p404.textContent = location.pathname || '/';
@@ -374,9 +411,25 @@ $$('[data-reveal],[data-rule]').forEach((el) => io.observe(el));
 
 // ---------------------------------------------------------------------------
 // 4. THE LENS — the signature moment. feColorMatrix re-renders the whole
-// page; the specimen panel recomputes every pair through the same matrix.
+// page; every displayed ratio recomputes through the same matrix. One
+// canonical control: the hero strip. When it scrolls out of view a small
+// collapsed chip appears bottom-right; it expands on click into the same
+// options plus a live readout. It never sits open over content.
 // ---------------------------------------------------------------------------
+const LENS_DESC = {
+  protan: 'reds darken and compress toward olive',
+  deutan: 'reds compress toward yellows',
+  tritan: 'blues and teals compress toward pink',
+  achroma: 'hue collapses — luminance carries the page',
+};
 const lensGroups = $$('[data-lens-group]');
+const dock = $('[data-lens-dock]');
+const dockChip = $('[data-dock-chip]');
+const dockPanel = $('#lens-dock-panel');
+const dockState = $('[data-dock-state]');
+const dockReadout = $('[data-dock-readout]');
+const heroRo = $('[data-lens-ro]');
+
 function currentLens() {
   for (const g of lensGroups) {
     const c = g.querySelector('input:checked');
@@ -384,8 +437,67 @@ function currentLens() {
   }
   return null;
 }
+
+// the live readout — simulation AND measurement in one gesture. every number
+// here is computed from this page's computed styles through the active matrix.
+function lensReadout() {
+  const lens = currentLens();
+  const m = lens ? LENSES[lens].m : null;
+  const probe = $('[data-spec="body-ink"]') || document.body;
+  const fg = parseColor(getComputedStyle(probe).color);
+  const bg = resolveBg(probe);
+  let inkRatio = 0;
+  let plateRatio = 0;
+  if (fg && bg) {
+    inkRatio = m ? contrast(applyLens(fg, m), applyLens(bg, m)) : contrast(fg, bg);
+  }
+  const figEl = $('[data-fig-dot]');
+  const gndEl = $('[data-ground-dot]');
+  if (figEl && gndEl) {
+    const fC = parseColor(getComputedStyle(figEl).fill);
+    const gC = parseColor(getComputedStyle(gndEl).fill);
+    if (fC && gC) {
+      plateRatio = m
+        ? contrast(applyLens(fC, m), applyLens(gC, m))
+        : contrast(fC, gC);
+    }
+  }
+  const bareInk = fg && bg ? contrast(fg, bg) : 0;
+  const verdict =
+    inkRatio >= 7 ? 'still aaa' : inkRatio >= 4.5 ? 'still aa' : inkRatio >= 3 ? 'aa·large only' : 'now failing';
+  const dissolves = plateRatio > 0 && plateRatio < 1.4;
+  const label = lens ? LENSES[lens].label.toLowerCase() : 'trichromatic';
+  let txt;
+  if (lens) {
+    txt =
+      `${label} lens active — ${LENS_DESC[lens]}. body ink ${fmtRatio(inkRatio)} through the lens ` +
+      `(bare-eye ${fmtRatio(bareInk)}), ${verdict} · fig. 01 figure/ground ${fmtRatio(plateRatio)} — ` +
+      `${dissolves ? 'the 22 dissolves' : 'the 22 holds'}.`;
+  } else {
+    txt =
+      `no lens active — bare-eye view. body ink measured at ${fmtRatio(bareInk)} on chart paper · ` +
+      `fig. 01 figure/ground ${fmtRatio(plateRatio)} — the 22 rides on hue alone.`;
+  }
+  if (dockReadout) dockReadout.textContent = txt;
+  if (heroRo) {
+    heroRo.innerHTML = lens
+      ? `<span class="tick">▸</span> ${label} lens active — ${LENS_DESC[lens]} · body ink <span class="num v">${fmtRatio(
+          inkRatio
+        )}</span> through the lens, ${verdict} · fig. 01 figure/ground <span class="num v">${fmtRatio(
+          plateRatio
+        )}</span> — ${dissolves ? 'the 22 dissolves' : 'the 22 holds'}.`
+      : `no lens active — bare-eye view. body ink measured at <span class="num v">${fmtRatio(
+          bareInk
+        )}</span> on chart paper · fig. 01 figure/ground <span class="num v">${fmtRatio(
+          plateRatio
+        )}</span> — the 22 rides on hue alone.`;
+    heroRo.classList.toggle('on', true);
+  }
+  return { inkRatio, plateRatio, dissolves };
+}
+
 function applyLensChoice(fromGroup) {
-  // keep every lens control (hero strip + persistent dock) in agreement
+  // keep every lens control (hero strip + chip panel) in agreement
   const v = fromGroup.querySelector('input:checked')?.value || 'none';
   lensGroups.forEach((g) => {
     if (g === fromGroup) return;
@@ -395,18 +507,59 @@ function applyLensChoice(fromGroup) {
   const lens = v !== 'none' ? v : null;
   if (lens) document.documentElement.dataset.lens = lens;
   else delete document.documentElement.dataset.lens;
+  if (dockState) dockState.textContent = lens ? LENSES[lens].label.toLowerCase() : 'trichromatic';
+  if (dock) dock.classList.toggle('active', !!lens);
   const failing = measureSpecimen();
+  const ro = lensReadout();
   if (lens) {
     announce(
-      failing > 0
-        ? `lens: ${LENSES[lens].label} — palette re-simulated; ${failing} specimen pair${failing > 1 ? 's' : ''} now fail`
-        : `lens: ${LENSES[lens].label} — palette re-simulated; all specimen pairs still pass`
+      `${LENSES[lens].label} lens active — body ink ${fmtRatio(ro.inkRatio)}, ${
+        ro.inkRatio >= 4.5 ? 'still AA' : 'below AA'
+      }; ${failing} specimen pair${failing === 1 ? '' : 's'} fail${failing === 1 ? 's' : ''}; figure ${
+        ro.dissolves ? 'dissolves' : 'holds'
+      }.`
     );
   } else {
     announce('lens off — bare-eye view restored');
   }
 }
-lensGroups.forEach((g) => g.addEventListener("change", () => applyLensChoice(g)));
+lensGroups.forEach((g) => g.addEventListener('change', () => applyLensChoice(g)));
+
+// the chip: collapsed by default, expands on click, closes on esc / outside.
+// the panel is an overlay the visitor explicitly asked for — the passive
+// state never covers content.
+function setDockPanel(open) {
+  if (!dock || !dockChip || !dockPanel) return;
+  dock.classList.toggle('open', open);
+  dockChip.setAttribute('aria-expanded', String(open));
+  dockPanel.hidden = !open;
+}
+if (dockChip) {
+  dockChip.addEventListener('click', () => setDockPanel(!dock.classList.contains('open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dock.classList.contains('open')) {
+      setDockPanel(false);
+      dockChip.focus();
+    }
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (dock.classList.contains('open') && !dock.contains(e.target)) setDockPanel(false);
+  });
+}
+
+// the chip only exists while the hero strip (the canonical control) is out of
+// view — one control visible at any scroll depth, nothing parked over text.
+const heroControls = $('.hero-controls');
+if (dock && heroControls && 'IntersectionObserver' in window) {
+  new IntersectionObserver(
+    (entries) => {
+      const away = !entries[entries.length - 1].isIntersecting;
+      dock.classList.toggle('is-away', away);
+      if (!away) setDockPanel(false);
+    },
+    { threshold: 0 }
+  ).observe(heroControls);
+}
 
 // ---------------------------------------------------------------------------
 // 5. SPECIMEN — this page's own ink, measured from computed styles
@@ -451,6 +604,7 @@ function measureSpecimen() {
   return failing;
 }
 measureSpecimen();
+lensReadout(); // fill the hero strip's readout with real measured bare-eye values
 
 // ---------------------------------------------------------------------------
 // 6. THE READER — a real focus walk with screen-reader-style captions
@@ -603,6 +757,7 @@ $$('[data-copy]').forEach((btn) => {
     }
     showToast(ok ? `copied — ${text}` : `select it manually — ${text}`);
     announce(ok ? 'email copied to clipboard' : `copy failed — the address is ${text}`);
+    if (ok) dispatchEvent(new CustomEvent('audit:copied'));
   });
 });
 

@@ -101,22 +101,31 @@ const {
       <span class="rail-cap mono">0–100</span>
     </aside>
 
-    <!-- the lens dock: the signature control, persistent and reachable from
-         any scroll position. Shares the radio group with the hero strip, so
-         the two stay in sync. Deliberately NOT lensable — the control must
-         stay findable through the lens it applies. -->
-    <aside class="lens-dock mono" data-lens-dock aria-label="Color-vision lens — persistent control">
-      <p class="dock-cap" id="lens-dock-label">
-        lens — view this page as a color-blind visitor does. the same simulation
-        <a href="https://github.com/sainimal1ba-hue" target="_blank" rel="noopener">accessaudit</a> ships.
-      </p>
-      <div class="lens-btns" role="radiogroup" aria-labelledby="lens-dock-label" data-lens-group>
-        <label class="lens-opt"><input type="radio" name="lens-dock" value="none" checked /><span>trichromatic</span></label>
-        <label class="lens-opt"><input type="radio" name="lens-dock" value="protan" /><span>protanopia</span></label>
-        <label class="lens-opt"><input type="radio" name="lens-dock" value="deutan" /><span>deuteranopia</span></label>
-        <label class="lens-opt"><input type="radio" name="lens-dock" value="tritan" /><span>tritanopia</span></label>
-        <label class="lens-opt"><input type="radio" name="lens-dock" value="achroma" /><span>achromatopsia</span></label>
+    <!-- the lens chip: the hero strip is the one canonical control; when it
+         scrolls out of view this small labeled chip appears bottom-right —
+         collapsed by default so it never sits over the page's content. One
+         click expands the same options plus a live computed readout.
+         Deliberately NOT lensable — the control must stay findable through
+         the lens it applies. -->
+    <aside class="lens-dock" data-lens-dock aria-label="Color-vision lens — persistent control">
+      <div class="lens-dock-panel" id="lens-dock-panel" hidden>
+        <p class="dock-cap mono" id="lens-dock-label">
+          lens — view this page as a color-blind visitor does. the same simulation
+          <a href="https://github.com/sainimal1ba-hue" target="_blank" rel="noopener">accessaudit</a> ships.
+        </p>
+        <div class="lens-btns" role="radiogroup" aria-labelledby="lens-dock-label" data-lens-group>
+          <label class="lens-opt"><input type="radio" name="lens-dock" value="none" checked /><span>trichromatic</span></label>
+          <label class="lens-opt"><input type="radio" name="lens-dock" value="protan" /><span>protanopia</span></label>
+          <label class="lens-opt"><input type="radio" name="lens-dock" value="deutan" /><span>deuteranopia</span></label>
+          <label class="lens-opt"><input type="radio" name="lens-dock" value="tritan" /><span>tritanopia</span></label>
+          <label class="lens-opt"><input type="radio" name="lens-dock" value="achroma" /><span>achromatopsia</span></label>
+        </div>
+        <p class="dock-readout mono" data-dock-readout>no lens active — bare-eye view.</p>
       </div>
+      <button class="dock-chip mono" type="button" data-dock-chip aria-expanded="false" aria-controls="lens-dock-panel">
+        <span class="dock-chip-dot" aria-hidden="true"></span>
+        lens · <span data-dock-state>trichromatic</span> <span class="caret" aria-hidden="true">▴</span>
+      </button>
     </aside>
 
     <main id="main" class="lensable" tabindex="-1">

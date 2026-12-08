@@ -16,6 +16,7 @@ const daysSince = (iso) => {
     <span class="sec-no mono">sec. B</span>
     <h2>Selected work</h2>
     <p class="sec-meta">four audit reports · problem, decisions, outcome · every claim linked</p>
+    <p class="sec-verify mono" data-verify="work">✓ live check — counting…</p>
   </header>
 
   {CASES.map((c, ri) => (
@@ -152,27 +153,31 @@ const daysSince = (iso) => {
       {c.id === 'cecureus' && (
         <div class="panel" data-reveal style="--d:.12s">
           <div class="panel-head">
-            <span class="panel-title">production metrics — dated, sourced, one live</span>
-            <span class="panel-sub mono">figures: resume record, dec 2026 · day counter: computed now</span>
+            <span class="panel-title">production metrics — reported outcomes, sourced</span>
+            <span class="panel-sub mono">reported by the operator, not measured by this page · day counter: computed live</span>
           </div>
           <div class="metrics">
             <div class="ro">
-              <span class="ro-label">dev time vs two native codebases</span>
+              <span class="ro-label">dev time vs two native codebases · reported</span>
               <span class="ro-val num">−50<span class="u">%</span></span>
             </div>
             <div class="ro">
-              <span class="ro-label">assistant avg response</span>
+              <span class="ro-label">assistant avg response · reported</span>
               <span class="ro-val num">&lt;20<span class="u">s</span></span>
             </div>
             <div class="ro">
-              <span class="ro-label">engagement · response rate</span>
+              <span class="ro-label">engagement · response rate · reported</span>
               <span class="ro-val num">+10<span class="u">%</span></span>
             </div>
             <div class="ro">
-              <span class="ro-label">days since jun 2026 — live</span>
+              <span class="ro-label">days since jun 2026 — measured live</span>
               <span class="ro-val num v" data-since="2026-06-01">{daysSince('2026-06-01')}</span>
             </div>
           </div>
+          <p class="metrics-src mono">
+            sources — <a href="/resume.pdf">resume.pdf, dec 2026</a> · <a href="https://linkedin.com/in/sainimal-g-e-503345387" target="_blank" rel="noopener">linkedin record ↗</a>.
+            these three are internship outcomes as recorded in the resume; the day counter is the only figure this page computes itself.
+          </p>
         </div>
       )}
     </article>
