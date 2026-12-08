@@ -356,13 +356,7 @@ if (canvas) {
     let ph = tw * ar * 0.8;                     // 20% vertical foreshortening
     const frontY = cy0 + ((R.length * u) / 2 + casePad + u * 0.55) * 0.86;
     let y = frontY;
-    if (H - y < ph + 14) {  // not enough desk below: engrave it above the board
-      const boardTop = cy0 - ((R.length * u) / 2 + casePad) * 0.98;
-      y = 62;
-      ph = Math.min(ph, boardTop - y - 16);
-      if (ph < 22) return;
-    }
-    if (y + ph > H - 6) return;
+    if (H - y < ph + 14 || ph < 34) return;  // not enough clear desk: the tape carries the claim
     g.save();
     g.translate(cx, y + ph / 2);
     g.transform(1, 0, -0.07, 1, 0, 0);          // shear with the board's rest yaw
