@@ -89,7 +89,7 @@ const CASES = [
       <h2>Upstream Ledger</h2>
       <p class="meta mono">{MERGED_COUNT} merged · {REVIEW_COUNT} open · every row links to the record · {SYNC_STAMP}</p>
     </div>
-    {[...MERGED].sort((a, b) => (MAJOR.has(b.repo.split('/')[0]) ? 1 : 0) - (MAJOR.has(a.repo.split('/')[0]) ? 1 : 0)), ...REVIEW].map((r) => (
+    {[...[...MERGED].sort((a, b) => (MAJOR.has(b.repo.split('/')[0]) ? 1 : 0) - (MAJOR.has(a.repo.split('/')[0]) ? 1 : 0)), ...REVIEW].map((r) => (
       <div class={`ledger-row ${MAJOR.has(r.repo.split('/')[0]) ? 'major' : 'minor'}`}>
         <span class="repo">{r.repo}{r.pr ? `#${r.pr}` : ''}</span>
         <span class="title"><a href={r.url} target="_blank" rel="noopener">{r.title}</a></span>
