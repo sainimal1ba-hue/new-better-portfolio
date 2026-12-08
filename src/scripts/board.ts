@@ -41,10 +41,20 @@ if (canvas) {
     [{id:'ctrl',label:'ctrl',w:1.25},{id:'alt',label:'alt',w:1.25},{id:'space',label:'— hold the line —',w:6.25,action:'wave'},{id:'work',label:'work',w:1.25,href:'#work',brass:true},{id:'ledger',label:'ledger',w:1.25,href:'#ledger',brass:true},{id:'who',label:'who',w:1.25,href:'#who',brass:true},{id:'mail',label:'mail',w:1.25,href:`mailto:${SITE.email}`,brass:true},{id:'contact',label:'say hi',w:1.25,href:'#contact',brass:true}],
   ];
 
+  // focused mobile layout: nav keys + home-row letters + spacebar, big caps
+  const RM: KeyDef[][] = [
+    [{id:'q',label:'Q'},{id:'w',label:'W'},{id:'e',label:'E'},{id:'r',label:'R'},{id:'t',label:'T'},{id:'y',label:'Y'},{id:'u',label:'U'}],
+    [{id:'a',label:'A'},{id:'s',label:'S'},{id:'d',label:'D'},{id:'f',label:'F'},{id:'g',label:'G'},{id:'h',label:'H'},{id:'j',label:'J'}],
+    [{id:'space',label:'— hold the line —',w:7,action:'wave'}],
+    [{id:'work',label:'work',w:1.75,href:'#work',brass:true},{id:'ledger',label:'ledger',w:1.75,href:'#ledger',brass:true},{id:'who',label:'who',w:1.75,href:'#who',brass:true},{id:'mail',label:'mail',w:1.75,href:`mailto:${SITE.email}`,brass:true}],
+  ];
+
   // ---------- geometry ----------
   let W = 0, H = 0, DPR = 1, u = 40, gap = 6, capH = 22, travel = 14, casePad = 18;
   let cx = 0, cy0 = 0, scale = 1, boardW = 0, boardD = 0;
   let keys: Key[] = [];
+  let ROWS: KeyDef[][] = R;
+  let UNITS = 15;
   let byChar = new Map<string, Key>();
   let desk: HTMLCanvasElement | null = null;
   let vign: HTMLCanvasElement | null = null;
@@ -76,16 +86,16 @@ if (canvas) {
   function build() {
     keys = []; byChar = new Map();
     let col = 0;
-    for (let r = 0; r < R.length; r++) {
+    for (let r = 0; r < ROWS.length; r++) {
       col = 0;
-      for (const def of R[r]) {
+      for (const def of ROWS[r]) {
         const wu = def.w ?? 1;
         const k: Key = {
           ...def, col, row: r, u: wu,
           x: 0, y: 0, sprite: null, legend: null,
           press: 0, vel: 0, target: 0, pressUntil: 0,
           lift: 0, seat: seatAll ? 1 : 0, seatVel: 0,
-          seatDelay: (R[0].length - col) * 13 + r * 46 + Math.random() * 40,
+          seatDelay: (ROWS[0].length - col) * 13 + r * 46 + Math.random() * 40,
           waveAt: -1, q: [{x:0,y:0},{x:0,y:0},{x:0,y:0},{x:0,y:0}],
         };
         col += wu;
@@ -102,18 +112,21 @@ if (canvas) {
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const units = 15;
-    const m = W < 560 ? 10 : W < 900 ? 40 : 90;
-    u = Math.min((W - m * 2) / (W < 560 ? units + 1.9 : units + 0.6), 64);
+    const rowsSel = W < 620 ? RM : R;
+    if (rowsSel !== ROWS) { ROWS = rowsSel; build(); }
+    const units = ROWS[0].reduce((sum: number, d: KeyDef) => sum + (d.w ?? 1), 0);
+    UNITS = units;
+    const m = W < 620 ? 10 : W < 900 ? 40 : 90;
+    u = Math.min((W - m * 2) / (units + 0.6), 64);
     gap = Math.max(3, u * 0.14); capH = u * 0.56; travel = u * 0.36; casePad = u * 0.42;
-    boardW = units * u + casePad * 2; boardD = R.length * u + casePad * 2;
+    boardW = units * u + casePad * 2; boardD = ROWS.length * u + casePad * 2;
     scale = 1; cx = W / 2; cy0 = H * (H < 520 ? 0.56 : 0.55);
     lampX = W * 0.34; lampY = -H * 0.1;
     // key centers
-    const rows = R.length;
+    const nrows = ROWS.length;
     for (const k of keys) {
-      k.x = (k.col + k.u / 2) * u - (15 * u) / 2;
-      k.y = (k.row + 0.5) * u - (rows * u) / 2;
+      k.x = (k.col + k.u / 2) * u - (units * u) / 2;
+      k.y = (k.row + 0.5) * u - (nrows * u) / 2;
     }
     sprites(); deskLayer(); vignette();
   }
@@ -142,7 +155,7 @@ if (canvas) {
       const lg = document.createElement('canvas');
       lg.width = cv.width; lg.height = cv.height;
       const l = lg.getContext('2d')!; l.scale(s, s);
-      const fs = k.u > 1.15 ? Math.max(9, u * 0.21) : Math.max(11, u * 0.30);
+      const fs = k.u > 1.15 ? Math.max(10.5, u * 0.22) : Math.max(12, u * 0.30);
       l.font = `${k.u > 1.15 ? 500 : 700} ${fs}px "JetBrains Mono", monospace`;
       l.textAlign = 'center'; l.textBaseline = 'middle';
       l.shadowColor = brass ? '#ffcf7a' : C.led; l.shadowBlur = fs * 0.5;
@@ -355,7 +368,7 @@ if (canvas) {
   }
 
   function drawCase() {
-    const hw = 15 * u / 2 + casePad, hd = R.length * u / 2 + casePad, ch = u * 0.5;
+    const hw = UNITS * u / 2 + casePad, hd = ROWS.length * u / 2 + casePad, ch = u * 0.5;
     const topZ = capH * 0.4;
     const top = [proj(-hw, -hd, topZ), proj(hw, -hd, topZ), proj(hw, hd, topZ), proj(-hw, hd, topZ)];
     const bot = [proj(-hw, -hd, -ch), proj(hw, -hd, -ch), proj(hw, hd, -ch), proj(-hw, hd, -ch)];
