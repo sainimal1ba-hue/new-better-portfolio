@@ -349,14 +349,19 @@ if (canvas) {
     g.fillStyle = '#e8d8b6'; g.fillText(t, w / 2, h / 2);
     try { (g as any).letterSpacing = '0px'; } catch {}
   }
-  // texture-map the claim sprite into the desk plane in strips: the near edge
-  // is wider than the far edge — a real trapezoid, real perspective-set type.
+  // the claim, texture-mapped onto the desk plane in strips (real trapezoid:
+  // near edge wider, yaw-skewed to match the board, guaranteed on-canvas).
   function drawClaim() {
-    const tw = boardW * 1.16;
-    const yFar = (R.length * u) / 2 + casePad + u * 0.55, yNear = yFar + u * 1.6;
-    const TL = proj(-tw / 2, yFar, 0), TR = proj(tw / 2, yFar, 0);
-    const BL = proj(-tw / 2, yNear, 0), BR = proj(tw / 2, yNear, 0);
-    if (BL.y > H - 2 || TL.y < 4) return;
+    const front = proj(0, (R.length * u) / 2 + casePad, 0);
+    const tw = boardW * 1.18;
+    const cph = Math.cos(pitch);
+    let midY = Math.min(front.y + u * 1.15, H - u * 0.72);
+    const yF = midY - u * 0.58 * cph, yN = midY + u * 0.58 * cph;
+    const sk = Math.tan(yaw) * 0.42;
+    const hwF = tw * 0.44, hwN = tw * 0.58;
+    const TL = { x: cx - hwF - (yF - midY) * sk, y: yF }, TR = { x: cx + hwF - (yF - midY) * sk, y: yF };
+    const BL = { x: cx - hwN - (yN - midY) * sk, y: yN }, BR = { x: cx + hwN - (yN - midY) * sk, y: yN };
+    if (TL.y < 4 && BL.y < 4) return;
     const w = claimCv.width, h = claimCv.height, N = 10, sh = h / N;
     ctx.save();
     for (let i = 0; i < N; i++) {
