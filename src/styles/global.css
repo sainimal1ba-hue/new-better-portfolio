@@ -151,7 +151,9 @@ section.block { border-top: 1px solid var(--line); padding: clamp(3rem, 7vh, 5re
 .case .idx { font-family: var(--font-mono); color: var(--brass); font-size: 0.8rem; padding-top: 0.35rem; }
 .case h3 { font-size: clamp(1.15rem, 2.4vw, 1.6rem); font-weight: 700; letter-spacing: -0.01em; }
 .schem { width: 84px; height: 52px; color: var(--brass); opacity: 0.75; flex: none; }
-@media (max-width: 640px) { .plate-body { grid-template-columns: 1fr; } .schem { order: -1; } }
+.plate-body .case { min-width: 0; }
+.plate-body .case .tag, .plate-body .case .facts { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .plate-body { grid-template-columns: 1fr; } .schem { order: -1; } .case-plate { padding: 0 0.2rem; } }
 .case h3 a { text-decoration: none; }
 .case h3 a:hover { color: var(--brass-hi); }
 .case .tag { color: var(--steel); font-size: 0.85rem; margin-top: 0.3rem; max-width: 62ch; }
@@ -173,12 +175,12 @@ section.block { border-top: 1px solid var(--line); padding: clamp(3rem, 7vh, 5re
 .ledger-row .title a { color: var(--ink); text-decoration: none; }
 .ledger-row .title a:hover { color: var(--brass-hi); text-decoration: underline; }
 /* brass tags catching the underglow: merged = filled brass, review = outline */
-.tag {
+.pr-tag {
   display: inline-block; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600;
   letter-spacing: 0.06em; padding: 0.14rem 0.5rem; border-radius: 2px; white-space: nowrap;
 }
-.tag.merged { background: linear-gradient(180deg, var(--brass-hi), var(--brass) 60%, #a87c24); color: #241804; box-shadow: 0 1px 0 #5f470f; }
-.tag.review { border: 1px solid var(--brass); color: var(--brass-hi); background: rgba(217, 160, 54, 0.06); }
+.pr-tag.merged { background: linear-gradient(180deg, var(--brass-hi), var(--brass) 60%, #a87c24); color: #241804; box-shadow: 0 1px 0 #5f470f; }
+.pr-tag.review { border: 1px solid var(--brass); color: var(--brass-hi); background: rgba(217, 160, 54, 0.06); }
 .ledger-row .st { color: var(--steel); white-space: nowrap; }
 .ledger-row .st.merged { color: var(--brass); }
 .ledger-row .impact { grid-column: 2; color: var(--dim); font-size: 0.7rem; margin-top: 0.15rem; }
